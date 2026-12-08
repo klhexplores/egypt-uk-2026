@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>London, Jordan, Egypt, &amp; Scotland (2026–2027) — Digital Travel Photobook</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #FBF9F2;
+      --surface: #FFFFFF;
+      --primary: #1E4D7B;
+      --accent: #C48B28;
+      --accent-soft: #FAF2E2;
+      --badge-bg: #E8F0F8;
+      --border: #ECE5D5;
+      --hero-fallback: #122B45;
+      --eyebrow: #F5DFAA;
+      --text: #1F2A33;
+      --muted: #5F6B75;
+      --shadow: 0 6px 22px rgba(30, 77, 123, 0.07);
+      --shadow-hover: 0 12px 30px rgba(30, 77, 123, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: var(--eyebrow);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .arc-sep {
+      opacity: 0.48;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(18, 43, 69, 0.56) 0%, rgba(18, 43, 69, 0.80) 65%, rgba(18, 43, 69, 0.94) 100%),
+        url('images/cover/hero.jpg'),
+        radial-gradient(circle at 80% 18%, rgba(196, 139, 40, 0.46) 0%, rgba(18, 43, 69, 0) 52%),
+        radial-gradient(circle at 18% 76%, rgba(158, 71, 56, 0.36) 0%, rgba(18, 43, 69, 0) 52%),
+        linear-gradient(135deg, #132033 0%, #1E4D7B 46%, #7C3D31 82%, #1F3A3D 100%);
+      background-size: cover;
+      background-position: center 42%;
+      color: #FFFFFF;
+      padding: 64px 20px 46px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 840px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .hero-btn-primary:hover {
+      background: #D69C35;
+      transform: translateY(-2px);
+    }
+    .hero-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #FFFFFF;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.92;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Section Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(251, 249, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: #8F6112;
+    }
+    .nav-recreate-pill {
+      white-space: nowrap;
+      text-decoration: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .nav-recreate-pill:hover {
+      background: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+    .section-block {
+      margin-bottom: 44px;
+      scroll-margin-top: 68px;
+    }
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9E6E1A;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 780px;
+    }
+
+    /* 4. Stage Quick-Jump Button Row */
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stage-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .stage-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    .stage-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stage-btn-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .stage-btn-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .stage-btn-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+    .stage-btn-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .stage-btn-cta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 5. Trip Summary & Four-Region Arc */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .summary-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .act-box {
+      background: #FCFBF7;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .act-box.london { border-left-color: #B22234; background: #F9FAFC; }
+    .act-box.jordan { border-left-color: #9E4738; background: #FCF9F7; }
+    .act-box.egypt { border-left-color: #C48B28; background: #FDFBF4; }
+    .act-box.scotland { border-left-color: #7A4988; background: #FAF9FC; }
+    .act-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .act-box.london .act-eyebrow { color: #B22234; }
+    .act-box.jordan .act-eyebrow { color: #9E4738; }
+    .act-box.egypt .act-eyebrow { color: #9E6E1A; }
+    .act-box.scotland .act-eyebrow { color: #7A4988; }
+    .act-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .act-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Expedition Tracker Banner */
+    .tracker-banner {
+      background: linear-gradient(135deg, #122B45 0%, #1E4D7B 58%, #8F6112 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      margin-bottom: 18px;
+    }
+    .tracker-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .tracker-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #F5DFAA;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+    .tracker-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .tracker-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F5DFAA;
+    }
+    .tracker-unit {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .tracker-right {
+      max-width: 490px;
+    }
+    .tracker-sub {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Regional Palette Strip */
+    .palette-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .palette-pill-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .palette-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .palette-dots {
+      display: flex;
+      gap: 4px;
+    }
+    .p-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .palette-pill-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* 6. Recreate the Trip Callout Card */
+    .recreate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+    .recreate-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .recreate-copy {
+      max-width: 720px;
+    }
+    .recreate-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .recreate-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .recreate-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .recreate-tag {
+      background: var(--accent-soft);
+      color: #7D540E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .recreate-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .blueprint-details {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .blueprint-details summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .blueprint-details summary::-webkit-details-marker { display: none; }
+    .blueprint-details summary:hover { color: var(--accent); }
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .blueprint-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .blueprint-item strong {
+      color: var(--primary);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+    .blueprint-item span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* 7. Interactive Route Map Card */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FDFCF8;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-reset-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #trip-route-map {
+      width: 100%;
+      height: 410px;
+      background: #E8F0F8;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(18, 43, 69, 0.35);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9E6E1A;
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1E4D7B;
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: #1F2A33;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .popup-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1E4D7B;
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      text-decoration: underline;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #FDFCF8;
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 8. Chapter Directory by Stage */
+    .stage-chapter-group {
+      margin-bottom: 32px;
+      scroll-margin-top: 72px;
+    }
+    .stage-group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .stage-group-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+    .stage-theme-tag {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .stage-jump-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .stage-jump-link:hover {
+      text-decoration: underline;
+    }
+    .chapter-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .chapter-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .chapter-row-card.live {
+      border-left: 4px solid var(--stage-accent, var(--accent));
+      box-shadow: var(--shadow);
+    }
+    .chapter-row-card.live:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--stage-accent, var(--accent));
+    }
+    .chapter-row-card.upcoming {
+      opacity: 0.88;
+    }
+    .chapter-row-card.upcoming:hover {
+      opacity: 1;
+      border-color: var(--stage-accent, var(--accent));
+    }
+    .chapter-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .chapter-day-badge {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      min-width: 66px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .chapter-row-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chapter-row-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .chapter-row-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .chapter-row-right {
+      flex-shrink: 0;
+    }
+    .chapter-status {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .chapter-status.live {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .chapter-status.upcoming {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* 9. Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #8F6112;
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .stages-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .palette-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .stages-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-strip, .acts-grid, .blueprint-grid { grid-template-columns: 1fr; }
+      .palette-strip { grid-template-columns: 1fr; }
+      .chapter-row-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Photobooks</a>
+        <div class="trip-brand">London, Jordan, Egypt, &amp; Scotland &middot; 2026&ndash;2027</div>
+      </div>
+      <div class="arc-stops" aria-label="Jump to trip stage">
+        <a class="arc-stop" href="#stage-london">London</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="#stage-jordan">Jordan</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="#stage-cairo">Cairo &amp; Giza</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="#stage-nile">Nile Cruise</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="#stage-scotland">Scotland</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Winter Expedition &middot; Dec 11, 2026 &ndash; Jan 2, 2027</span>
+      <h1>From the Thames to the Nile &amp; the Scottish Coast</h1>
+      <p class="hero-subtitle">Twenty-two chapters across four regions&mdash;from black-tie Christmas tea at The Ritz in London to Petra&rsquo;s rose-red canyons, seven nights sailing the Nile aboard the <em>AmaNubia</em>, and Hogmanay fireballs in Stonehaven.</p>
+      <div class="hero-actions">
+        <a class="hero-btn-primary" href="#chapters">Explore the 22-Day Itinerary &darr;</a>
+        <a class="hero-btn-secondary" href="#route-map">Interactive Route Map &rarr;</a>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Trip Window</span>
+          <span class="stat-value">Dec 11, 2026 &ndash; Jan 2, 2027</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Journey Scope</span>
+          <span class="stat-value">4 Regions &middot; 5 Stages &middot; 22 Chapters</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Section Nav -->
+  <nav class="sticky-nav" aria-label="Egypt and UK trip sections">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#stages">Trip Stages</a>
+        <a class="chapter-link" href="#overview">Trip Summary</a>
+        <a class="chapter-link" href="#recreate">Trip Blueprint</a>
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#chapters">All Chapters</a>
+      </div>
+      <a class="nav-recreate-pill" href="../index.html">Library Home &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 4. Clickable Stage Quick-Jump Row -->
+    <section class="section-block" id="stages">
+      <span class="section-eyebrow">Jump by Destination</span>
+      <h2 class="section-heading">Five Stages Across Four Regions</h2>
+      <p class="section-sub">Select any stage below to jump straight to that leg of the itinerary. As we travel, each chapter will unlock in its destination&rsquo;s dedicated regional color palette.</p>
+      <div class="stages-row">
+        
+      <a class="stage-btn" href="#stage-london" style="border-top-color:#B22234;">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">01</span>
+          <span class="stage-btn-badge" style="background:#B2223418;color:#B22234;">Starts Dec 11</span>
+        </div>
+        <div class="stage-btn-name">London</div>
+        <div class="stage-btn-meta">Days 1–3 · Dec 11–14, 2026</div>
+        <div class="stage-btn-cta" style="color:#B22234;">View Stage →</div>
+      </a>
+      <a class="stage-btn" href="#stage-jordan" style="border-top-color:#9E4738;">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">02</span>
+          <span class="stage-btn-badge" style="background:#9E473818;color:#9E4738;">Starts Day 4</span>
+        </div>
+        <div class="stage-btn-name">Jordan</div>
+        <div class="stage-btn-meta">Days 4–8 · Dec 15–19, 2026</div>
+        <div class="stage-btn-cta" style="color:#9E4738;">View Stage →</div>
+      </a>
+      <a class="stage-btn" href="#stage-cairo" style="border-top-color:#1E4D7B;">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">03</span>
+          <span class="stage-btn-badge" style="background:#1E4D7B18;color:#1E4D7B;">Starts Day 9</span>
+        </div>
+        <div class="stage-btn-name">Cairo &amp; Giza</div>
+        <div class="stage-btn-meta">Days 9–11 &amp; 18 · Dec 19–22 &amp; Dec 29</div>
+        <div class="stage-btn-cta" style="color:#1E4D7B;">View Stage →</div>
+      </a>
+      <a class="stage-btn" href="#stage-nile" style="border-top-color:#C48B28;">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">04</span>
+          <span class="stage-btn-badge" style="background:#C48B2818;color:#C48B28;">AmaNubia · 7 Nights</span>
+        </div>
+        <div class="stage-btn-name">Nile Cruise</div>
+        <div class="stage-btn-meta">Days 12–18 · Dec 23–29, 2026</div>
+        <div class="stage-btn-cta" style="color:#C48B28;">View Stage →</div>
+      </a>
+      <a class="stage-btn" href="#stage-scotland" style="border-top-color:#7A4988;">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">05</span>
+          <span class="stage-btn-badge" style="background:#7A498818;color:#7A4988;">Hogmanay Finale</span>
+        </div>
+        <div class="stage-btn-name">Aberdeen &amp; Scotland</div>
+        <div class="stage-btn-meta">Days 19–22 · Dec 30, 2026 – Jan 2, 2027</div>
+        <div class="stage-btn-cta" style="color:#7A4988;">View Stage →</div>
+      </a>
+      </div>
+    </section>
+
+    <!-- 5. Quick Trip Summary + Four-Act Arc -->
+    <section class="section-block" id="overview">
+      <span class="section-eyebrow">The Big Picture</span>
+      <h2 class="section-heading">Four Climates, Four Palettes, &amp; One Holiday Expedition</h2>
+      <div class="summary-card">
+        <p class="summary-lead">
+          Departing San Diego on December 11, this three-week winter route bridges <strong>40 degrees of latitude and temperature</strong>&mdash;starting with London&rsquo;s holiday splendor, dropping south into desert canyons and sunny Egyptian temples for Christmas on the Nile, and flying back north to Scotland for New Year&rsquo;s Eve.
+        </p>
+        <div class="acts-grid">
+          <div class="act-box london">
+            <div class="act-eyebrow">Act 1 &middot; Days 1&ndash;3 &middot; London</div>
+            <div class="act-title">Yuletide Elegance on the Thames</div>
+            <p class="act-desc">Landing in Westminster at The Royal Horseguards Hotel, celebrating Kyle&rsquo;s birthday with black-tie Christmas Afternoon Tea at The Ritz London, and exploring festive markets across Trafalgar Square, Southbank, and Covent Garden.</p>
+          </div>
+          <div class="act-box jordan">
+            <div class="act-eyebrow">Act 2 &middot; Days 4&ndash;8 &middot; Jordan</div>
+            <div class="act-title">Roman Ruins, Salt Waters, &amp; Rose-Red Canyons</div>
+            <p class="act-desc">Walking ancient colonnades in Jerash, tasting warm Amman <em>kanfeh</em>, floating 1,500 feet below sea level in the Dead Sea, stepping through the Siq to Petra&rsquo;s Treasury, riding Jeeps through Wadi Rum, and standing atop Mount Nebo.</p>
+          </div>
+          <div class="act-box egypt">
+            <div class="act-eyebrow">Act 3 &middot; Days 9&ndash;18 &middot; Egypt</div>
+            <div class="act-title">Pharaohs, Pyramids, &amp; Christmas on the Nile</div>
+            <p class="act-desc">Touring the Grand Egyptian Museum, Sakkara, Memphis, and the Great Pyramids of Giza before boarding the <em>AmaNubia</em> in Luxor for seven nights of royal tombs, riverside temples, a Christmas Day felucca sail in Aswan, and Abdeen Palace.</p>
+          </div>
+          <div class="act-box scotland">
+            <div class="act-eyebrow">Act 4 &middot; Days 19&ndash;22 &middot; Scotland</div>
+            <div class="act-title">Granite City &amp; Hogmanay Fireballs</div>
+            <p class="act-desc">Trading sunny Nile decks for brisk Scottish winter air in Aberdeen, celebrating New Year&rsquo;s Eve beneath the blazing midnight fireballs of Stonehaven, and ringing in 2027 along the North Sea coast.</p>
+          </div>
+        </div>
+
+        <aside class="tracker-banner" aria-label="Photobook live status">
+          <div class="tracker-left">
+            <span class="tracker-number">0 / 22</span>
+            <div class="tracker-text-group">
+              <span class="tracker-label">&#10024; Expedition Dispatch</span>
+              <span class="tracker-unit">Departing Friday, Dec 11</span>
+            </div>
+          </div>
+          <div class="tracker-right">
+            <p class="tracker-sub">Suitcases packed for both 35&deg;F Scottish Hogmanay and 77&deg;F Nile afternoons&mdash;check back as daily photo journals, interactive route maps, and traveler thoughts go live from the road.</p>
+          </div>
+        </aside>
+
+        <div class="palette-strip" aria-label="Regional color palette key">
+          <div class="palette-pill-card">
+            <div class="palette-pill-top">
+              <span>London</span>
+              <span class="palette-dots">
+                <span class="p-dot" style="background:#F6F7F9;"></span>
+                <span class="p-dot" style="background:#1D3557;"></span>
+                <span class="p-dot" style="background:#B22234;"></span>
+              </span>
+            </div>
+            <div class="palette-pill-desc">Soft Fog, Royal Navy, &amp; Classic Crimson</div>
+          </div>
+          <div class="palette-pill-card">
+            <div class="palette-pill-top">
+              <span>Jordan</span>
+              <span class="palette-dots">
+                <span class="p-dot" style="background:#FBF7F4;"></span>
+                <span class="p-dot" style="background:#9E4738;"></span>
+                <span class="p-dot" style="background:#4A6B5D;"></span>
+              </span>
+            </div>
+            <div class="palette-pill-desc">Warm Rose Sand, Petra Terracotta, &amp; Desert Sage</div>
+          </div>
+          <div class="palette-pill-card">
+            <div class="palette-pill-top">
+              <span>Egypt</span>
+              <span class="palette-dots">
+                <span class="p-dot" style="background:#FBF9F2;"></span>
+                <span class="p-dot" style="background:#1E4D7B;"></span>
+                <span class="p-dot" style="background:#C48B28;"></span>
+              </span>
+            </div>
+            <div class="palette-pill-desc">Light Papyrus, Nile Lapis Blue, &amp; Warm Gold</div>
+          </div>
+          <div class="palette-pill-card">
+            <div class="palette-pill-top">
+              <span>Scotland</span>
+              <span class="palette-dots">
+                <span class="p-dot" style="background:#F7F6FA;"></span>
+                <span class="p-dot" style="background:#1F3A3D;"></span>
+                <span class="p-dot" style="background:#7A4988;"></span>
+              </span>
+            </div>
+            <div class="palette-pill-desc">Pale Heather, Deep Highland Pine, &amp; Thistle Plum</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Recreate the Trip / Trip Blueprint Callout -->
+    <section class="section-block" id="recreate">
+      <div class="recreate-card">
+        <div class="recreate-top">
+          <div class="recreate-copy">
+            <span class="section-eyebrow">Trip Blueprint &amp; Stays Overview</span>
+            <div class="recreate-title">Stays, Nile Voyage, &amp; Signature Experiences</div>
+            <p class="recreate-desc">A curated snapshot of the hotels, river vessel, and signature outings anchoring this trip&mdash;a full booking guide will be compiled once all 22 daily chapters are complete.</p>
+            <div class="recreate-tags">
+              <span class="recreate-tag">6 Hotels &amp; 1 River Ship</span>
+              <span class="recreate-tag">AmaWaterways AmaNubia</span>
+              <span class="recreate-tag">Black-Tie Ritz Tea &amp; Hogmanay</span>
+            </div>
+          </div>
+          <span class="recreate-status-pill">Full Guide After Trip</span>
+        </div>
+
+        <details class="blueprint-details">
+          <summary>Preview Our Confirmed Stays &amp; Voyage &darr;</summary>
+          <div class="blueprint-grid">
+            <div class="blueprint-item">
+              <strong>The Royal Horseguards Hotel &middot; London</strong>
+              <span>Dec 12&ndash;14 (2 Nights) &middot; River-view Victorian landmark steps from Whitehall &amp; the Thames</span>
+            </div>
+            <div class="blueprint-item">
+              <strong>The House Boutique Suites &amp; Four Seasons &middot; Amman</strong>
+              <span>Dec 14&ndash;17 (3 Nights) &middot; Midnight arrival base followed by AmaWaterways pre-cruise luxury</span>
+            </div>
+            <div class="blueprint-item">
+              <strong>Crowne Plaza Resort &middot; Petra</strong>
+              <span>Dec 17&ndash;19 (2 Nights) &middot; Desert gateway steps from the entrance to the Rose City</span>
+            </div>
+            <div class="blueprint-item">
+              <strong>Four Seasons Cairo at The First Residence</strong>
+              <span>Dec 19&ndash;22 &amp; Dec 29&ndash;30 (4 Nights) &middot; Pre- and post-cruise base along the western bank of the Nile</span>
+            </div>
+            <div class="blueprint-item">
+              <strong>AmaWaterways <em>AmaNubia</em> &middot; Nile River</strong>
+              <span>Dec 22&ndash;29 (7 Nights) &middot; Roundtrip Luxor voyage through Edfu, Aswan, Kom Ombo, and Dendera</span>
+            </div>
+            <div class="blueprint-item">
+              <strong>The Royal Athenaeum Suites &middot; Aberdeen</strong>
+              <span>Dec 30, 2026 &ndash; Jan 2, 2027 (3 Nights) &middot; Union Street base for Christmas Village &amp; Stonehaven Fireballs</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. Interactive Whole-Trip Route Map -->
+    <section class="section-block" id="route-map">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-title">Whole-Trip Route Map &middot; London to Aswan to Aberdeen</div>
+            <div class="map-sub">Click any color-coded pin or destination pill below to preview that stop and jump to its chapters</div>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+            <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+            <button type="button" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+          </div>
+        </div>
+        <div id="trip-route-map"></div>
+        <div class="map-stops-bar">
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num" style="background:#B22234;">1</span>London, UK</button><button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num" style="background:#9E4738;">2</span>Amman &amp; Jerash, Jordan</button><button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num" style="background:#9E4738;">3</span>Madaba &amp; Dead Sea</button><button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num" style="background:#9E4738;">4</span>Petra &amp; Wadi Rum</button><button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num" style="background:#1E4D7B;">5</span>Cairo &amp; Giza, Egypt</button><button type="button" class="map-stop-pill" onclick="focusMapStop(5)"><span class="pill-num" style="background:#C48B28;">6</span>Luxor, Egypt</button><button type="button" class="map-stop-pill" onclick="focusMapStop(6)"><span class="pill-num" style="background:#C48B28;">7</span>Edfu, Egypt</button><button type="button" class="map-stop-pill" onclick="focusMapStop(7)"><span class="pill-num" style="background:#C48B28;">8</span>Aswan &amp; Kom Ombo</button><button type="button" class="map-stop-pill" onclick="focusMapStop(8)"><span class="pill-num" style="background:#C48B28;">9</span>Dendera (Qena), Egypt</button><button type="button" class="map-stop-pill" onclick="focusMapStop(9)"><span class="pill-num" style="background:#7A4988;">10</span>Aberdeen &amp; Stonehaven</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Complete Chapter Directory -->
+    <section class="section-block" id="chapters">
+      <span class="section-eyebrow">Day-by-Day Index</span>
+      <h2 class="section-heading">All 22 Planned Chapters by Stage</h2>
+      <p class="section-sub">Our full itinerary is mapped out below. Each chapter card will flip live with full-resolution photography, GPS walking maps, carousels, and traveler thoughts as the trip unfolds.</p>
+      
+    <div class="stage-chapter-group" id="stage-london">
+      <div class="stage-group-header" style="border-bottom-color:#B2223440;">
+        <div>
+          <h3>London · Act 1: Yuletide Elegance on the Thames</h3>
+          <span class="stage-theme-tag" style="color:#B22234;">Theme Palette: Soft Fog, Royal Navy, &amp; Classic Crimson</span>
+        </div>
+        <a class="stage-jump-link" href="#route-map" style="color:#B22234;">View on Map &uarr;</a>
+      </div>
+      <div class="chapter-list">
+        
+        <a class="chapter-row-card upcoming" href="day-1.html" style="--stage-accent:#B22234;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#B2223416;color:#B22234;">Day 1</div>
+            <div>
+              <div class="chapter-row-date" style="color:#B22234;">Dec 11–12, 2026</div>
+              <div class="chapter-row-title">San Diego to London &amp; The Royal Horseguards</div>
+              <p class="chapter-row-desc">Chase Sapphire Lounge send-off at SAN, overnight British Airways flight to Heathrow, Elizabeth Line ride into Westminster, and checking in overlooking the Thames and the London Eye.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-2.html" style="--stage-accent:#B22234;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#B2223416;color:#B22234;">Day 2</div>
+            <div>
+              <div class="chapter-row-date" style="color:#B22234;">Dec 13, 2026</div>
+              <div class="chapter-row-title">Kyle&#x27;s Birthday: Christmas Tea at The Ritz &amp; Festive Markets</div>
+              <p class="chapter-row-desc">Black-tie Christmas Afternoon Tea beneath the gilded chandeliers of The Palm Court at The Ritz London, live carols, and evening strolls through Trafalgar Square, Southbank, and Covent Garden markets.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-3.html" style="--stage-accent:#B22234;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#B2223416;color:#B22234;">Day 3</div>
+            <div>
+              <div class="chapter-row-date" style="color:#B22234;">Dec 14, 2026</div>
+              <div class="chapter-row-title">Westminster Morning &amp; Flight South to Amman</div>
+              <p class="chapter-row-desc">Final winter morning in London, Priority Pass lounge pitstop at Heathrow, and an afternoon flight into Jordan for a midnight arrival at The House Boutique Suites.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="stage-chapter-group" id="stage-jordan">
+      <div class="stage-group-header" style="border-bottom-color:#9E473840;">
+        <div>
+          <h3>Jordan · Act 2: Roman Ruins, Salt Waters, &amp; Rose-Red Canyons</h3>
+          <span class="stage-theme-tag" style="color:#9E4738;">Theme Palette: Warm Rose Sand, Petra Terracotta, &amp; Desert Sage</span>
+        </div>
+        <a class="stage-jump-link" href="#route-map" style="color:#9E4738;">View on Map &uarr;</a>
+      </div>
+      <div class="chapter-list">
+        
+        <a class="chapter-row-card upcoming" href="day-4.html" style="--stage-accent:#9E4738;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#9E473816;color:#9E4738;">Day 4</div>
+            <div>
+              <div class="chapter-row-date" style="color:#9E4738;">Dec 15, 2026</div>
+              <div class="chapter-row-title">Settling Into Ancient Amman</div>
+              <p class="chapter-row-desc">Morning recovery after our midnight arrival, transferring to the Four Seasons Hotel Amman to kick off our AmaWaterways Jordan program, and an unhurried evening in the capital.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-5.html" style="--stage-accent:#9E4738;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#9E473816;color:#9E4738;">Day 5</div>
+            <div>
+              <div class="chapter-row-date" style="color:#9E4738;">Dec 16, 2026</div>
+              <div class="chapter-row-title">Roman Ruins of Jerash &amp; Amman Kanfeh</div>
+              <p class="chapter-row-desc">Walking the colonnaded avenues, temples, and theaters of ancient Jerash, lunch at the Lebanese House Restaurant, exploring Amman&#x27;s historic core, and sampling warm local kanfeh.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-6.html" style="--stage-accent:#9E4738;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#9E473816;color:#9E4738;">Day 6</div>
+            <div>
+              <div class="chapter-row-date" style="color:#9E4738;">Dec 17, 2026</div>
+              <div class="chapter-row-title">Madaba Mosaics, the Dead Sea, &amp; Desert Road to Petra</div>
+              <p class="chapter-row-desc">Byzantine mosaic masterpieces in Madaba, floating 1,500 feet below sea level in the mineral-rich Dead Sea, and driving south through desert valleys to Crowne Plaza Resort Petra.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-7.html" style="--stage-accent:#9E4738;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#9E473816;color:#9E4738;">Day 7</div>
+            <div>
+              <div class="chapter-row-date" style="color:#9E4738;">Dec 18, 2026</div>
+              <div class="chapter-row-title">The Rose City of Petra &amp; Wadi Rum Desert</div>
+              <p class="chapter-row-desc">Walking the narrow canyon of the Siq to the Treasury, exploring Petra&#x27;s 4,000-seat theater and temples, 4x4 Jeep touring Wadi Rum&#x27;s red-sand valleys, and dinner inside a Bedouin tent.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-8.html" style="--stage-accent:#9E4738;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#9E473816;color:#9E4738;">Day 8</div>
+            <div>
+              <div class="chapter-row-date" style="color:#9E4738;">Dec 19, 2026</div>
+              <div class="chapter-row-title">Mount Nebo Views &amp; Flight Across to Cairo</div>
+              <p class="chapter-row-desc">Panoramic morning overlooking the Promised Land from Mount Nebo, returning to Amman for our flight to Cairo, and checking in to Four Seasons Hotel Cairo at The First Residence.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="stage-chapter-group" id="stage-cairo">
+      <div class="stage-group-header" style="border-bottom-color:#1E4D7B40;">
+        <div>
+          <h3>Cairo &amp; Giza · Act 3A: Pharaohs, Pyramids, &amp; Palaces</h3>
+          <span class="stage-theme-tag" style="color:#1E4D7B;">Theme Palette: Light Papyrus, Nile Lapis Blue, &amp; Warm Gold</span>
+        </div>
+        <a class="stage-jump-link" href="#route-map" style="color:#1E4D7B;">View on Map &uarr;</a>
+      </div>
+      <div class="chapter-list">
+        
+        <a class="chapter-row-card upcoming" href="day-9.html" style="--stage-accent:#1E4D7B;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#1E4D7B16;color:#1E4D7B;">Day 9</div>
+            <div>
+              <div class="chapter-row-date" style="color:#1E4D7B;">Dec 20, 2026</div>
+              <div class="chapter-row-title">Grand Egyptian Museum &amp; the Alabaster Mosque</div>
+              <p class="chapter-row-desc">Stepping into the newly unveiled Grand Egyptian Museum to see King Tutankhamun&#x27;s treasures, panoramic skyline views from the Alabaster Mosque, and our evening welcome reception.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-10.html" style="--stage-accent:#1E4D7B;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#1E4D7B16;color:#1E4D7B;">Day 10</div>
+            <div>
+              <div class="chapter-row-date" style="color:#1E4D7B;">Dec 21, 2026</div>
+              <div class="chapter-row-title">Step Pyramid of Sakkara, Memphis, &amp; the Pyramids of Giza</div>
+              <p class="chapter-row-desc">Exploring Egypt&#x27;s earliest capital at Memphis and the world&#x27;s oldest pyramid at Sakkara before standing face-to-face with the Great Pyramids and the Sphinx on the Giza plateau.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-11.html" style="--stage-accent:#1E4D7B;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#1E4D7B16;color:#1E4D7B;">Day 11</div>
+            <div>
+              <div class="chapter-row-date" style="color:#1E4D7B;">Dec 22, 2026</div>
+              <div class="chapter-row-title">Coptic Cairo &amp; Embarking the AmaNubia in Luxor</div>
+              <p class="chapter-row-desc">Morning walk through the quiet sanctuaries of Coptic Cairo, flying south to Luxor, and stepping aboard the AmaNubia for our seven-night Nile River voyage.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="stage-chapter-group" id="stage-nile">
+      <div class="stage-group-header" style="border-bottom-color:#C48B2840;">
+        <div>
+          <h3>Nile River Cruise (AmaNubia) · Act 3B: Secrets of Egypt &amp; the Nile</h3>
+          <span class="stage-theme-tag" style="color:#C48B28;">Theme Palette: Light Papyrus, Nile Lapis Blue, &amp; Warm Gold</span>
+        </div>
+        <a class="stage-jump-link" href="#route-map" style="color:#C48B28;">View on Map &uarr;</a>
+      </div>
+      <div class="chapter-list">
+        
+        <a class="chapter-row-card upcoming" href="day-12.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 12</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 23, 2026</div>
+              <div class="chapter-row-title">Valley of the Kings, Seti I, &amp; Hatshepsut&#x27;s Temple</div>
+              <p class="chapter-row-desc">Descending into royal tombs carved into Luxor&#x27;s golden cliffs—including Seti I and King Tutankhamun—followed by Hatshepsut&#x27;s terraced temple and the Colossi of Memnon.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-13.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 13</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 24, 2026</div>
+              <div class="chapter-row-title">Christmas Eve at Edfu &amp; the Temple of Horus</div>
+              <p class="chapter-row-desc">Cruising south along palm-lined riverbanks into Edfu to walk through one of Egypt&#x27;s most exquisitely preserved sanctuaries, dedicated to the falcon-headed god Horus.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-14.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 14</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 25, 2026</div>
+              <div class="chapter-row-title">Christmas Day in Aswan: Feluccas &amp; Desert Legends</div>
+              <p class="chapter-row-desc">Optional morning flight over Lake Nasser to the 3,000-year-old temples of Abu Simbel, a peaceful afternoon felucca sail around Elephantine Island, and optional High Tea at the Old Cataract Hotel.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-15.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 15</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 26, 2026</div>
+              <div class="chapter-row-title">Philae Temple, Nubian Village, Kom Ombo, &amp; Galabeya Night</div>
+              <p class="chapter-row-desc">Island sanctuary of Philae, colorful hospitality and music in a Nubian village, the dual falcon-and-crocodile temple at Kom Ombo, and a festive traditional galabeya evening onboard.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-16.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 16</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 27, 2026</div>
+              <div class="chapter-row-title">Karnak&#x27;s Colossal Columns &amp; Illuminated Luxor by Night</div>
+              <p class="chapter-row-desc">Scenic cruising north back to Luxor, exploring the towering stone forest of Karnak Temple, learning ancient papyrus-making, and wandering illuminated Luxor Temple and the local market.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-17.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 17</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 28, 2026</div>
+              <div class="chapter-row-title">Qena &amp; the Temple of Hathor at Dendera</div>
+              <p class="chapter-row-desc">Sailing to Qena to admire the vibrant ceilings, astronomical carvings, and Cleopatra reliefs inside Hathor&#x27;s sanctuary at Dendera before our final evening cruise back to Luxor.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-18.html" style="--stage-accent:#C48B28;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#C48B2816;color:#C48B28;">Day 18</div>
+            <div>
+              <div class="chapter-row-date" style="color:#C48B28;">Dec 29, 2026</div>
+              <div class="chapter-row-title">Luxor Farewell &amp; Private Tour of Abdeen Palace</div>
+              <p class="chapter-row-desc">Disembarking the AmaNubia, flying back to Cairo for an exclusive private tour and lunch inside the gilded halls of Abdeen Palace, and one final night overlooking the Nile.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="stage-chapter-group" id="stage-scotland">
+      <div class="stage-group-header" style="border-bottom-color:#7A498840;">
+        <div>
+          <h3>Aberdeen &amp; Stonehaven · Act 4: Granite City &amp; Hogmanay Fireballs</h3>
+          <span class="stage-theme-tag" style="color:#7A4988;">Theme Palette: Pale Heather, Deep Highland Pine, &amp; Thistle Plum</span>
+        </div>
+        <a class="stage-jump-link" href="#route-map" style="color:#7A4988;">View on Map &uarr;</a>
+      </div>
+      <div class="chapter-list">
+        
+        <a class="chapter-row-card upcoming" href="day-19.html" style="--stage-accent:#7A4988;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#7A498816;color:#7A4988;">Day 19</div>
+            <div>
+              <div class="chapter-row-date" style="color:#7A4988;">Dec 30, 2026</div>
+              <div class="chapter-row-title">Cairo to London to Aberdeen&#x27;s Granite City</div>
+              <p class="chapter-row-desc">Pre-dawn departure from Cairo, British Airways lounge layover at Heathrow, Business Class hop north to Aberdeen, and settling in at The Royal Athenaeum Suites.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-20.html" style="--stage-accent:#7A4988;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#7A498816;color:#7A4988;">Day 20</div>
+            <div>
+              <div class="chapter-row-date" style="color:#7A4988;">Dec 31, 2026</div>
+              <div class="chapter-row-title">New Year&#x27;s Eve: Aberdeen Christmas Village &amp; Stonehaven Fireballs</div>
+              <p class="chapter-row-desc">Festive ice skating and spiced cider beneath Marischal College before heading south to Stonehaven as pipers and locals swing blazing fireballs into the midnight sea for Hogmanay.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-21.html" style="--stage-accent:#7A4988;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#7A498816;color:#7A4988;">Day 21</div>
+            <div>
+              <div class="chapter-row-date" style="color:#7A4988;">Jan 1, 2027</div>
+              <div class="chapter-row-title">New Year&#x27;s Day in Aberdeen</div>
+              <p class="chapter-row-desc">A crisp coastal New Year&#x27;s Day across Duthie Park&#x27;s Winter Gardens, Aberdeen Beach Esplanade, Gothic silver-granite Marischal College, The Grill&#x27;s single-malt whisky collection, and the Maritime Museum.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+        <a class="chapter-row-card upcoming" href="day-22.html" style="--stage-accent:#7A4988;">
+          <div class="chapter-row-left">
+            <div class="chapter-day-badge" style="background:#7A498816;color:#7A4988;">Day 22</div>
+            <div>
+              <div class="chapter-row-date" style="color:#7A4988;">Jan 2, 2027</div>
+              <div class="chapter-row-title">Aberdeen to London to San Diego — Homeward Bound</div>
+              <p class="chapter-row-desc">Morning flight from Aberdeen down to Heathrow and across the Atlantic home to California, capping a 22-chapter winter journey across four remarkable regions.</p>
+            </div>
+          </div>
+          <div class="chapter-row-right">
+            <span class="chapter-status upcoming">Coming Soon</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>London, Jordan, Egypt, &amp; Scotland</strong> &mdash; London &rarr; Amman &rarr; Petra &rarr; Cairo &rarr; Luxor &rarr; Aswan &rarr; Aberdeen
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="../index.html">&larr; All Photobooks</a>
+        <a class="footer-pill" href="#route-map">Route Map</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="#chapters">22-Day Index &darr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRIP_STOPS = [{"num": 1, "name": "London, UK", "dates": "Dec 11–14, 2026", "days": "Days 1–3", "lat": 51.5059, "lng": -0.1235, "color": "#B22234", "note": "The Royal Horseguards Hotel overlooking the Thames, Kyle's birthday black-tie Christmas Afternoon Tea at The Ritz London, and festive winter markets.", "anchor": "#stage-london"}, {"num": 2, "name": "Amman & Jerash, Jordan", "dates": "Dec 15–16, 2026", "days": "Days 4–5", "lat": 31.9539, "lng": 35.9106, "color": "#9E4738", "note": "Midnight arrival at The House Boutique Suites, Four Seasons Amman, ancient Roman colonnades in Jerash, and warm downtown kanfeh.", "anchor": "#stage-jordan"}, {"num": 3, "name": "Madaba & Dead Sea", "dates": "Dec 17, 2026", "days": "Day 6", "lat": 31.7196, "lng": 35.5881, "color": "#9E4738", "note": "Byzantine mosaics in Madaba and floating 1,500 feet below sea level in the mineral-rich waters of the Dead Sea.", "anchor": "#stage-jordan"}, {"num": 4, "name": "Petra & Wadi Rum", "dates": "Dec 17–19, 2026", "days": "Days 6–8", "lat": 30.3285, "lng": 35.4444, "color": "#9E4738", "note": "Walking the Siq to the Treasury in the Rose City, 4x4 Jeep touring Wadi Rum's red desert valleys, Bedouin tent dinner, and Mount Nebo.", "anchor": "#stage-jordan"}, {"num": 5, "name": "Cairo & Giza, Egypt", "dates": "Dec 19–22 & Dec 29", "days": "Days 8–11 & 18", "lat": 30.0253, "lng": 31.2175, "color": "#1E4D7B", "note": "Four Seasons Cairo, Grand Egyptian Museum, Alabaster Mosque, Step Pyramid of Sakkara, Great Pyramids of Giza, Coptic Cairo, and Abdeen Palace.", "anchor": "#stage-cairo"}, {"num": 6, "name": "Luxor, Egypt", "dates": "Dec 22–23 & Dec 27–29", "days": "Days 11–12 & 16–18", "lat": 25.6872, "lng": 32.6396, "color": "#C48B28", "note": "Boarding the AmaNubia, Valley of the Kings and Queens, Tomb of Seti I, Hatshepsut's Temple, Karnak Temple, and illuminated Luxor Temple.", "anchor": "#stage-nile"}, {"num": 7, "name": "Edfu, Egypt", "dates": "Dec 24, 2026", "days": "Day 13", "lat": 24.9781, "lng": 32.8734, "color": "#C48B28", "note": "Christmas Eve Nile sailing and stepping inside the exquisitely preserved Temple of Horus.", "anchor": "#stage-nile"}, {"num": 8, "name": "Aswan & Kom Ombo", "dates": "Dec 25–26, 2026", "days": "Days 14–15", "lat": 24.0889, "lng": 32.8998, "color": "#C48B28", "note": "Christmas Day felucca sail around Elephantine Island, optional Abu Simbel and Old Cataract Tea, Philae Temple, Nubian village, and Kom Ombo.", "anchor": "#stage-nile"}, {"num": 9, "name": "Dendera (Qena), Egypt", "dates": "Dec 28, 2026", "days": "Day 17", "lat": 26.1422, "lng": 32.6702, "color": "#C48B28", "note": "Sailing north to Qena to explore the vividly preserved Temple of Hathor at Dendera and its Cleopatra reliefs.", "anchor": "#stage-nile"}, {"num": 10, "name": "Aberdeen & Stonehaven", "dates": "Dec 30, 2026 – Jan 2, 2027", "days": "Days 19–22", "lat": 57.1497, "lng": -2.0943, "color": "#7A4988", "note": "The Royal Athenaeum Suites, Aberdeen Christmas Village, Stonehaven's midnight Hogmanay Fireball Ceremony, and New Year's Day on the Scottish coast.", "anchor": "#stage-scotland"}];
+    let tripMap = null;
+    let mapMarkers = [];
+    let tripBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initTripMap() {
+      if (typeof L === 'undefined') return;
+      tripMap = L.map('trip-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(tripMap);
+
+      const latLngs = [];
+      TRIP_STOPS.forEach((st) => {
+        const ll = [st.lat, st.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin" style="background:' + st.color + ';">' + st.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.lat + ',' + st.lng;
+        const popupHtml =
+          '<div class="popup-time" style="color:' + st.color + ';">' + st.days + ' &middot; ' + st.dates + '</div>' +
+          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-note">' + st.note + '</div>' +
+          '<div class="popup-links">' +
+            '<a class="popup-link" href="' + st.anchor + '">View Chapters &rarr;</a>' +
+            '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>' +
+          '</div>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(tripMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#C48B28',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(tripMap);
+
+      tripBounds = L.latLngBounds(latLngs);
+      tripMap.fitBounds(tripBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!tripMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) tripMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(tripMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!tripMap || !mapMarkers[index]) return;
+      const st = TRIP_STOPS[index];
+      tripMap.setView([st.lat, st.lng], 7, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!tripMap || !tripBounds) return;
+      tripMap.closePopup();
+      tripMap.fitBounds(tripBounds, { padding: [36, 36], animate: true });
+    }
+
+    initTripMap();
+  </script>
+</body>
+</html>
