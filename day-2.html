@@ -753,20 +753,21 @@
       border-color: var(--accent);
     }
 
-    /* 9. Traveler Thought Boxes */
-    .thoughts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
+    /* 9. Inline Traveler Thought Boxes */
     .thought-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px 20px;
+      padding: 18px 22px;
+      margin: 22px 0;
+    }
+    .thought-box:last-child {
+      margin-bottom: 0;
+    }
+    .thought-box.thought-leana {
+      border-left-color: var(--primary);
     }
     .thought-header {
       display: flex;
@@ -793,10 +794,14 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
+    .thought-leana .thought-tag {
+      color: var(--primary);
+      background: var(--badge-bg);
+    }
     .thought-body p {
-      font-size: 0.89rem;
+      font-size: 0.91rem;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       margin-bottom: 10px;
     }
     .thought-body p:last-child {
@@ -950,7 +955,7 @@
 
     @media (max-width: 820px) {
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-asym, .thoughts-grid, .video-grid-2 { grid-template-columns: 1fr; }
+      .grid-asym, .video-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -989,7 +994,7 @@
     <div class="hero-inner">
       <span class="hero-eyebrow">Act 1 &middot; Day 2 &middot; Kyle&rsquo;s Birthday in London, United Kingdom</span>
       <h1>Birthday Tea at The Ritz, Thames Sunset, &amp; Regent Street Angels</h1>
-      <p class="hero-subtitle">A celebratory December birthday stretching from black-tie champagne and berry-filled cake mishaps at The Ritz to secret Victorian rooms, cotton-candy sunset views beneath Tower Bridge, a proper Sunday roast, and glowing golden angels over Regent Street.</p>
+      <p class="hero-subtitle">A celebratory December birthday stretching from black-tie champagne at The Ritz and an airborne black-cab cake mishap to round two at the National Liberal Club, cotton-candy sunset views beneath Tower Bridge, a proper Sunday roast, and glowing golden angels over Regent Street.</p>
       <div class="route-pills">
         <span class="route-pill">The Ritz London</span>
         <span class="route-pill">National Liberal Club</span>
@@ -1021,7 +1026,7 @@
       <div class="chapter-links">
         <a class="chapter-link" href="#route-map">Route Map</a>
         <a class="chapter-link" href="#ch-ritz">The Ritz Tea</a>
-        <a class="chapter-link" href="#ch-nlc">Liberal Club</a>
+        <a class="chapter-link" href="#ch-nlc">Hotel &amp; NLC</a>
         <a class="chapter-link" href="#ch-thames">Thames Cruise</a>
         <a class="chapter-link" href="#ch-southbank">Market &amp; Roast</a>
         <a class="chapter-link" href="#ch-regent">Regent Street</a>
@@ -1065,7 +1070,7 @@
         </div>
         <h2>Black-Tie Finery &amp; Christmas Afternoon Tea at The Ritz</h2>
         <p class="chapter-lead">
-          After a jet-lagged false dawn watching the London Eye spin across the Thames&mdash;and a comical room-service sprint delivering extra croissants right as we laced up our shoes&mdash;we dressed to the nines for Kyle&rsquo;s birthday centerpiece: Christmas Afternoon Tea at The Ritz London. Snapping a few festive portraits on the grand staircase next door before catching a cab to Piccadilly, we arrived ahead of even the musicians, which let us claim the chandelier-lit entrance for holiday photos before the midday rush arrived. Inside the crimson-draped salon, bubbly Ritz Champagne gave way to four bespoke teas (Christmas spice for Leana, English Breakfast for Pauline, chocolate tea for Gary, and a pleasantly mild Dragon blend for Kyle), endless silver tiers of finger sandwiches, warm scones with thick clotted cream, a gold-edged Ritz cookbook, and a candlelit fondant cake that met an unforgettable berry-exploding fate on the pavement outside our black cab&rsquo;s fold-down jump seats.
+          After a jet-lagged false dawn watching the London Eye spin across the Thames&mdash;and a comical room-service sprint delivering extra croissants right as we laced up our shoes&mdash;we dressed to the nines for Kyle&rsquo;s birthday centerpiece: Christmas Afternoon Tea at The Ritz London. Snapping a few festive portraits on the grand staircase next door before catching a cab to Piccadilly, we arrived ahead of even the musicians, which let us claim the chandelier-lit entrance for holiday photos before the midday rush arrived. Inside the crimson-draped salon, bubbly Ritz Champagne gave way to four bespoke teas (Christmas spice for Leana, English Breakfast for Pauline, chocolate tea for Gary, and a pleasantly mild Dragon blend for Kyle), endless silver tiers of finger sandwiches, warm scones with thick clotted cream, a gold-edged Ritz cookbook, and a surprise candlelit fondant cake packed with berries.
         </p>
 
         <div class="photo-grid grid-2">
@@ -1088,6 +1093,17 @@
             </figcaption>
           </figure>
         </div>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">3 AM Jet Lag, Room Service, &amp; The Coat Check Heist</span>
+          </div>
+          <div class="thought-body">
+          <p>Jet lag had me wide awake at 3:00 in the morning watching the London Eye spin across the Thames, convinced it was 6:00 AM. Later, when room coffee wouldn&#x27;t cut it, I went downstairs to the cafe—only for the attendant to look genuinely scandalized that I would carry my own coffee upstairs and insist I order room service instead. Twenty minutes turned into forty-five, so a tray of coffees and extra croissants arrived right as we were lacing up our shoes to make tea.</p>
+          <p>Once we reached The Ritz (specifically The Ritz, not The Ritz-Carlton—some travelers kept mixing that up), my Norway overcoat promptly yanked my suit jacket straight off with it at coat check, earning a polite reminder that gentlemen must keep their jackets on. Even my &#x27;Dragon&#x27; traditional tea turned out to be surprisingly mild—honestly, anything with dragon in the name really ought to grant a minor healing buff.</p>
+          </div>
+        </aside>
 
         <div class="photo-grid grid-3">
           <figure class="photo-card">
@@ -1119,6 +1135,17 @@
           </figure>
         </div>
 
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">Beating the Crowd &amp; Birthday Surprises</span>
+          </div>
+          <div class="thought-body">
+          <p>Arriving at The Ritz before the musicians—and before the midday crowd descended—was pure magic. The staff happily took portrait after portrait of all four of us dressed in our holiday finery (we even convinced Dad into a suit and burgundy brocade vest!), which definitely locked in next year&#x27;s Christmas card photo before anyone got rumpled from two hours of tea.</p>
+          <p>Watching Kyle&#x27;s face when the giant cake cart rolled out—followed by his own candlelit birthday cake and gold-edged Ritz cookbook—made all the secret planning worth it. By the time the staff gently nudged us toward the exit, the whole morning felt straight out of a holiday movie.</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
@@ -1149,7 +1176,7 @@
             <span class="carousel-counter" id="counter-ritz-corridor">1 / 4</span>
           </div>
           <div class="carousel-stage" data-stage="ritz-corridor">
-            <div class="carousel-slide active" data-slide-index="0"><img src="images/day-2/08-ritz-boutique-monopoly-display.jpg" alt="Treasures in The Ritz Display Case" data-lb-id="7" data-lb-title="Treasures in The Ritz Display Case" data-lb-caption="Velvet Christmas stockings, signature tea tins, plush bears, and an official Ritz London edition of Monopoly gleaming behind brass-trimmed glass." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="1"><img src="images/day-2/09-ritz-mirrored-corridor-reflection.jpg" alt="Gilded Reflections Down the Long Gallery" data-lb-id="8" data-lb-title="Gilded Reflections Down the Long Gallery" data-lb-caption="Catching a quick mirror portrait amid crystal chandeliers, patterned carpets, and brass-framed panels on our way out of afternoon tea." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="2"><img src="images/day-2/10-kyle-ritz-gingerbread-archway.jpg" alt="Gift Bags Beneath the Gingerbread Arch" data-lb-id="9" data-lb-title="Gift Bags Beneath the Gingerbread Arch" data-lb-caption="Kyle holding his cookbook and the soon-to-be-airborne birthday cake box beneath an archway overflowing with crimson bows, teddy bears, and icing-roofed cottages." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="3"><img src="images/day-2/11-leana-ritz-staircase-emerald.jpg" alt="Emerald Velvet on The Ritz Steps" data-lb-id="10" data-lb-title="Emerald Velvet on The Ritz Steps" data-lb-caption="Leana taking a final turn at the top of the marble staircase framed by gold foliage, red ornaments, and festive garlands." loading="lazy" decoding="async"></div>
+            <div class="carousel-slide active" data-slide-index="0"><img src="images/day-2/08-ritz-boutique-monopoly-display.jpg" alt="Treasures in The Ritz Display Case" data-lb-id="7" data-lb-title="Treasures in The Ritz Display Case" data-lb-caption="Velvet Christmas stockings, signature tea tins, plush bears, and an official Ritz London edition of Monopoly gleaming behind brass-trimmed glass." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="1"><img src="images/day-2/09-ritz-mirrored-corridor-reflection.jpg" alt="Gilded Reflections Down the Long Gallery" data-lb-id="8" data-lb-title="Gilded Reflections Down the Long Gallery" data-lb-caption="Catching a quick mirror portrait amid crystal chandeliers, patterned carpets, and brass-framed panels on our way out of afternoon tea." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="2"><img src="images/day-2/10-kyle-ritz-gingerbread-archway.jpg" alt="Gift Bags Beneath the Gingerbread Arch" data-lb-id="9" data-lb-title="Gift Bags Beneath the Gingerbread Arch" data-lb-caption="Kyle holding his Ritz cookbook and boxed birthday cake beneath an archway overflowing with crimson bows, teddy bears, and icing-roofed cottages." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="3"><img src="images/day-2/11-leana-ritz-staircase-emerald.jpg" alt="Emerald Velvet on The Ritz Steps" data-lb-id="10" data-lb-title="Emerald Velvet on The Ritz Steps" data-lb-caption="Leana taking a final turn at the top of the marble staircase framed by gold foliage, red ornaments, and festive garlands." loading="lazy" decoding="async"></div>
             <button type="button" class="carousel-btn prev" aria-label="Previous slide" onclick="stepSlide('ritz-corridor', -1)">&#8249;</button>
             <button type="button" class="carousel-btn next" aria-label="Next slide" onclick="stepSlide('ritz-corridor', 1)">&#8250;</button>
           </div>
@@ -1184,29 +1211,6 @@
             </a>
           </div>
         </div>
-
-        <div class="thoughts-grid">
-          <aside class="thought-box">
-            <div class="thought-header">
-              <span class="thought-author">Kyle&#x27;s Thoughts</span>
-              <span class="thought-tag">The Ritz &amp; The Cake Incident</span>
-            </div>
-            <div class="thought-body">
-            <p>Jet lag had me wide awake in the middle of the night watching the London Eye spin across the Thames, and my morning quest for real coffee ended with a scandalized cafe attendant insisting I order room service—which arrived right as we were lacing up our shoes. Once we reached The Ritz (specifically The Ritz, not The Ritz-Carlton—some travelers kept mixing that up), my Norway overcoat promptly yanked my suit jacket straight off at coat check, earning a polite reminder that gentlemen must keep their jackets on.</p>
-            <p>My &#x27;Dragon&#x27; traditional tea tasted pleasant enough, though anything with dragon in the name really ought to grant a minor healing buff. After two trays of sandwiches, scones, clotted cream, and a surprise fondant birthday cake, I was already at capacity—only to be completely undone by the black cab&#x27;s fold-down jump seats back at the hotel, which sent my cake box sailing into the air and exploding berries onto the London pavement.</p>
-            </div>
-          </aside>
-          <aside class="thought-box">
-            <div class="thought-header">
-              <span class="thought-author">Leana&#x27;s Thoughts</span>
-              <span class="thought-tag">Birthday Surprise &amp; Finery</span>
-            </div>
-            <div class="thought-body">
-            <p>Arriving at The Ritz before the musicians—and before the midday crowd descended—was pure magic. The staff happily took portrait after portrait of all four of us dressed in our holiday finery (we even convinced Dad into a suit and burgundy brocade vest!), which definitely locked in next year&#x27;s Christmas card photo before anyone got rumpled from two hours of tea.</p>
-            <p>Watching Kyle&#x27;s face when the giant cake cart rolled out—followed by his own candlelit birthday cake and gold-edged Ritz cookbook—made all the secret planning worth it. Even if a certain little berry tartlet at the bottom of the takeaway box did not survive the cab ride home, the morning felt straight out of a holiday movie.</p>
-            </div>
-          </aside>
-        </div>
       </section>
 
       <!-- Chapter 2 -->
@@ -1214,12 +1218,22 @@
         <div class="chapter-dot"></div>
         <div class="chapter-meta">
           <span class="time-badge">Mid-Afternoon &middot; Dec 13</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; National Liberal Club &middot; Whitehall Place &nearr;</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; The Royal Horseguards &amp; National Liberal Club &nearr;</a>
         </div>
-        <h2>Behind the Scenes at the National Liberal Club</h2>
+        <h2>Return to The Royal Horseguards: The Flying Cake &amp; Round Two at the Club</h2>
         <p class="chapter-lead">
-          Back at The Royal Horseguards Hotel after trading evening wear for warm walking layers, we chatted with Javier, the delightfully welcoming concierge who retroactively legitimized our morning photo intrusion into the historic club next door. Not only did he arrange our Thames river cruise, he whisked us off on a private behind-the-scenes tour of the National Liberal Club: <em>Downton Abbey</em> filming locations, Winston Churchill&rsquo;s former office (now sensibly converted into a bar), Europe&rsquo;s largest freestanding marble staircase (rebuilt after an unexploded WWII bomb wiped out the original), and a famously cavernous red-carpeted ladies&rsquo; powder room outfitted with original Thomas Crapper fixtures.
+          Our grand return to The Royal Horseguards Hotel started with a bang&mdash;specifically, a boxed Ritz birthday cake launching out of our London black cab and bursting open with berries on the curb. Once we salvaged what we could and traded formalwear for warm walking layers, we chatted with Javier, the delightfully welcoming concierge who retroactively legitimized our morning staircase photo intrusion into the National Liberal Club next door. After booking our Thames river cruise, Javier whisked all four of us off on a behind-the-scenes tour of the club&rsquo;s grand upper floors&mdash;<em>Downton Abbey</em> filming rooms, Winston Churchill&rsquo;s former office (now sensibly converted into a bar), Europe&rsquo;s largest freestanding marble staircase (rebuilt after an unexploded WWII bomb wiped out the original), and a famously cavernous red-carpeted ladies&rsquo; powder room outfitted with original Thomas Crapper fixtures.
         </p>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">Black Cab Jump Seats &amp; The Exploding Cake</span>
+          </div>
+          <div class="thought-body">
+          <p>Most London black cabs have two forward-facing seats and two fold-down jump seats facing backward, which is very fun—and also not something my jet-lagged brain was prepared for. Discombobulated by those magical folding seats while climbing out in front of The Royal Horseguards, I accidentally flung my boxed Ritz birthday cake straight into the air. It hit the pavement and literally exploded with berries, reducing the poor little berry tartlet tucked at the bottom of our patisserie box to absolute smithereens.</p>
+          </div>
+        </aside>
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
@@ -1242,6 +1256,16 @@
           </figure>
         </div>
 
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">A Tale of Two Tours</span>
+          </div>
+          <div class="thought-body">
+          <p>Funny enough, we actually ended up touring the National Liberal Club twice! On Day 1, it was just Kyle and me exploring the historic wine cellar and Victorian lower levels with Million the doorman. Back on Day 2 with my parents along, concierge Javier enthusiastically offered to show us around the grand upper floors. All of the bell staff were so genuinely eager and proud to share the building&#x27;s stories that we would have felt awful admitting we&#x27;d already done part of it—and honestly, each guide brought their own flavor to the history anyway.</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-3">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
@@ -1263,11 +1287,11 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/16-nlc-vintage-fashion-prints.jpg" alt="Framed Prints Along the Gallery Wall" data-lb-id="15" data-lb-title="Framed Prints Along the Gallery Wall" data-lb-caption="Classic eighteenth- and nineteenth-century costume plates tucked along the corridors during concierge Javier&#x27;s behind-the-scenes tour." loading="lazy" decoding="async">
+              <img src="images/day-2/16-nlc-vintage-fashion-prints.jpg" alt="Framed Prints Along the Gallery Wall" data-lb-id="15" data-lb-title="Framed Prints Along the Gallery Wall" data-lb-caption="Classic eighteenth- and nineteenth-century costume plates tucked along the upper corridors during concierge Javier&#x27;s behind-the-scenes tour." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Framed Prints Along the Gallery Wall</div>
-              <p class="photo-desc">Classic eighteenth- and nineteenth-century costume plates tucked along the corridors during concierge Javier&#x27;s behind-the-scenes tour.</p>
+              <p class="photo-desc">Classic eighteenth- and nineteenth-century costume plates tucked along the upper corridors during concierge Javier&#x27;s behind-the-scenes tour.</p>
             </figcaption>
           </figure>
         </div>
@@ -1282,7 +1306,7 @@
         </div>
         <h2>Cotton-Candy Sunset on the Thames</h2>
         <p class="chapter-lead">
-          From Whitehall Gardens we strolled down Victoria Embankment to Westminster Pier and climbed straight to the open upper deck for our sunset voyage to Greenwich&mdash;home of Greenwich Mean Time. Crisp, clear weather painted the sky in cotton-candy pink and gold behind Big Ben as our witty river guide pointed out a floating art museum that famously made more money in one day as a pub than in four years as a gallery, Shakespeare&rsquo;s reconstructed Globe Theatre, and The Anchor pub. Just before Tower Bridge, Leana raced to the stern so the glowing Gothic towers and the Shard framed us in selfies of a lifetime&mdash;right up until the wind near Sir Ian McKellen&rsquo;s riverside pub finally sent us inside for the return glide into Westminster&rsquo;s neon reflections.
+          From Whitehall Gardens we strolled down Victoria Embankment to Westminster Pier and climbed straight to the open upper deck for our sunset voyage to Greenwich&mdash;home of Greenwich Mean Time. Crisp, clear weather painted the sky in cotton-candy pink and gold behind Big Ben as our witty river guide pointed out a floating art museum that famously made more money in one day as a pub than in four years as a gallery, Shakespeare&rsquo;s reconstructed Globe Theatre, and The Anchor pub. After gliding beneath Tower Bridge at dusk, the winter wind near Sir Ian McKellen&rsquo;s riverside pub finally sent us indoors for the return cruise back into Westminster&rsquo;s neon reflections.
         </p>
 
         <div class="photo-grid grid-2">
@@ -1369,6 +1393,16 @@
           </figure>
         </div>
 
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">The Stern-of-the-Boat Masterstroke</span>
+          </div>
+          <div class="thought-body">
+          <p>Running to the stern of the riverboat right before we cleared Tower Bridge might be my proudest travel-photo move of the trip. I figured the back railing was about to become the side facing the bridge, and sure enough—the moment we glided underneath, the glowing Gothic towers, the Shard, and the cotton-candy sunset lined up straight behind us for selfies of a lifetime (right up until the winter wind near Greenwich chased us indoors).</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame ratio-16-10">
@@ -1403,7 +1437,7 @@
         </div>
         <h2>Golden Jubilee Bridge, Winter Market Crowds, &amp; Sunday Roast</h2>
         <p class="chapter-lead">
-          Back on dry land, we crossed the Thames over the Golden Jubilee Footbridge beneath a crisp crescent moon, pausing for glowing views of the London Eye and Big Ben before plunging into the Southbank Centre Winter Market. Its unbeatable location meant every sightseer from the Eye, the river boats, and Shrek&rsquo;s Adventure had the exact same idea, turning our stroll into an energetic penguin walk through glowing purple canopies. Escaping a few blocks east to The Mulberry Bush pub proved to be the birthday dinner jackpot: Leana savored crispy croquettes and adorably named &ldquo;pigs in a duvet,&rdquo; Pauline warmed up with autumn soup, Gary tackled flaky fish and chips (politely declining the mushy peas), and Kyle claimed table supremacy with a towering pork Sunday roast and Yorkshire pudding&mdash;even after losing a round of beer roulette.
+          Back on dry land, we crossed the Thames over the Golden Jubilee Footbridge beneath a crisp crescent moon, pausing for glowing views of the London Eye and Big Ben before plunging into the Southbank Centre Winter Market. After squeezing past the glowing holiday stalls, we escaped a few blocks east to The Mulberry Bush pub for a proper birthday feast: crispy croquettes and &ldquo;pigs in a duvet&rdquo; for Leana, autumn soup for Pauline, flaky fish and chips (minus the mushy peas) for Gary, and Kyle&rsquo;s first-ever British Sunday roast.
         </p>
 
         <div class="photo-grid grid-3">
@@ -1469,6 +1503,16 @@
           </figure>
         </div>
 
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">Penguin-Walking Into Pub Sanctuary</span>
+          </div>
+          <div class="thought-body">
+          <p>Because the Southbank Winter Market sits right next to the London Eye, the river piers, and Shrek&#x27;s Adventure, every single sightseer in central London converged on that walkway at the exact same moment. After doing our best little penguin walk through the glowing canopy, ducking a few blocks east into The Mulberry Bush felt like sanctuary—especially once those adorably named &#x27;pigs in a duvet&#x27; (savory house-style sausages wrapped in crisp bacon) and golden croquettes hit the table.</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame ratio-16-10">
@@ -1480,6 +1524,17 @@
             </figcaption>
           </figure>
         </div>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">Beer Roulette &amp; Sunday Roast Victory</span>
+          </div>
+          <div class="thought-body">
+          <p>I love walking into a restaurant and ordering completely blindly—I take great joy in picking a dish I&#x27;ve never heard of just to be surprised by whatever shows up. &#x27;Beer roulette&#x27; is the exact same game I made up for pubs: walk up to the bar, point at a tap at random, and live with the outcome. At The Mulberry Bush, I played beer roulette and decisively lost, landing on an unexpectedly hoppy, sour pale ale.</p>
+          <p>Dinner itself, however, was a total triumph. I discovered the glorious British tradition of the Sunday roast—crispy pork crowned with a towering Yorkshire pudding, golden roasted potatoes, carrots, and rich gravy that made me the envy of the entire table. Even better, the bartender clocked Dad&#x27;s American accent the instant he spoke and practically teleported ketchup over for his fish and chips.</p>
+          </div>
+        </aside>
 
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
@@ -1512,7 +1567,7 @@
         </div>
         <h2>Trafalgar Encore &amp; Regent Street&rsquo;s Glowing Angels</h2>
         <p class="chapter-lead">
-          Recrossing the Thames past glowing Charing Cross, Gordon&rsquo;s Wine Bar&rsquo;s sparkling wine-bottle Christmas tree, and one more festive stop at Trafalgar Square, we poured the very last of our foot energy into walking all the way up Regent Street. First lit in the years after World War II to brighten London&rsquo;s winter nights&mdash;and reimagined into their signature winged angels in 2015&mdash;the sweeping canopy of golden lights stretched endlessly over double-decker buses, festive windows, and smiling holiday crowds. We wandered back down Whitehall under Big Ben&rsquo;s watch to finally tuck into our &ldquo;besmashed&rdquo; (yet surprisingly delicious!) vanilla-fondant birthday cake before packing up for tomorrow morning&rsquo;s visit to Fortnum &amp; Mason.
+          Recrossing the Thames past glowing Charing Cross, Gordon&rsquo;s Wine Bar&rsquo;s sparkling wine-bottle Christmas tree, and one more festive stop at Trafalgar Square, we poured the very last of our foot energy into walking all the way up Regent Street. First lit in the years after World War II to brighten London&rsquo;s winter nights&mdash;and reimagined into their signature winged angels in 2015&mdash;the sweeping canopy of golden lights stretched endlessly over double-decker buses, festive windows, and smiling holiday crowds before we wandered back down Whitehall under Big Ben&rsquo;s watch.
         </p>
 
         <div class="carousel-card" id="carousel-embankment-trafalgar" data-carousel="embankment-trafalgar">
@@ -1596,18 +1651,6 @@
           </figure>
         </div>
 
-        <div class="photo-grid grid-1">
-          <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-2/47-snowy-owl-santa-shop-window.jpg" alt="A Snowy Owl Farewell Before Besmashed Cake" data-lb-id="46" data-lb-title="A Snowy Owl Farewell Before Besmashed Cake" data-lb-caption="One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason." loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-cap">
-              <div class="photo-title">A Snowy Owl Farewell Before Besmashed Cake</div>
-              <p class="photo-desc">One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason.</p>
-            </figcaption>
-          </figure>
-        </div>
-
         <div class="video-grid video-grid-2">
           <div class="video-card">
             <a class="video-poster" href="https://drive.google.com/file/d/13p3YQ4ZKz57I8kfQm3a_mgzhZih6PfJe/view" target="_blank" rel="noopener" style="background-image: linear-gradient(180deg, rgba(19, 32, 51, 0.56) 0%, rgba(19, 32, 51, 0.86) 100%), url('images/day-2/35-leana-charing-cross-bridge-glow.jpg');">
@@ -1647,28 +1690,27 @@
           </div>
         </div>
 
-        <div class="thoughts-grid">
-          <aside class="thought-box">
-            <div class="thought-header">
-              <span class="thought-author">Kyle&#x27;s Thoughts</span>
-              <span class="thought-tag">Sunday Roast, Angels, &amp; Besmashed Cake</span>
+        <div class="photo-grid grid-1">
+          <figure class="photo-card">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-2/47-snowy-owl-santa-shop-window.jpg" alt="A Snowy Owl Farewell Before Besmashed Cake" data-lb-id="46" data-lb-title="A Snowy Owl Farewell Before Besmashed Cake" data-lb-caption="One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason." loading="lazy" decoding="async">
             </div>
-            <div class="thought-body">
-            <p>If I lost beer roulette at The Mulberry Bush by picking an unexpectedly hoppy, sour pale ale, I won dinner hands-down with my first proper British Sunday roast—crispy pork, a towering Yorkshire pudding, roasted potatoes, carrots, and gravy that made me the envy of the table. Even better, the bartender clocked Dad&#x27;s American accent immediately and practically teleported ketchup to the table for his fish and chips.</p>
-            <p>Walking all the way up Regent Street beneath the glowing angels used every last ounce of foot energy, so getting back to the room to dig into our &#x27;besmashed&#x27; Ritz cake was the ultimate reward. I am usually suspicious of fondant, yet even the vanilla fondant was genuinely good—which I promptly chased with two leftover morning pastries while frantically packing for Fortnum &amp; Mason (forever &#x27;Fort Num&#x27; in my heart).</p>
-            </div>
-          </aside>
-          <aside class="thought-box">
-            <div class="thought-header">
-              <span class="thought-author">Leana&#x27;s Thoughts</span>
-              <span class="thought-tag">Tower Bridge Selfies &amp; Pigs in a Duvet</span>
-            </div>
-            <div class="thought-body">
-            <p>Running to the stern of the riverboat right before we cleared Tower Bridge might be my proudest travel-photo move of the trip. As soon as we passed underneath, the glowing bridge and the cotton-candy sunset lined up straight behind us for selfies of a lifetime—right up until the river breeze near Greenwich chased us indoors.</p>
-            <p>After penguin-walking through the wall-to-wall crowds at the Southbank Winter Market, ducking into The Mulberry Bush felt like sanctuary. Those adorably named &#x27;pigs in a duvet&#x27;—savory sausages wrapped in bacon—and crispy croquettes were unreal, and finishing Kyle&#x27;s birthday strolling under Regent Street&#x27;s golden angels couldn&#x27;t have been more festive.</p>
-            </div>
-          </aside>
+            <figcaption class="photo-cap">
+              <div class="photo-title">A Snowy Owl Farewell Before Besmashed Cake</div>
+              <p class="photo-desc">One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason.</p>
+            </figcaption>
+          </figure>
         </div>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">Besmashed Cake &amp; Packing for &#x27;Fort Num&#x27;</span>
+          </div>
+          <div class="thought-body">
+          <p>Strolling all the way up Regent Street beneath the glowing angels used every last ounce of foot energy, which made heading back upstairs to finally tuck into our &#x27;besmashed&#x27; Ritz birthday cake feel doubly earned. I&#x27;m usually pretty suspicious of fondant, yet even the vanilla-flavored fondant turned out to be genuinely delicious—which I promptly chased with two leftover morning pastries while frantically packing for tomorrow morning&#x27;s stop at Fortnum &amp; Mason (forever &#x27;Fort Num&#x27; in my heart).</p>
+          </div>
+        </aside>
       </section>
 
     </div>
@@ -1704,7 +1746,7 @@
 
   <script>
     /* Interactive Route Map (Leaflet + Esri) */
-    const DAY_STOPS = [{"num": 1, "name": "The Royal Horseguards Hotel & National Liberal Club", "time": "Morning & Mid-Afternoon \u00b7 Whitehall", "lat": 51.506, "lng": -0.1239, "note": "Early morning views of the London Eye, formal holiday portraits by the grand staircase tree, and an afternoon behind-the-scenes tour with concierge Javier."}, {"num": 2, "name": "The Ritz London", "time": "Late Morning \u2013 Early Afternoon \u00b7 Piccadilly", "lat": 51.5069, "lng": -0.1415, "note": "Champagne, four bespoke teas, silver tiers of sandwiches, warm scones, clotted cream, a gold-edged Ritz cookbook, and one adventurous fondant birthday cake."}, {"num": 3, "name": "Westminster Pier", "time": "Late Afternoon \u00b7 River Thames", "lat": 51.5015, "lng": -0.1236, "note": "Boarding the open upper deck beneath Big Ben and cotton-candy skies for a sunset sightseeing cruise downriver toward Greenwich."}, {"num": 4, "name": "Tower Bridge", "time": "Twilight \u00b7 River Thames", "lat": 51.5055, "lng": -0.0754, "note": "Gliding past Shakespeare's Globe and under the illuminated Gothic towers as Leana claimed the stern for sunset selfies framed by the Shard."}, {"num": 5, "name": "Greenwich Pier (Turnaround)", "time": "Dusk \u00b7 Greenwich", "lat": 51.4834, "lng": -0.0097, "note": "Home of Greenwich Mean Time\u2014and the breezy point where the winter chill convinced everyone to head inside for the ride back to Westminster."}, {"num": 6, "name": "Southbank Centre Winter Market", "time": "Evening \u00b7 South Bank", "lat": 51.5055, "lng": -0.1183, "note": "Crossing the Golden Jubilee Footbridge into glowing purple garlands, fairy lights, and a shoulder-to-shoulder holiday penguin walk beside the London Eye."}, {"num": 7, "name": "The Mulberry Bush Pub", "time": "Evening \u00b7 Upper Ground", "lat": 51.5071, "lng": -0.1102, "note": "Birthday dinner of Sunday pork roast with Yorkshire pudding, pigs in a duvet, crispy croquettes, autumn soup, and flaky fish and chips."}, {"num": 8, "name": "Trafalgar Square & Gordon's Wine Bar", "time": "Late Evening \u00b7 Westminster", "lat": 51.5082, "lng": -0.1278, "note": "Spotting a glowing wine-bottle Christmas tree on our return walk before stopping for one more festive portrait beneath the Trafalgar Square tree."}, {"num": 9, "name": "Regent Street's Spirits of Christmas", "time": "Late Evening \u00b7 West End", "lat": 51.5092, "lng": -0.1348, "note": "Using the very last of our foot energy to stroll beneath giant illuminated angels and holiday tour buses before heading back for birthday cake."}];
+    const DAY_STOPS = [{"num": 1, "name": "The Royal Horseguards Hotel & National Liberal Club", "time": "Morning & Mid-Afternoon \u00b7 Whitehall", "lat": 51.506, "lng": -0.1239, "note": "Early morning views of the London Eye, an airborne black-cab cake mishap out front, and concierge Javier's upper-floor tour of the National Liberal Club."}, {"num": 2, "name": "The Ritz London", "time": "Late Morning \u2013 Early Afternoon \u00b7 Piccadilly", "lat": 51.5069, "lng": -0.1415, "note": "Champagne, four bespoke teas, silver tiers of sandwiches, warm scones, clotted cream, a gold-edged Ritz cookbook, and a candlelit fondant birthday cake."}, {"num": 3, "name": "Westminster Pier", "time": "Late Afternoon \u00b7 River Thames", "lat": 51.5015, "lng": -0.1236, "note": "Boarding the open upper deck beneath Big Ben and cotton-candy skies for a sunset sightseeing cruise downriver toward Greenwich."}, {"num": 4, "name": "Tower Bridge", "time": "Twilight \u00b7 River Thames", "lat": 51.5055, "lng": -0.0754, "note": "Gliding past Shakespeare's Globe and under the illuminated Gothic towers as Leana claimed the stern for sunset selfies framed by the Shard."}, {"num": 5, "name": "Greenwich Pier (Turnaround)", "time": "Dusk \u00b7 Greenwich", "lat": 51.4834, "lng": -0.0097, "note": "Home of Greenwich Mean Time\u2014and the breezy point where the winter chill convinced everyone to head inside for the ride back to Westminster."}, {"num": 6, "name": "Southbank Centre Winter Market", "time": "Evening \u00b7 South Bank", "lat": 51.5055, "lng": -0.1183, "note": "Crossing the Golden Jubilee Footbridge into glowing purple garlands, fairy lights, and a shoulder-to-shoulder holiday penguin walk beside the London Eye."}, {"num": 7, "name": "The Mulberry Bush Pub", "time": "Evening \u00b7 Upper Ground", "lat": 51.5071, "lng": -0.1102, "note": "Birthday dinner of Sunday pork roast with Yorkshire pudding, beer roulette, pigs in a duvet, crispy croquettes, autumn soup, and flaky fish and chips."}, {"num": 8, "name": "Trafalgar Square & Gordon's Wine Bar", "time": "Late Evening \u00b7 Westminster", "lat": 51.5082, "lng": -0.1278, "note": "Spotting a glowing wine-bottle Christmas tree on our return walk before stopping for one more festive portrait beneath the Trafalgar Square tree."}, {"num": 9, "name": "Regent Street's Spirits of Christmas", "time": "Late Evening \u00b7 West End", "lat": 51.5092, "lng": -0.1348, "note": "Using the very last of our foot energy to stroll beneath giant illuminated angels and holiday tour buses before heading back for birthday cake."}];
     let dayMap = null;
     let mapMarkers = [];
     let dayBounds = null;
@@ -1790,7 +1832,7 @@
     initDayMap();
 
     /* Swipeable Carousels */
-    const CAROUSEL_DATA = {"ritz-corridor": [{"title": "Treasures in The Ritz Display Case", "caption": "Velvet Christmas stockings, signature tea tins, plush bears, and an official Ritz London edition of Monopoly gleaming behind brass-trimmed glass."}, {"title": "Gilded Reflections Down the Long Gallery", "caption": "Catching a quick mirror portrait amid crystal chandeliers, patterned carpets, and brass-framed panels on our way out of afternoon tea."}, {"title": "Gift Bags Beneath the Gingerbread Arch", "caption": "Kyle holding his cookbook and the soon-to-be-airborne birthday cake box beneath an archway overflowing with crimson bows, teddy bears, and icing-roofed cottages."}, {"title": "Emerald Velvet on The Ritz Steps", "caption": "Leana taking a final turn at the top of the marble staircase framed by gold foliage, red ornaments, and festive garlands."}], "embankment-trafalgar": [{"title": "Neon-Lit Decks Along the South Bank", "caption": "An unexpectedly photogenic splash of London street grit\u2014discarded skateboard decks scattered beneath purple architectural lighting."}, {"title": "Back Across the River Toward Charing Cross", "caption": "Leana striding north across the cable-stayed footbridge with Embankment Place ablaze in festive crimson and emerald behind her."}, {"title": "A Wine-Bottle Tree at Gordon's Wine Bar", "caption": "Peering down from the walkway onto London's oldest wine bar, where dozens of illuminated green wine bottles formed a glowing holiday tree."}, {"title": "One More Bite at Trafalgar Square", "caption": "Leana enjoying a warm flaky market treat on the stone terrace while the Norwegian Christmas tree twinkled over her shoulder."}, {"title": "Nighttime Quartet Beneath Nelson's Column", "caption": "All four travelers squeezing into one festive frame overlooking Trafalgar Square before rallying for our grand finale walk."}], "regent-street-angels": [{"title": "Capturing the Winged Canopy", "caption": "Leana lining up the sweeping curve of glowing angels right from the Regent Street curb."}, {"title": "Golden Wings & a Message of Hope", "caption": "Up close beneath thousands of warm LEDs suspended between Regent Street's floodlit neoclassical facades."}, {"title": "Window Shopping Under Golden Wings", "caption": "Pauline and Leana silhouetted against a glowing West End handbag display complete with its own winged angel and miniature London skyline."}, {"title": "Starburst Angel Above Jermyn Street", "caption": "A cool silver-and-gold winged figure flanked by eight-pointed stars lighting up the side streets just off Regent Street."}, {"title": "The Santa Special Christmas Lights Tour", "caption": "An open-top red double-decker packed with bundled-up sightseers rolling past the glittering canopy on Regent Street."}]};
+    const CAROUSEL_DATA = {"ritz-corridor": [{"title": "Treasures in The Ritz Display Case", "caption": "Velvet Christmas stockings, signature tea tins, plush bears, and an official Ritz London edition of Monopoly gleaming behind brass-trimmed glass."}, {"title": "Gilded Reflections Down the Long Gallery", "caption": "Catching a quick mirror portrait amid crystal chandeliers, patterned carpets, and brass-framed panels on our way out of afternoon tea."}, {"title": "Gift Bags Beneath the Gingerbread Arch", "caption": "Kyle holding his Ritz cookbook and boxed birthday cake beneath an archway overflowing with crimson bows, teddy bears, and icing-roofed cottages."}, {"title": "Emerald Velvet on The Ritz Steps", "caption": "Leana taking a final turn at the top of the marble staircase framed by gold foliage, red ornaments, and festive garlands."}], "embankment-trafalgar": [{"title": "Neon-Lit Decks Along the South Bank", "caption": "An unexpectedly photogenic splash of London street grit\u2014discarded skateboard decks scattered beneath purple architectural lighting."}, {"title": "Back Across the River Toward Charing Cross", "caption": "Leana striding north across the cable-stayed footbridge with Embankment Place ablaze in festive crimson and emerald behind her."}, {"title": "A Wine-Bottle Tree at Gordon's Wine Bar", "caption": "Peering down from the walkway onto London's oldest wine bar, where dozens of illuminated green wine bottles formed a glowing holiday tree."}, {"title": "One More Bite at Trafalgar Square", "caption": "Leana enjoying a warm flaky market treat on the stone terrace while the Norwegian Christmas tree twinkled over her shoulder."}, {"title": "Nighttime Quartet Beneath Nelson's Column", "caption": "All four travelers squeezing into one festive frame overlooking Trafalgar Square before rallying for our grand finale walk."}], "regent-street-angels": [{"title": "Capturing the Winged Canopy", "caption": "Leana lining up the sweeping curve of glowing angels right from the Regent Street curb."}, {"title": "Golden Wings & a Message of Hope", "caption": "Up close beneath thousands of warm LEDs suspended between Regent Street's floodlit neoclassical facades."}, {"title": "Window Shopping Under Golden Wings", "caption": "Pauline and Leana silhouetted against a glowing West End handbag display complete with its own winged angel and miniature London skyline."}, {"title": "Starburst Angel Above Jermyn Street", "caption": "A cool silver-and-gold winged figure flanked by eight-pointed stars lighting up the side streets just off Regent Street."}, {"title": "The Santa Special Christmas Lights Tour", "caption": "An open-top red double-decker packed with bundled-up sightseers rolling past the glittering canopy on Regent Street."}]};
     const carouselState = {
       'ritz-corridor': 0,
       'embankment-trafalgar': 0,
