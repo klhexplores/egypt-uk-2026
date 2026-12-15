@@ -449,16 +449,22 @@
       font-size: clamp(1.4rem, 2.6vw, 1.9rem);
       color: var(--primary);
       line-height: 1.24;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .chapter-lead {
       font-size: 0.98rem;
       color: var(--text);
       max-width: 820px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+    .story-bridge {
+      font-size: 0.97rem;
+      color: var(--text);
+      max-width: 820px;
+      margin: 22px 0 20px;
     }
 
-    /* 6. Photo Grids */
+    /* 6. Photo Grids & Story Splits */
     .photo-grid {
       display: grid;
       gap: 18px;
@@ -470,7 +476,13 @@
     .grid-1 { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-asym { grid-template-columns: 1.38fr 1fr; }
+    .story-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: center;
+      margin: 20px 0;
+    }
 
     .photo-card {
       background: var(--surface);
@@ -753,7 +765,7 @@
       border-color: var(--accent);
     }
 
-    /* 9. Inline Traveler Thought Boxes */
+    /* 9. Woven Traveler Thought Boxes */
     .thought-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -761,10 +773,13 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 18px 22px;
-      margin: 22px 0;
+      margin: 18px 0 22px;
     }
     .thought-box:last-child {
       margin-bottom: 0;
+    }
+    .thought-box.thought-in-split {
+      margin: 0;
     }
     .thought-box.thought-leana {
       border-left-color: var(--primary);
@@ -955,7 +970,7 @@
 
     @media (max-width: 820px) {
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-asym, .video-grid-2 { grid-template-columns: 1fr; }
+      .story-split, .video-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -1069,8 +1084,20 @@
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5069,-0.1415" target="_blank" rel="noopener">&#128205; The Ritz London &middot; Piccadilly &nearr;</a>
         </div>
         <h2>Black-Tie Finery &amp; Christmas Afternoon Tea at The Ritz</h2>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">3 AM Jet Lag &amp; The Room-Service Coffee Quest</span>
+          </div>
+          <div class="thought-body">
+          <p>I woke up way too early—3:00 in the morning, completely convinced it was 6:00 AM—and lay there watching the London Eye spin across the river for ages before drifting in and out of sleep until it was finally time to get up. Everybody downstairs loved my burgundy birthday suit, which was a great start.</p>
+          <p>Room coffee is never sufficient, so I went down to the little cafe to fetch real cups for us—only for the attendant to look genuinely shocked that I would carry anything back to my room myself and inform me, &#x27;Well, you just order room service for that.&#x27; Naturally, &#x27;twenty minutes&#x27; stretched to forty-five, so a tray of coffees and extra croissants knocked on our door right as we were putting on our shoes to leave.</p>
+          </div>
+        </aside>
+
         <p class="chapter-lead">
-          After a jet-lagged false dawn watching the London Eye spin across the Thames&mdash;and a comical room-service sprint delivering extra croissants right as we laced up our shoes&mdash;we dressed to the nines for Kyle&rsquo;s birthday centerpiece: Christmas Afternoon Tea at The Ritz London. Snapping a few festive portraits on the grand staircase next door before catching a cab to Piccadilly, we arrived ahead of even the musicians, which let us claim the chandelier-lit entrance for holiday photos before the midday rush arrived. Inside the crimson-draped salon, bubbly Ritz Champagne gave way to four bespoke teas (Christmas spice for Leana, English Breakfast for Pauline, chocolate tea for Gary, and a pleasantly mild Dragon blend for Kyle), endless silver tiers of finger sandwiches, warm scones with thick clotted cream, a gold-edged Ritz cookbook, and a surprise candlelit fondant cake packed with berries.
+          Dressed in our holiday finest&mdash;Gary in a suit and burgundy brocade vest, Pauline in black with beaded sleeves, Kyle in his burgundy three-piece suit, and Leana in emerald velvet&mdash;we paused by the grand marble staircase next door for festive portraits before catching a cab over to Piccadilly for Kyle&rsquo;s birthday centerpiece: Christmas Afternoon Tea at The Ritz London.
         </p>
 
         <div class="photo-grid grid-2">
@@ -1094,27 +1121,43 @@
           </figure>
         </div>
 
-        <aside class="thought-box thought-kyle">
+        <aside class="thought-box thought-leana">
           <div class="thought-header">
-            <span class="thought-author">Kyle&#x27;s Thoughts</span>
-            <span class="thought-tag">3 AM Jet Lag, Room Service, &amp; The Coat Check Heist</span>
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">Ahead of the Musicians</span>
           </div>
           <div class="thought-body">
-          <p>Jet lag had me wide awake at 3:00 in the morning watching the London Eye spin across the Thames, convinced it was 6:00 AM. Later, when room coffee wouldn&#x27;t cut it, I went downstairs to the cafe—only for the attendant to look genuinely scandalized that I would carry my own coffee upstairs and insist I order room service instead. Twenty minutes turned into forty-five, so a tray of coffees and extra croissants arrived right as we were lacing up our shoes to make tea.</p>
-          <p>Once we reached The Ritz (specifically The Ritz, not The Ritz-Carlton—some travelers kept mixing that up), my Norway overcoat promptly yanked my suit jacket straight off with it at coat check, earning a polite reminder that gentlemen must keep their jackets on. Even my &#x27;Dragon&#x27; traditional tea turned out to be surprisingly mild—honestly, anything with dragon in the name really ought to grant a minor healing buff.</p>
+          <p>We arrived at The Ritz even earlier than the musicians, greeted by a delightfully top-hatted doorman who sent us straight inside where another gentleman happily snapped portrait after portrait of all four of us. He warned that the hallway would be crawling with people in twenty minutes—and getting those shots before we sat down for two hours of tea meant nobody was rumpled yet. Next year&#x27;s Christmas card is officially locked in (and yes, we even talked Dad into a suit and burgundy brocade vest!).</p>
           </div>
         </aside>
 
-        <div class="photo-grid grid-3">
+        <div class="story-split">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/03-ritz-entrance-quartet.jpg" alt="Early Arrival at The Ritz London" data-lb-id="2" data-lb-title="Early Arrival at The Ritz London" data-lb-caption="Arriving ahead of the musicians—and the midday hallway crowd—to claim next year&#x27;s Christmas card photo beneath gilded candelabra and nutcrackers." loading="lazy" decoding="async">
+              <img src="images/day-2/03-ritz-entrance-quartet.jpg" alt="Early Arrival at The Ritz London" data-lb-id="2" data-lb-title="Early Arrival at The Ritz London" data-lb-caption="Claiming next year&#x27;s Christmas card photo beneath gilded candelabra and nutcrackers before the midday crowd descended." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Early Arrival at The Ritz London</div>
-              <p class="photo-desc">Arriving ahead of the musicians—and the midday hallway crowd—to claim next year&#x27;s Christmas card photo beneath gilded candelabra and nutcrackers.</p>
+              <p class="photo-desc">Claiming next year&#x27;s Christmas card photo beneath gilded candelabra and nutcrackers before the midday crowd descended.</p>
             </figcaption>
           </figure>
+        <aside class="thought-box thought-kyle thought-in-split">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">The Norway Coat Heist &amp; Tea-Room Decorum</span>
+          </div>
+          <div class="thought-body">
+          <p>I had worn my trusty Norway overcoat over my suit jacket, and the second I slipped it off at coat check, it sucked my suit jacket clean off with it. The coat-check lady very politely informed me that gentlemen must wear jackets inside, so I had to rescue my suit coat out of my other coat before we could even sit down.</p>
+          <p>Never mind that once seated, a couple of other men took their jackets right back off in a flagrant breach of decorum—even after being reminded to put them back on. One had children with him, which I&#x27;ll allow; the other was plainly a childless misanthrope. Also, for the record: it is specifically The Ritz, not The Ritz-Carlton. I won&#x27;t name names on who kept mixing that up, though it rhymes with &#x27;your parents.&#x27;</p>
+          </div>
+        </aside>
+        </div>
+
+        <p class="story-bridge">
+          Seated among the very first guests in the crimson-draped salon, we opened with bubbly Ritz Champagne and four bespoke teas&mdash;Christmas spice for Leana, English Breakfast for Pauline, chocolate tea for Gary, and a traditional Dragon blend for Kyle&mdash;before the gleaming silver tea tower arrived loaded with smoked salmon rolls on tiny bagels, cucumber, turkey, cheddar, savory brown-bread sandwiches, patisserie desserts, and warm scones with thick clotted cream.
+        </p>
+
+        <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
               <img src="images/day-2/04-ritz-tea-tower-pauline.jpg" alt="Champagne Flutes &amp; the Silver Tea Tower" data-lb-id="3" data-lb-title="Champagne Flutes &amp; the Silver Tea Tower" data-lb-caption="Pauline smiling behind a gleaming three-tier stand stacked with smoked salmon rolls, delicate finger sandwiches, and patisserie creations." loading="lazy" decoding="async">
@@ -1126,23 +1169,23 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/05-ritz-scones-clotted-cream.jpg" alt="Warm Scones, Clotted Cream, &amp; Second Sandwiches" data-lb-id="4" data-lb-title="Warm Scones, Clotted Cream, &amp; Second Sandwiches" data-lb-caption="Just when we thought we were full, warm plain and raisin scones arrived alongside thick clotted cream, berry jam, and a fresh tray of sandwiches." loading="lazy" decoding="async">
+              <img src="images/day-2/05-ritz-scones-clotted-cream.jpg" alt="Warm Scones, Clotted Cream, &amp; Second Sandwiches" data-lb-id="4" data-lb-title="Warm Scones, Clotted Cream, &amp; Second Sandwiches" data-lb-caption="Warm plain and raisin scones arriving alongside thick clotted cream, berry jam, and a fresh replacement tray of sandwiches." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Warm Scones, Clotted Cream, &amp; Second Sandwiches</div>
-              <p class="photo-desc">Just when we thought we were full, warm plain and raisin scones arrived alongside thick clotted cream, berry jam, and a fresh tray of sandwiches.</p>
+              <p class="photo-desc">Warm plain and raisin scones arriving alongside thick clotted cream, berry jam, and a fresh replacement tray of sandwiches.</p>
             </figcaption>
           </figure>
         </div>
 
-        <aside class="thought-box thought-leana">
+        <aside class="thought-box thought-kyle">
           <div class="thought-header">
-            <span class="thought-author">Leana&#x27;s Thoughts</span>
-            <span class="thought-tag">Beating the Crowd &amp; Birthday Surprises</span>
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">Dragon Tea &amp; The Terrifying Cake Cart</span>
           </div>
           <div class="thought-body">
-          <p>Arriving at The Ritz before the musicians—and before the midday crowd descended—was pure magic. The staff happily took portrait after portrait of all four of us dressed in our holiday finery (we even convinced Dad into a suit and burgundy brocade vest!), which definitely locked in next year&#x27;s Christmas card photo before anyone got rumpled from two hours of tea.</p>
-          <p>Watching Kyle&#x27;s face when the giant cake cart rolled out—followed by his own candlelit birthday cake and gold-edged Ritz cookbook—made all the secret planning worth it. By the time the staff gently nudged us toward the exit, the whole morning felt straight out of a holiday movie.</p>
+          <p>My &#x27;Dragon&#x27; traditional tea turned out to be pleasantly mild—which felt like false advertising, because anything with dragon in its name ought to grant at least a minor magical healing effect. After the tiered sandwiches, patisserie desserts, warm scones with clotted cream, and a surprise second tray of sandwiches, I was already at absolute capacity.</p>
+          <p>That was the exact moment Leana announced she had arranged an extra treat—just as Ritz waiters rolled out a cart loaded with enormous, feed-twenty-people cakes. Fortunately, mine turned out to be a personal, candlelit fondant cake packed with berries, accompanied by a handsome gold-edged Ritz cookbook. We lingered so happily that the staff eventually had to nudge us politely toward the door—into a hallway now packed wall-to-wall with crowds chasing the exact Christmas photos we&#x27;d already claimed.</p>
           </div>
         </aside>
 
@@ -1158,11 +1201,11 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/07-kyle-birthday-champagne-toast.jpg" alt="Raising a Glass of Ritz Champagne" data-lb-id="6" data-lb-title="Raising a Glass of Ritz Champagne" data-lb-caption="Celebrating thirty-five in the crimson-draped salon—suit jacket safely rescued after Kyle&#x27;s Norway coat tried to steal it at coat check." loading="lazy" decoding="async">
+              <img src="images/day-2/07-kyle-birthday-champagne-toast.jpg" alt="Raising a Glass of Ritz Champagne" data-lb-id="6" data-lb-title="Raising a Glass of Ritz Champagne" data-lb-caption="Toasting thirty-five in the crimson-draped salon with suit jacket safely restored." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Raising a Glass of Ritz Champagne</div>
-              <p class="photo-desc">Celebrating thirty-five in the crimson-draped salon—suit jacket safely rescued after Kyle&#x27;s Norway coat tried to steal it at coat check.</p>
+              <p class="photo-desc">Toasting thirty-five in the crimson-draped salon with suit jacket safely restored.</p>
             </figcaption>
           </figure>
         </div>
@@ -1221,9 +1264,6 @@
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; The Royal Horseguards &amp; National Liberal Club &nearr;</a>
         </div>
         <h2>Return to The Royal Horseguards: The Flying Cake &amp; Round Two at the Club</h2>
-        <p class="chapter-lead">
-          Our grand return to The Royal Horseguards Hotel started with a bang&mdash;specifically, a boxed Ritz birthday cake launching out of our London black cab and bursting open with berries on the curb. Once we salvaged what we could and traded formalwear for warm walking layers, we chatted with Javier, the delightfully welcoming concierge who retroactively legitimized our morning staircase photo intrusion into the National Liberal Club next door. After booking our Thames river cruise, Javier whisked all four of us off on a behind-the-scenes tour of the club&rsquo;s grand upper floors&mdash;<em>Downton Abbey</em> filming rooms, Winston Churchill&rsquo;s former office (now sensibly converted into a bar), Europe&rsquo;s largest freestanding marble staircase (rebuilt after an unexploded WWII bomb wiped out the original), and a famously cavernous red-carpeted ladies&rsquo; powder room outfitted with original Thomas Crapper fixtures.
-        </p>
 
         <aside class="thought-box thought-kyle">
           <div class="thought-header">
@@ -1231,18 +1271,22 @@
             <span class="thought-tag">Black Cab Jump Seats &amp; The Exploding Cake</span>
           </div>
           <div class="thought-body">
-          <p>Most London black cabs have two forward-facing seats and two fold-down jump seats facing backward, which is very fun—and also not something my jet-lagged brain was prepared for. Discombobulated by those magical folding seats while climbing out in front of The Royal Horseguards, I accidentally flung my boxed Ritz birthday cake straight into the air. It hit the pavement and literally exploded with berries, reducing the poor little berry tartlet tucked at the bottom of our patisserie box to absolute smithereens.</p>
+          <p>Most London black cabs have two forward-facing seats and two fold-down jump seats facing backward—which is very fun, and also not something my brain was ready for. Completely discombobulated by those magical folding seats while climbing out in front of The Royal Horseguards, I accidentally flung my boxed Ritz birthday cake straight into the air. It slammed onto the pavement and literally exploded with berries, smashing the poor little berry tartlet tucked at the bottom of our patisserie box to absolute smithereens.</p>
           </div>
         </aside>
+
+        <p class="chapter-lead">
+          Once we salvaged what remained of the cake and traded formalwear for warm walking layers, we chatted with concierge Javier&mdash;who cheerfully legitimized our morning staircase photo intrusion into the National Liberal Club next door. After booking our Thames river cruise, he whisked all four of us through the club&rsquo;s grand upper floors: <em>Downton Abbey</em> filming locations, Winston Churchill&rsquo;s former office (now sensibly converted into a bar), and Europe&rsquo;s largest freestanding marble staircase, rebuilt after an unexploded WWII bomb wiped out the original.
+        </p>
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-2">
-              <img src="images/day-2/13-nlc-cavernous-ladies-powder-room.jpg" alt="The Surprisingly Cavernous Ladies&#x27; Powder Room" data-lb-id="12" data-lb-title="The Surprisingly Cavernous Ladies&#x27; Powder Room" data-lb-caption="Long after women were finally welcomed beyond the old balcony, the club went all out with red carpet, granite vanities, gold-framed mirrors, and original Thomas Crapper fixtures." loading="lazy" decoding="async">
+              <img src="images/day-2/13-nlc-cavernous-ladies-powder-room.jpg" alt="The Surprisingly Cavernous Ladies&#x27; Powder Room" data-lb-id="12" data-lb-title="The Surprisingly Cavernous Ladies&#x27; Powder Room" data-lb-caption="Red carpet, granite vanities, gold-framed mirrors, and original Thomas Crapper fixtures tucked upstairs in the former gentlemen&#x27;s club." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">The Surprisingly Cavernous Ladies&#x27; Powder Room</div>
-              <p class="photo-desc">Long after women were finally welcomed beyond the old balcony, the club went all out with red carpet, granite vanities, gold-framed mirrors, and original Thomas Crapper fixtures.</p>
+              <p class="photo-desc">Red carpet, granite vanities, gold-framed mirrors, and original Thomas Crapper fixtures tucked upstairs in the former gentlemen&#x27;s club.</p>
             </figcaption>
           </figure>
           <figure class="photo-card">
@@ -1262,7 +1306,7 @@
             <span class="thought-tag">A Tale of Two Tours</span>
           </div>
           <div class="thought-body">
-          <p>Funny enough, we actually ended up touring the National Liberal Club twice! On Day 1, it was just Kyle and me exploring the historic wine cellar and Victorian lower levels with Million the doorman. Back on Day 2 with my parents along, concierge Javier enthusiastically offered to show us around the grand upper floors. All of the bell staff were so genuinely eager and proud to share the building&#x27;s stories that we would have felt awful admitting we&#x27;d already done part of it—and honestly, each guide brought their own flavor to the history anyway.</p>
+          <p>Funny enough, we actually ended up touring parts of the National Liberal Club twice! On Day 1, it was just Kyle and me exploring the historic wine cellar and Victorian lower levels with Million the doorman. Back on Day 2 with my parents joining us, concierge Javier was thrilled to lead all four of us through the grand upper floors. All of the bell staff were so genuinely eager to share the building&#x27;s stories that we would have felt awful admitting we&#x27;d already done part of it—and honestly, each guide brought their own flavor to it anyway.</p>
           </div>
         </aside>
 
@@ -1295,6 +1339,16 @@
             </figcaption>
           </figure>
         </div>
+
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">The Cavernous Ladies&#x27; Powder Room</span>
+          </div>
+          <div class="thought-body">
+          <p>Between the Downton Abbey rooms and grand architecture, the biggest surprise of Javier&#x27;s tour was getting to step inside the ladies&#x27; restroom. For decades this was strictly a gentlemen&#x27;s club with no women&#x27;s restroom at all—women were relegated to sitting on a balcony and watching the men from afar. Once that rule was thankfully overturned, they didn&#x27;t settle for some tiny closet: they built a cavernous red-carpeted powder room with easily ten stalls, five makeup stations, six sinks, and toilets designed by the original Thomas Crapper.</p>
+          </div>
+        </aside>
       </section>
 
       <!-- Chapter 3 -->
@@ -1306,17 +1360,17 @@
         </div>
         <h2>Cotton-Candy Sunset on the Thames</h2>
         <p class="chapter-lead">
-          From Whitehall Gardens we strolled down Victoria Embankment to Westminster Pier and climbed straight to the open upper deck for our sunset voyage to Greenwich&mdash;home of Greenwich Mean Time. Crisp, clear weather painted the sky in cotton-candy pink and gold behind Big Ben as our witty river guide pointed out a floating art museum that famously made more money in one day as a pub than in four years as a gallery, Shakespeare&rsquo;s reconstructed Globe Theatre, and The Anchor pub. After gliding beneath Tower Bridge at dusk, the winter wind near Sir Ian McKellen&rsquo;s riverside pub finally sent us indoors for the return cruise back into Westminster&rsquo;s neon reflections.
+          From Whitehall Gardens we strolled down Victoria Embankment to Westminster Pier and claimed open-air seats on the top deck for our sunset cruise to Greenwich&mdash;home of Greenwich Mean Time. Crisp winter weather painted pastel skies behind Big Ben as our witty guide pointed out a ship that went bankrupt as a floating art museum only to make more in a single day as a pub than in four years as a gallery, alongside Shakespeare&rsquo;s reconstructed Globe Theatre and The Anchor pub.
         </p>
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/17-whitehall-place-walk-to-river.jpg" alt="Striding Toward the Thames Along Whitehall Place" data-lb-id="16" data-lb-title="Striding Toward the Thames Along Whitehall Place" data-lb-caption="Changed out of black tie and into warm winter layers, Kyle, Pauline, and Gary head toward Westminster Pier with cameras ready." loading="lazy" decoding="async">
+              <img src="images/day-2/17-whitehall-place-walk-to-river.jpg" alt="Striding Toward the Thames Along Whitehall Place" data-lb-id="16" data-lb-title="Striding Toward the Thames Along Whitehall Place" data-lb-caption="Changed out of formalwear and into warm winter layers, Kyle, Pauline, and Gary head toward Westminster Pier with cameras ready." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Striding Toward the Thames Along Whitehall Place</div>
-              <p class="photo-desc">Changed out of black tie and into warm winter layers, Kyle, Pauline, and Gary head toward Westminster Pier with cameras ready.</p>
+              <p class="photo-desc">Changed out of formalwear and into warm winter layers, Kyle, Pauline, and Gary head toward Westminster Pier with cameras ready.</p>
             </figcaption>
           </figure>
           <figure class="photo-card">
@@ -1372,6 +1426,16 @@
           </figure>
         </div>
 
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">The Stern-of-the-Boat Masterstroke</span>
+          </div>
+          <div class="thought-body">
+          <p>Right before we reached Tower Bridge, I had the idea to dart straight to the back of the boat and wait—figuring the stern railing was about to become the side facing the bridge. Sure enough, the second we glided underneath, the illuminated Gothic towers, the Shard, and the cotton-candy sunset lined up directly behind us for selfies of a lifetime.</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-4-3">
@@ -1384,22 +1448,22 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-2/24-tower-bridge-stern-selfie.jpg" alt="Leana&#x27;s Stern-of-the-Boat Masterstroke" data-lb-id="23" data-lb-title="Leana&#x27;s Stern-of-the-Boat Masterstroke" data-lb-caption="Racing to the back railing paid off the moment we cleared the bridge, lining up the illuminated towers and the crimson-tipped Shard directly behind us." loading="lazy" decoding="async">
+              <img src="images/day-2/24-tower-bridge-stern-selfie.jpg" alt="Leana&#x27;s Stern-of-the-Boat Masterstroke" data-lb-id="23" data-lb-title="Leana&#x27;s Stern-of-the-Boat Masterstroke" data-lb-caption="Waiting by the back railing paid off the moment we cleared the bridge, lining up the illuminated towers and the crimson-tipped Shard directly behind us." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Leana&#x27;s Stern-of-the-Boat Masterstroke</div>
-              <p class="photo-desc">Racing to the back railing paid off the moment we cleared the bridge, lining up the illuminated towers and the crimson-tipped Shard directly behind us.</p>
+              <p class="photo-desc">Waiting by the back railing paid off the moment we cleared the bridge, lining up the illuminated towers and the crimson-tipped Shard directly behind us.</p>
             </figcaption>
           </figure>
         </div>
 
-        <aside class="thought-box thought-leana">
+        <aside class="thought-box thought-kyle">
           <div class="thought-header">
-            <span class="thought-author">Leana&#x27;s Thoughts</span>
-            <span class="thought-tag">The Stern-of-the-Boat Masterstroke</span>
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">Gandalf&#x27;s Pub &amp; The Unremarkable Stretch</span>
           </div>
           <div class="thought-body">
-          <p>Running to the stern of the riverboat right before we cleared Tower Bridge might be my proudest travel-photo move of the trip. I figured the back railing was about to become the side facing the bridge, and sure enough—the moment we glided underneath, the glowing Gothic towers, the Shard, and the cotton-candy sunset lined up straight behind us for selfies of a lifetime (right up until the winter wind near Greenwich chased us indoors).</p>
+          <p>Continuing downriver toward Greenwich, the December wind finally caught up with us right as the guide was pointing out a riverside pub bought by Sir Ian McKellen—Gandalf himself—so we retreated inside the warm cabin. Turned out to be perfect timing: the next stretch of river was so unremarkable that even the narrator announced there wasn&#x27;t much left to talk about and stopped speaking until we U-turned back toward Westminster&#x27;s glowing skyline.</p>
           </div>
         </aside>
 
@@ -1437,7 +1501,7 @@
         </div>
         <h2>Golden Jubilee Bridge, Winter Market Crowds, &amp; Sunday Roast</h2>
         <p class="chapter-lead">
-          Back on dry land, we crossed the Thames over the Golden Jubilee Footbridge beneath a crisp crescent moon, pausing for glowing views of the London Eye and Big Ben before plunging into the Southbank Centre Winter Market. After squeezing past the glowing holiday stalls, we escaped a few blocks east to The Mulberry Bush pub for a proper birthday feast: crispy croquettes and &ldquo;pigs in a duvet&rdquo; for Leana, autumn soup for Pauline, flaky fish and chips (minus the mushy peas) for Gary, and Kyle&rsquo;s first-ever British Sunday roast.
+          Back on dry land, we crossed the Thames over the Golden Jubilee Footbridge beneath a crisp crescent moon, pausing for glowing views of the London Eye and Big Ben before dropping down onto the illuminated South Bank riverwalk.
         </p>
 
         <div class="photo-grid grid-3">
@@ -1482,45 +1546,49 @@
           </div>
         </div>
 
+        <aside class="thought-box thought-kyle">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&#x27;s Thoughts</span>
+            <span class="thought-tag">The Southbank Penguin-Walk Corridor</span>
+          </div>
+          <div class="thought-body">
+          <p>The wonderful thing about the Southbank Winter Market is how convenient it is: step off the London Eye, walk off a Thames cruise, or emerge from Shrek&#x27;s 4D Adventure across the river, and you&#x27;re right there. The catch is that every single person who had just done all three had the exact same idea at the exact same moment—leaving us doing our best little penguin walk through a tightly packed corridor of lights until we escaped in search of dinner.</p>
+          </div>
+        </aside>
+
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-2/29-southbank-winter-market-crowd.jpg" alt="Entering the Southbank Penguin-Walk Corridor" data-lb-id="28" data-lb-title="Entering the Southbank Penguin-Walk Corridor" data-lb-caption="Every London Eye rider, river cruiser, and evening stroller converged beneath Hungerford Bridge at the exact same moment." loading="lazy" decoding="async">
+              <img src="images/day-2/29-southbank-winter-market-crowd.jpg" alt="Entering the Southbank Winter Market" data-lb-id="28" data-lb-title="Entering the Southbank Winter Market" data-lb-caption="Glow-lit timber stalls and shoulder-to-shoulder holiday crowds packed tightly beneath Hungerford Bridge." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
-              <div class="photo-title">Entering the Southbank Penguin-Walk Corridor</div>
-              <p class="photo-desc">Every London Eye rider, river cruiser, and evening stroller converged beneath Hungerford Bridge at the exact same moment.</p>
+              <div class="photo-title">Entering the Southbank Winter Market</div>
+              <p class="photo-desc">Glow-lit timber stalls and shoulder-to-shoulder holiday crowds packed tightly beneath Hungerford Bridge.</p>
             </figcaption>
           </figure>
           <figure class="photo-card">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-2/30-leana-pauline-southbank-lights.jpg" alt="Glowing Canopies at the Winter Market" data-lb-id="29" data-lb-title="Glowing Canopies at the Winter Market" data-lb-caption="Leana and Pauline smiling beneath violet garlands and rivers of golden fairy lights before we ducked out in search of dinner." loading="lazy" decoding="async">
+              <img src="images/day-2/30-leana-pauline-southbank-lights.jpg" alt="Glowing Canopies at the Winter Market" data-lb-id="29" data-lb-title="Glowing Canopies at the Winter Market" data-lb-caption="Leana and Pauline smiling beneath violet garlands and rivers of golden fairy lights before we ducked out for dinner." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Glowing Canopies at the Winter Market</div>
-              <p class="photo-desc">Leana and Pauline smiling beneath violet garlands and rivers of golden fairy lights before we ducked out in search of dinner.</p>
+              <p class="photo-desc">Leana and Pauline smiling beneath violet garlands and rivers of golden fairy lights before we ducked out for dinner.</p>
             </figcaption>
           </figure>
         </div>
 
-        <aside class="thought-box thought-leana">
-          <div class="thought-header">
-            <span class="thought-author">Leana&#x27;s Thoughts</span>
-            <span class="thought-tag">Penguin-Walking Into Pub Sanctuary</span>
-          </div>
-          <div class="thought-body">
-          <p>Because the Southbank Winter Market sits right next to the London Eye, the river piers, and Shrek&#x27;s Adventure, every single sightseer in central London converged on that walkway at the exact same moment. After doing our best little penguin walk through the glowing canopy, ducking a few blocks east into The Mulberry Bush felt like sanctuary—especially once those adorably named &#x27;pigs in a duvet&#x27; (savory house-style sausages wrapped in crisp bacon) and golden croquettes hit the table.</p>
-          </div>
-        </aside>
+        <p class="story-bridge">
+          Ducking a few blocks east into The Mulberry Bush pub proved to be the birthday dinner jackpot. Pauline warmed up with a bowl of autumn soup (tasty, if slightly shy of piping hot), while Gary tucked into light, flaky fish and chips&mdash;politely skipping the mushy peas&mdash;after the bartender clocked our American accent on syllable one and immediately materialized ketchup.
+        </p>
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame ratio-16-10">
-              <img src="images/day-2/31-mulberry-bush-pub-beer-roulette.jpg" alt="Cozy Tables &amp; Beer Roulette at The Mulberry Bush" data-lb-id="30" data-lb-title="Cozy Tables &amp; Beer Roulette at The Mulberry Bush" data-lb-caption="Warming up beside the pub&#x27;s Christmas tree while Kyle bravely sampled an unexpectedly hoppy, sour pale ale." loading="lazy" decoding="async">
+              <img src="images/day-2/31-mulberry-bush-pub-beer-roulette.jpg" alt="Cozy Tables &amp; Beer Roulette at The Mulberry Bush" data-lb-id="30" data-lb-title="Cozy Tables &amp; Beer Roulette at The Mulberry Bush" data-lb-caption="Warming up beside the pub&#x27;s Christmas tree with Kyle&#x27;s randomly selected pint in hand." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Cozy Tables &amp; Beer Roulette at The Mulberry Bush</div>
-              <p class="photo-desc">Warming up beside the pub&#x27;s Christmas tree while Kyle bravely sampled an unexpectedly hoppy, sour pale ale.</p>
+              <p class="photo-desc">Warming up beside the pub&#x27;s Christmas tree with Kyle&#x27;s randomly selected pint in hand.</p>
             </figcaption>
           </figure>
         </div>
@@ -1531,30 +1599,42 @@
             <span class="thought-tag">Beer Roulette &amp; Sunday Roast Victory</span>
           </div>
           <div class="thought-body">
-          <p>I love walking into a restaurant and ordering completely blindly—I take great joy in picking a dish I&#x27;ve never heard of just to be surprised by whatever shows up. &#x27;Beer roulette&#x27; is the exact same game I made up for pubs: walk up to the bar, point at a tap at random, and live with the outcome. At The Mulberry Bush, I played beer roulette and decisively lost, landing on an unexpectedly hoppy, sour pale ale.</p>
-          <p>Dinner itself, however, was a total triumph. I discovered the glorious British tradition of the Sunday roast—crispy pork crowned with a towering Yorkshire pudding, golden roasted potatoes, carrots, and rich gravy that made me the envy of the entire table. Even better, the bartender clocked Dad&#x27;s American accent the instant he spoke and practically teleported ketchup over for his fish and chips.</p>
+          <p>I love walking into a restaurant and ordering completely blindly—I take great joy in picking a dish I have never heard of just to be surprised by whatever shows up. &#x27;Beer roulette&#x27; is the exact same game I made up for pubs: walk up to the bar, point at a tap at random, and live with the results. At The Mulberry Bush, I played beer roulette and decisively lost, ending up with an unexpectedly hoppy, sour pale ale.</p>
+          <p>Dinner itself more than made up for it. I discovered the glorious British tradition of the Sunday roast—crispy pork crowned with a towering Yorkshire pudding, golden fried potatoes, carrots, and sauerkraut that instantly made me the envy of the table.</p>
           </div>
         </aside>
 
-        <div class="photo-grid grid-asym">
+        <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-4-3">
-              <img src="images/day-2/33-birthday-sunday-roast-yorkshire.jpg" alt="Kyle&#x27;s Birthday Sunday Roast Triumph" data-lb-id="32" data-lb-title="Kyle&#x27;s Birthday Sunday Roast Triumph" data-lb-caption="Crispy-skinned pork roast crowned with a towering Yorkshire pudding, golden potatoes, glazed carrots, root vegetables, and rich gravy—the envy of the table." loading="lazy" decoding="async">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-2/33-birthday-sunday-roast-yorkshire.jpg" alt="Kyle&#x27;s Birthday Sunday Roast Triumph" data-lb-id="32" data-lb-title="Kyle&#x27;s Birthday Sunday Roast Triumph" data-lb-caption="Crispy-skinned pork roast crowned with a towering Yorkshire pudding, golden potatoes, glazed carrots, root vegetables, and rich gravy." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Kyle&#x27;s Birthday Sunday Roast Triumph</div>
-              <p class="photo-desc">Crispy-skinned pork roast crowned with a towering Yorkshire pudding, golden potatoes, glazed carrots, root vegetables, and rich gravy—the envy of the table.</p>
+              <p class="photo-desc">Crispy-skinned pork roast crowned with a towering Yorkshire pudding, golden potatoes, glazed carrots, root vegetables, and rich gravy.</p>
             </figcaption>
           </figure>
+        </div>
+
+        <div class="story-split">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-4">
-              <img src="images/day-2/32-pigs-in-a-duvet-and-croquettes.jpg" alt="Pigs in a Duvet &amp; Golden Croquettes" data-lb-id="31" data-lb-title="Pigs in a Duvet &amp; Golden Croquettes" data-lb-caption="Leana&#x27;s pub feast: savory house-style sausages tucked into crisp bacon alongside golden-fried croquettes and creamy dipping sauce." loading="lazy" decoding="async">
+              <img src="images/day-2/32-pigs-in-a-duvet-and-croquettes.jpg" alt="Pigs in a Duvet &amp; Golden Croquettes" data-lb-id="31" data-lb-title="Pigs in a Duvet &amp; Golden Croquettes" data-lb-caption="Savory house-style sausages wrapped in crisp bacon alongside golden-fried croquettes and creamy dipping sauce." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Pigs in a Duvet &amp; Golden Croquettes</div>
-              <p class="photo-desc">Leana&#x27;s pub feast: savory house-style sausages tucked into crisp bacon alongside golden-fried croquettes and creamy dipping sauce.</p>
+              <p class="photo-desc">Savory house-style sausages wrapped in crisp bacon alongside golden-fried croquettes and creamy dipping sauce.</p>
             </figcaption>
           </figure>
+        <aside class="thought-box thought-leana thought-in-split">
+          <div class="thought-header">
+            <span class="thought-author">Leana&#x27;s Thoughts</span>
+            <span class="thought-tag">Pigs in a Duvet Sanctuary</span>
+          </div>
+          <div class="thought-body">
+          <p>Ducking into The Mulberry Bush after the winter market crush felt like stepping into pure holiday sanctuary. My order of adorably named &#x27;pigs in a duvet&#x27;—savory house-style sausages tucked into crisp bacon—alongside golden-fried croquettes was so good I almost forgot how cold our toes had been ten minutes earlier.</p>
+          </div>
+        </aside>
         </div>
       </section>
 
@@ -1567,7 +1647,7 @@
         </div>
         <h2>Trafalgar Encore &amp; Regent Street&rsquo;s Glowing Angels</h2>
         <p class="chapter-lead">
-          Recrossing the Thames past glowing Charing Cross, Gordon&rsquo;s Wine Bar&rsquo;s sparkling wine-bottle Christmas tree, and one more festive stop at Trafalgar Square, we poured the very last of our foot energy into walking all the way up Regent Street. First lit in the years after World War II to brighten London&rsquo;s winter nights&mdash;and reimagined into their signature winged angels in 2015&mdash;the sweeping canopy of golden lights stretched endlessly over double-decker buses, festive windows, and smiling holiday crowds before we wandered back down Whitehall under Big Ben&rsquo;s watch.
+          Recrossing the Thames past glowing Charing Cross, Gordon&rsquo;s Wine Bar&rsquo;s sparkling wine-bottle Christmas tree, and one more festive stop at Trafalgar Square, we poured the very last of our foot energy into walking all the way up Regent Street. First illuminated after World War II to brighten London&rsquo;s winter nights&mdash;and transformed into their signature winged angels in 2015&mdash;the sweeping canopy of golden lights stretched endlessly over double-decker tour buses, holiday windows, and bustling West End crowds before guiding us back down Whitehall under Big Ben&rsquo;s watch.
         </p>
 
         <div class="carousel-card" id="carousel-embankment-trafalgar" data-carousel="embankment-trafalgar">
@@ -1693,11 +1773,11 @@
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame ratio-3-2">
-              <img src="images/day-2/47-snowy-owl-santa-shop-window.jpg" alt="A Snowy Owl Farewell Before Besmashed Cake" data-lb-id="46" data-lb-title="A Snowy Owl Farewell Before Besmashed Cake" data-lb-caption="One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason." loading="lazy" decoding="async">
+              <img src="images/day-2/47-snowy-owl-santa-shop-window.jpg" alt="A Snowy Owl Farewell on the Walk Home" data-lb-id="46" data-lb-title="A Snowy Owl Farewell on the Walk Home" data-lb-caption="One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for the night." loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
-              <div class="photo-title">A Snowy Owl Farewell Before Besmashed Cake</div>
-              <p class="photo-desc">One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for vanilla-fondant cake and packing for Fortnum &amp; Mason.</p>
+              <div class="photo-title">A Snowy Owl Farewell on the Walk Home</div>
+              <p class="photo-desc">One last whimsical shop window—complete with Santa, sparkling reindeer, and a wide-winged owl—before heading upstairs for the night.</p>
             </figcaption>
           </figure>
         </div>
@@ -1708,7 +1788,8 @@
             <span class="thought-tag">Besmashed Cake &amp; Packing for &#x27;Fort Num&#x27;</span>
           </div>
           <div class="thought-body">
-          <p>Strolling all the way up Regent Street beneath the glowing angels used every last ounce of foot energy, which made heading back upstairs to finally tuck into our &#x27;besmashed&#x27; Ritz birthday cake feel doubly earned. I&#x27;m usually pretty suspicious of fondant, yet even the vanilla-flavored fondant turned out to be genuinely delicious—which I promptly chased with two leftover morning pastries while frantically packing for tomorrow morning&#x27;s stop at Fortnum &amp; Mason (forever &#x27;Fort Num&#x27; in my heart).</p>
+          <p>Using the very last of our foot energy on Regent Street meant getting back to the hotel to finally tuck into our &#x27;besmashed&#x27; Ritz birthday cake felt doubly earned. I&#x27;m always trepidacious about fondant, yet even the vanilla-flavored fondant was genuinely good—Leana tried a bite of pure fondant and admitted she didn&#x27;t hate it, which is about the highest praise fondant can earn.</p>
+          <p>I promptly chased my cake with two leftover pastries from the morning while we scrambled to pack before tomorrow morning&#x27;s stop at Fortnum &amp; Mason—though it will forever be &#x27;Fort Num&#x27; in my heart.</p>
           </div>
         </aside>
       </section>
