@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3: Fortnum &amp; Mason Magic, Heathrow Sprints, &amp; Midnight in Amman — Digital Travel Photobook</title>
+  <link rel="preload" as="image" href="images/day-3/02-fortnum-mason-advent-facade.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #FBF7F4;
+      --surface: #FFFFFF;
+      --primary: #9E4738;
+      --accent: #4A6B5D;
+      --accent-soft: #EBF2EF;
+      --badge-bg: #F6E9E6;
+      --border: #EDE3DC;
+      --hero-fallback: #3A1E19;
+      --eyebrow: #F4DEC8;
+      --text: #2B211E;
+      --muted: #6E5D57;
+      --shadow: 0 6px 22px rgba(158, 71, 56, 0.08);
+      --shadow-hover: 0 12px 30px rgba(158, 71, 56, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: var(--eyebrow);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(58, 30, 25, 0.48) 0%, rgba(58, 30, 25, 0.76) 62%, rgba(58, 30, 25, 0.94) 100%),
+        url('images/day-3/02-fortnum-mason-advent-facade.jpg');
+      background-size: cover;
+      background-position: center 44%;
+      color: #FFFFFF;
+      padding: 66px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 880px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 800px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.94;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(251, 247, 244, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* 4. Interactive Route Map */
+    .map-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 68px;
+    }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FCF9F6;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .map-btn:hover,
+    .map-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 410px;
+      background: #F6E9E6;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(58, 30, 25, 0.35);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #FCF9F6;
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 5. Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 54px;
+      scroll-margin-top: 72px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -37px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .time-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .gps-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .story-bridge {
+      font-size: 0.97rem;
+      color: var(--text);
+      max-width: 820px;
+      margin: 22px 0 20px;
+    }
+
+    /* 6. Photo Grids & Story Splits */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .photo-grid:last-child {
+      margin-bottom: 0;
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .story-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+      cursor: zoom-in;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.025);
+    }
+    .photo-cap {
+      padding: 13px 16px 15px;
+      flex-grow: 1;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousel */
+    .carousel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .carousel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FCF9F6;
+    }
+    .carousel-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .carousel-counter {
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-stage {
+      position: relative;
+      background: #14191F;
+      height: clamp(320px, 54vw, 520px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-slide.active {
+      display: flex;
+    }
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(58, 30, 25, 0.72);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 5;
+    }
+    .carousel-btn:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+    .carousel-footer {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .carousel-caption-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .carousel-caption-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 8. Ad-Free Video Launch Cards */
+    .video-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .video-grid-1 { grid-template-columns: 1fr; }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .video-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: #FFFFFF;
+      min-height: 240px;
+      padding: 28px 22px;
+      background-color: var(--hero-fallback);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      gap: 10px;
+    }
+    .video-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      background: rgba(58, 30, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .video-play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      padding-left: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-poster:hover .video-play-btn {
+      transform: scale(1.08);
+      background: var(--primary);
+    }
+    .video-poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.28;
+      max-width: 480px;
+    }
+    .video-poster-desc {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 500px;
+      line-height: 1.45;
+    }
+    .video-cta {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .video-poster:hover .video-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 9. Woven Traveler Thought Boxes */
+    .thought-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 20px 0 22px;
+    }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin: 18px 0 22px;
+    }
+    .thought-box:last-child {
+      margin-bottom: 0;
+    }
+    .thought-box.thought-in-split,
+    .thought-box.thought-in-grid {
+      margin: 0;
+    }
+    .thought-box.thought-leana {
+      border-left-color: var(--primary);
+    }
+    .thought-box.thought-gary {
+      border-left-color: var(--primary);
+    }
+    .thought-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .thought-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .thought-leana .thought-tag,
+    .thought-gary .thought-tag {
+      color: var(--primary);
+      background: var(--badge-bg);
+    }
+    .thought-body p {
+      font-size: 0.91rem;
+      color: var(--text);
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+    .thought-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(18, 12, 10, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-close:hover {
+      background: var(--accent);
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-nav:hover {
+      background: var(--accent);
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-img {
+      max-width: min(92vw, 1240px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    .lb-meta {
+      margin-top: 14px;
+      max-width: 780px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .lb-caption {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
+    }
+    .lb-count {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-split, .thought-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .timeline { padding-left: 20px; }
+      .chapter-dot { left: -29px; }
+      .zoom-hint { display: none; }
+      .lb-nav { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="index.html">&larr; Trip Home</a>
+        <div class="trip-brand">London, Jordan, Egypt, &amp; Scotland &middot; 2026&ndash;2027</div>
+      </div>
+      <div class="arc-stops" aria-label="Journey stages">
+        <span class="arc-stop">London</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop active">Jordan</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Cairo &amp; Giza</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Nile Cruise</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Scotland</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Act 1 &rarr; Act 2 &middot; Day 3 &middot; London, United Kingdom to Amman, Jordan</span>
+      <h1>Fortnum &amp; Mason Magic, Heathrow Sprints, &amp; Midnight in Amman</h1>
+      <p class="hero-subtitle">A twenty-hour transit marathon leaping from a glowing Thames sunrise and a quiet, first-in-the-doors morning at Fortnum &amp; Mason to turbo wheelchair sprints at Heathrow, crimson twilight skies, dense Jordanian fog, and 2:00 AM grilled halloumi and kibbeh in Amman.</p>
+      <div class="route-pills">
+        <span class="route-pill">The Royal Horseguards</span>
+        <span class="route-pill">Fortnum &amp; Mason</span>
+        <span class="route-pill">Heathrow Terminal 5</span>
+        <span class="route-pill">British Airways to Amman</span>
+        <span class="route-pill">The House Boutique Suites</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Mon, Dec 14 &ndash; Early Dec 15, 2026</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">The House Boutique Suites &middot; Amman</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 3 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-horseguards">Sunrise &amp; Previs</a>
+        <a class="chapter-link" href="#ch-fortnum">Fortnum &amp; Mason</a>
+        <a class="chapter-link" href="#ch-heathrow">Heathrow Sprint</a>
+        <a class="chapter-link" href="#ch-amman">Flight &amp; Amman</a>
+      </div>
+      <span class="zoom-hint">Tap any photo to zoom</span>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-section" id="route-map">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-title">From Piccadilly to the Hills of Amman</div>
+            <div class="map-sub">Morning stops in Whitehall and Piccadilly, Heathrow Terminal 5, and our late-night leap across Europe to Jordan</div>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="map-btn-street" class="map-btn active" onclick="setMapBasemap('street')">Street</button>
+            <button type="button" id="map-btn-topo" class="map-btn" onclick="setMapBasemap('topo')">Topo</button>
+            <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+          </div>
+        </div>
+        <div id="day-route-map"></div>
+        <div class="map-stops-bar">
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>The Royal Horseguards Hotel</button><button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Fortnum &amp; Mason</button><button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>London Heathrow Airport (Terminal 5)</button><button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Queen Alia International Airport (AMM)</button><button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>The House Boutique Suites</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-horseguards">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">08:00 &ndash; 08:45 AM &middot; Dec 14</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; The Royal Horseguards Hotel &middot; Whitehall &nearr;</a>
+        </div>
+        <h2>Thames Sunrise &amp; Meeting Previs, the Head Doorman</h2>
+        <p class="chapter-lead">
+          London sent us off with a glorious amber-and-peach sunrise glowing directly behind the London Eye across the Thames. While Kyle and Leana wrangled the final bags upstairs, Gary and Pauline headed down early, befriended Previs the Head Doorman over shared knee-surgery stories and breakdancing jokes, and politely declined one more enthusiastic offer for a private tour of the National Liberal Club.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-3/01-london-eye-sunrise.jpg" alt="Golden Sunrise Behind the London Eye" data-lb-id="0" data-lb-title="Golden Sunrise Behind the London Eye" data-lb-caption="Warm amber and peach light breaking behind the London Eye across the Thames, framed past the carved stone finial outside our window at The Royal Horseguards Hotel." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Golden Sunrise Behind the London Eye</div>
+            <p class="photo-desc">Warm amber and peach light breaking behind the London Eye across the Thames, framed past the carved stone finial outside our window at The Royal Horseguards Hotel.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="thought-grid-2">
+      <aside class="thought-box thought-gary thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Gary &amp; Pauline&#x27;s Thoughts</span>
+          <span class="thought-tag">Previs, Knee Surgery, &amp; Breakdancing</span>
+        </div>
+        <div class="thought-body">
+          <p>While Kyle and Leana were still upstairs packing, we headed down early and met Previs, the proud Head Doorman—who explained we hadn&#x27;t spotted him over the weekend because, as he put it, &#x27;I am the head person; I don&#x27;t work on the weekends.&#x27; He bounded straight up to bring down our bags and happily stored them while we warned him more luggage was on the way.</p>
+          <p>The moment we mentioned Pauline&#x27;s strained knee, Previs lit right up—he had undergone knee surgery himself—and suddenly we were deep into swapping recovery notes and joking about breakdancing. Before we knew it, he was offering to grab the key for Winston Churchill&#x27;s old office bar and give us yet another private tour of the National Liberal Club. We smiled and told him we&#x27;d already peeked through the windows.</p>
+        </div>
+      </aside>
+      <aside class="thought-box thought-kyle thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Head Doorman Politics &amp; The Concierge Stand-In</span>
+        </div>
+        <div class="thought-body">
+          <p>From my hotel days, I immediately appreciated Previs&#x27;s rank—the Head Doorman is a legitimately huge deal, overseeing the doormen, bellmen, and entire front drive. Nothing at The Royal Horseguards is ever left unstaffed.</p>
+          <p>Case in point: when concierge Javier stepped away, a poor bellman was stationed behind the concierge desk strictly so the post wouldn&#x27;t sit empty. We walked right up asking for local recommendations, and he looked at us with total honesty and said, &#x27;You&#x27;ll have to wait for the concierge—I just have to stand here while he&#x27;s gone. I&#x27;m filling in, and I have no idea what&#x27;s going on.&#x27;</p>
+        </div>
+      </aside>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-fortnum">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">09:00 &ndash; 11:45 AM &middot; Dec 14</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5082,-0.1382" target="_blank" rel="noopener">&#128205; Fortnum &amp; Mason &middot; Piccadilly &nearr;</a>
+        </div>
+        <h2>First Through the Doors at Fortnum &amp; Mason</h2>
+        <p class="chapter-lead">
+          A London black cab delivered us to Piccadilly just ahead of Fortnum &amp; Mason&rsquo;s 9:00 AM opening&mdash;tipped off by our driver that the gilded Advent calendar clock was about to chime on the hour. We had the storybook window displays all to ourselves, admiring scurrying mice, a light-casting magic fairy, and intricate angled miniatures (alongside a few comically oversized pre-made jars nobody had resized). Peeking through the front glass moments before unlocking revealed an entire armada of staff vacuuming and straightening every tin, jar, and book label to millimeter perfection.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-3/02-fortnum-mason-advent-facade.jpg" alt="Fortnum &amp; Mason&#x27;s Illuminated Advent Calendar Facade" data-lb-id="1" data-lb-title="Fortnum &amp; Mason&#x27;s Illuminated Advent Calendar Facade" data-lb-caption="Arriving on Piccadilly right before 9:00 AM to claim the garland-framed Advent windows, gilded automaton clock, and storybook displays ahead of the crowds." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Fortnum &amp; Mason&#x27;s Illuminated Advent Calendar Facade</div>
+            <p class="photo-desc">Arriving on Piccadilly right before 9:00 AM to claim the garland-framed Advent windows, gilded automaton clock, and storybook displays ahead of the crowds.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="video-grid video-grid-1">
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1dyDDXJ0jZrmxVGWgcFF3US-lPh0V9Fkt/view" target="_blank" rel="noopener" style="background-image: linear-gradient(180deg, rgba(58, 30, 25, 0.56) 0%, rgba(58, 30, 25, 0.86) 100%), url('images/day-3/02-fortnum-mason-advent-facade.jpg');">
+              <span class="video-badge">Video Clip &middot; 9:00 AM on Piccadilly</span>
+              <span class="video-play-btn" aria-hidden="true">&#9654;</span>
+              <span class="video-poster-title">The Gilded Advent Clock Strikes the Hour</span>
+              <span class="video-poster-desc">Watch the mechanical figures emerge beneath Fortnum &amp; Mason&rsquo;s Advent windows as red double-decker buses glide by and Leana chimes in with a cheerful &ldquo;Ta-da!&rdquo;</span>
+              <span class="video-cta">Tap to Watch Video &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+      <div class="carousel-card" id="carousel-fortnum-wonderland" data-carousel="fortnum-wonderland">
+        <div class="carousel-header">
+          <div>
+            <div class="carousel-title">Inside the Christmas Wonderland: Biscuits, Tins, &amp; Displays</div>
+            <div class="carousel-sub">Swipe or click arrows to browse edible architecture, Coronation biscuit-tin art, ornaments, and holiday treats</div>
+          </div>
+          <span class="carousel-counter" id="counter-fortnum-wonderland">1 / 5</span>
+        </div>
+        <div class="carousel-stage" data-stage="fortnum-wonderland">
+          <div class="carousel-slide active" data-slide-index="0"><img src="images/day-3/03-leana-tea-set-ornament.jpg" alt="Miniature Afternoon Tea Ornament" data-lb-id="2" data-lb-title="Miniature Afternoon Tea Ornament" data-lb-caption="Leana admiring a tiny silver-and-turquoise tea service ornament—complete with miniature teapot, teacups, and pastries—amid shelves of signature Eau de Nil tins." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="1"><img src="images/day-3/04-fortnum-mason-biscuit-dollhouse.jpg" alt="The Six-Story Edible Biscuit Cutaway" data-lb-id="3" data-lb-title="The Six-Story Edible Biscuit Cutaway" data-lb-caption="Hand-painted frosted biscuits recreating every floor of Fortnum &amp; Mason, populated by elephants, penguins, tigers, a peacock on the blue spiral staircase, and a rooftop grand piano." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="2"><img src="images/day-3/05-biscuitorium-tin-pheasant.jpg" alt="The Coronation Biscuit-Tin Pheasant" data-lb-id="4" data-lb-title="The Coronation Biscuit-Tin Pheasant" data-lb-caption="A sculptural golden pheasant inside the Biscuitorium, its layered plumage crafted entirely from upcycled King Charles III Coronation Scottish Heather Honey biscuit tins." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="3"><img src="images/day-3/06-woodland-mushroom-christmas-display.jpg" alt="Glowing Mushrooms &amp; Miniature Hampers" data-lb-id="5" data-lb-title="Glowing Mushrooms &amp; Miniature Hampers" data-lb-caption="A whimsical woodland corner tucked upstairs with fairy-lit woven mushrooms, plush fawns, and trees trimmed in tiny wicker Fortnum &amp; Mason hampers." loading="lazy" decoding="async"></div><div class="carousel-slide" data-slide-index="4"><img src="images/day-3/10-figgy-christmas-pudding.jpg" alt="Figgy Christmas Pudding in Eau de Nil" data-lb-id="6" data-lb-title="Figgy Christmas Pudding in Eau de Nil" data-lb-caption="Richly illustrated holiday packaging for Fortnum &amp; Mason&#x27;s Figgy Christmas Pudding, complete with painted figs, holly berries, candles, and a perched robin." loading="lazy" decoding="async"></div>
+          <button type="button" class="carousel-btn prev" aria-label="Previous slide" onclick="stepSlide('fortnum-wonderland', -1)">&#8249;</button>
+          <button type="button" class="carousel-btn next" aria-label="Next slide" onclick="stepSlide('fortnum-wonderland', 1)">&#8250;</button>
+        </div>
+        <div class="carousel-footer">
+          <div>
+            <div class="carousel-caption-title" id="cap-title-fortnum-wonderland">Miniature Afternoon Tea Ornament</div>
+            <div class="carousel-caption-desc" id="cap-desc-fortnum-wonderland">Leana admiring a tiny silver-and-turquoise tea service ornament—complete with miniature teapot, teacups, and pastries—amid shelves of signature Eau de Nil tins.</div>
+          </div>
+          <div class="carousel-dots" id="dots-fortnum-wonderland">
+            <button type="button" class="carousel-dot active" aria-label="View slide 1" onclick="goToSlide('fortnum-wonderland', 0)"></button><button type="button" class="carousel-dot" aria-label="View slide 2" onclick="goToSlide('fortnum-wonderland', 1)"></button><button type="button" class="carousel-dot" aria-label="View slide 3" onclick="goToSlide('fortnum-wonderland', 2)"></button><button type="button" class="carousel-dot" aria-label="View slide 4" onclick="goToSlide('fortnum-wonderland', 3)"></button><button type="button" class="carousel-dot" aria-label="View slide 5" onclick="goToSlide('fortnum-wonderland', 4)"></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="thought-box thought-kyle">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Queen Consort Camilla&#x27;s &#x27;Back Garden&#x27; Honey</span>
+        </div>
+        <div class="thought-body">
+          <p>In the honey department, a wonderfully enthusiastic specialist let us sample a creamed honey—carefully conserving her tasting spoons for the afternoon rush—and smell a summer blend she had hand-picked as &#x27;something breakfasty.&#x27; She excitedly told us one jar came straight from Camilla&#x27;s back garden, producing 250 jars this year to benefit her pony charity.</p>
+          <p>For the entire rest of the day, I pictured &#x27;Camilla&#x27; as a lovely local beekeeper who worked at the store and happened to enjoy horses—mildly baffled why her honey cost three times as much as every other jar. It wasn&#x27;t until we sat down to recap the trip that Leana, Gary, and Pauline gently broke the news: Queen Consort Camilla. Suddenly the price tag, the giant garden, and the charity ponies made a whole lot more sense.</p>
+        </div>
+      </aside>
+
+        <p class="story-bridge">
+          Mid-morning, we headed upstairs to The Parlour for brunch&mdash;easily the standout meal of the day. Framed by festive window wreaths and whimsical storybook murals (including a yawning caterpillar gliding on a paper airplane), Gary and Pauline toasted with fresh orange juice over stellar BLTs, while Kyle honored his blind-ordering code with Welsh Rarebit. Both Kyle and Gary half-expected actual rabbit to arrive; instead, out came glorious golden cheese toast crowned with a roasted pesto tomato, leaving its mysterious menu cousin&mdash;&ldquo;Elegant Rarebit&rdquo;&mdash;unsolved for another visit.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-3/08-gary-pauline-brunch-toast.jpg" alt="Orange Juice Toast at The Parlour" data-lb-id="7" data-lb-title="Orange Juice Toast at The Parlour" data-lb-caption="Gary and Pauline clinking glasses of fresh orange juice beneath festive wreaths and storybook murals before tucking into the best meal of the day." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Orange Juice Toast at The Parlour</div>
+            <p class="photo-desc">Gary and Pauline clinking glasses of fresh orange juice beneath festive wreaths and storybook murals before tucking into the best meal of the day.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/07-parlour-yawn-caterpillar-mural.jpg" alt="Foreshadowing on the Parlour Wall" data-lb-id="8" data-lb-title="Foreshadowing on the Parlour Wall" data-lb-caption="A wide-yawning green caterpillar soaring on a paper airplane across the illustrated mural inside The Parlour—a remarkably accurate preview of our travel day ahead." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Foreshadowing on the Parlour Wall</div>
+            <p class="photo-desc">A wide-yawning green caterpillar soaring on a paper airplane across the illustrated mural inside The Parlour—a remarkably accurate preview of our travel day ahead.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/09-welsh-rarebit-brunch.jpg" alt="Kyle&#x27;s Blind-Order Welsh Rarebit" data-lb-id="9" data-lb-title="Kyle&#x27;s Blind-Order Welsh Rarebit" data-lb-caption="Golden melted cheese toast topped with a roasted pesto tomato alongside a turquoise teacup of coffee—ordered completely blind, with zero rabbits harmed despite cartoon-fueled expectations." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Kyle&#x27;s Blind-Order Welsh Rarebit</div>
+            <p class="photo-desc">Golden melted cheese toast topped with a roasted pesto tomato alongside a turquoise teacup of coffee—ordered completely blind, with zero rabbits harmed despite cartoon-fueled expectations.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <p class="story-bridge">
+          After brunch, we wandered up and down the sweeping Eau de Nil spiral staircase&mdash;confirming the edible biscuit cutaway&rsquo;s accurate three-story blueprint&mdash;picking out tea ornaments, Figgy Christmas Pudding, and holiday hampers before the quiet morning oasis swelled into a full-blown December shopping spectacle.
+        </p>
+
+        <div class="photo-grid grid-3">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/11-leana-spiral-staircase.jpg" alt="Climbing the Eau de Nil Spiral Staircase" data-lb-id="10" data-lb-title="Climbing the Eau de Nil Spiral Staircase" data-lb-caption="Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee mid-way through our morning holiday shopping spree." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Climbing the Eau de Nil Spiral Staircase</div>
+            <p class="photo-desc">Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee mid-way through our morning holiday shopping spree.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/12-leana-pauline-pit-stop-window.jpg" alt="A Mid-Shop Window Pit Stop" data-lb-id="11" data-lb-title="A Mid-Shop Window Pit Stop" data-lb-caption="Leana and Pauline taking a breather by a wreath-framed window seat overlooking Piccadilly with a brimming wire basket, takeaway coffee, and signature turquoise gift bag." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">A Mid-Shop Window Pit Stop</div>
+            <p class="photo-desc">Leana and Pauline taking a breather by a wreath-framed window seat overlooking Piccadilly with a brimming wire basket, takeaway coffee, and signature turquoise gift bag.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/13-fortnum-spiral-chandelier-view.jpg" alt="Looking Up the Chandelier Vortex" data-lb-id="12" data-lb-title="Looking Up the Chandelier Vortex" data-lb-caption="Gazing straight up the curve of Fortnum &amp; Mason&#x27;s iconic three-story spiral staircase toward its glowing tiered crystal chandelier." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Looking Up the Chandelier Vortex</div>
+            <p class="photo-desc">Gazing straight up the curve of Fortnum &amp; Mason&#x27;s iconic three-story spiral staircase toward its glowing tiered crystal chandelier.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+      <aside class="thought-box thought-leana">
+        <div class="thought-header">
+          <span class="thought-author">Leana&#x27;s Thoughts</span>
+          <span class="thought-tag">Before the Crowds &amp; Holiday Hampers</span>
+        </div>
+        <div class="thought-body">
+          <p>Getting through the doors at 9:00 AM—an hour before most people realized Fortnum &amp; Mason was open—made it feel like stepping inside what every Christmas-movie department store has ever tried to be. Every shelf stood completely full, every tin was faced forward, and the floor specialists were eager to chat about every display.</p>
+          <p>Kyle and I picked out festive hampers and gifts for Brandon, Amanda, and Kyle&#x27;s mom and grandma back home before taking a breather by the window seat. By the time Dad headed back downstairs, the serene morning magic had flipped into wall-to-wall holiday crowds—and those same friendly specialists had shifted straight into &#x27;keep moving&#x27; traffic control.</p>
+        </div>
+      </aside>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-heathrow">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">12:00 &ndash; 04:30 PM &middot; Dec 14</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.4713,-0.4880" target="_blank" rel="noopener">&#128205; Heathrow Airport &middot; Terminal 5 &nearr;</a>
+        </div>
+        <h2>The Terminal 5 Sprint &amp; Musical Chairs in the Lounge</h2>
+        <p class="chapter-lead">
+          Back into a spacious black cab we hopped&mdash;Kyle happily claiming a backward-facing jump seat&mdash;for a quick luggage pickup at The Royal Horseguards and an easy sprint out to Heathrow Terminal 5. Inside, waving teddy bears and a gleaming turquoise Fortnum &amp; Mason airport bar waved us along toward the British Airways South Lounges, where a mile-long line and creative seating strategies awaited.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/14-heathrow-bair-bears-mural.jpg" alt="Farewell From Doris &amp; Edward Bair" data-lb-id="13" data-lb-title="Farewell From Doris &amp; Edward Bair" data-lb-caption="Heathrow Terminal 5&#x27;s cheerful waving teddy bears bidding us goodbye from London as we geared up for our airport sprint and lounge queue." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Farewell From Doris &amp; Edward Bair</div>
+            <p class="photo-desc">Heathrow Terminal 5&#x27;s cheerful waving teddy bears bidding us goodbye from London as we geared up for our airport sprint and lounge queue.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/15-heathrow-fortnum-mason-bar.jpg" alt="One Last Glimpse of Fortnum &amp; Mason" data-lb-id="14" data-lb-title="One Last Glimpse of Fortnum &amp; Mason" data-lb-caption="Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">One Last Glimpse of Fortnum &amp; Mason</div>
+            <p class="photo-desc">Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="thought-grid-2">
+      <aside class="thought-box thought-leana thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Leana&#x27;s Thoughts</span>
+          <span class="thought-tag">Turbo Wheelchair Duty &amp; Holding the Line</span>
+        </div>
+        <div class="thought-body">
+          <p>To spare Mom&#x27;s knee across Heathrow Terminal 5, I took over as her personal chauffeur—and apparently set a pace fast enough that Dad had to jog behind us trying to keep up (for the record, I wasn&#x27;t even at top speed). Then we hit a mile-long queue for the British Airways lounge, where Mom and I held down our spot while Kyle and Dad mysteriously vanished, prompting multiple sympathetic strangers to ask if I needed help juggling all our bags.</p>
+          <p>When we finally reached the desk, the attendant told us there was no waiting list—we were welcome to go inside, there were just zero seats, and we&#x27;d have to leave the wheelchair outside. I politely declined abandoning the wheelchair and marched us straight in anyway.</p>
+        </div>
+      </aside>
+      <aside class="thought-box thought-kyle thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Progressive Sitting &amp; Hot-Bar Fusion</span>
+        </div>
+        <div class="thought-body">
+          <p>Once inside the packed lounge, we invented &#x27;progressive sitting&#x27;—strategically rotating across two out of four chairs in a slow-motion game of musical barstools whenever a spot opened up.</p>
+          <p>Lunch was a baffling hot-bar fusion of Asian noodles paired with beef bourguignon, washed down by bouncing back and forth between coffee machines in various states of dysfunction. Coming right after brunch at Fortnum &amp; Mason, the contrast was dramatic.</p>
+        </div>
+      </aside>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-amman">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">04:30 PM Dec 14 &ndash; 02:00 AM Dec 15</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9513,35.9178" target="_blank" rel="noopener">&#128205; The House Boutique Suites &middot; Amman &nearr;</a>
+        </div>
+        <h2>Crimson Skies, Dense Fog, &amp; Five Men Against a Door Lock</h2>
+        <p class="chapter-lead">
+          Takeoff rewarded us with a blazing crimson-and-magenta sunset draped over winter cloud banks and twinkling city lights below. Five hours later, an unnervingly thorough low-visibility briefing gave way to a silky-smooth touchdown in thick Jordanian fog, effortless customs clearance, a wild late-night stick-shift minivan climb into Amman, and one last test of patience outside our suite door.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-3/16-crimson-sunset-above-clouds.jpg" alt="Crimson Dusk Above a Sea of Winter Clouds" data-lb-id="15" data-lb-title="Crimson Dusk Above a Sea of Winter Clouds" data-lb-caption="A blazing ribbon of magenta and crimson twilight stretching above winter cloud banks and glowing city lights shortly after takeoff for Jordan." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Crimson Dusk Above a Sea of Winter Clouds</div>
+            <p class="photo-desc">A blazing ribbon of magenta and crimson twilight stretching above winter cloud banks and glowing city lights shortly after takeoff for Jordan.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="thought-grid-2">
+      <aside class="thought-box thought-kyle thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Overhead-Bin Guilt, Fog, &amp; The $1,200 Tip That Wasn&#x27;t</span>
+        </div>
+        <div class="thought-body">
+          <p>At check-in I responsibly asked if we should gate-check our roller bags, and the agent assured me there was plenty of room. So I greedily hoisted both roller bags and both backpacks into the overhead bin—then sat frozen in pure guilt as flight attendants wrestled luggage like puzzle pieces, chanting &#x27;wheels first, turn it up like a book!&#x27; and yanking our coats right back out.</p>
+          <p>Approaching Amman, clear skies sat over impenetrable ground fog—giving me an instant flashback to a 2013 World&#x27;s Fair exhibit on Jordanian moisture farming. After a smooth touchdown and breezing past customs, I ran Egyptian exchange-rate math on what I thought were Jordanian dinars and accidentally told Gary to tip our wheelchair attendant roughly $1,200 USD. Thankfully, Gary had accidentally pulled out Egyptian pounds instead—making the math work out to a generous, totally sane tip.</p>
+        </div>
+      </aside>
+      <aside class="thought-box thought-leana thought-in-grid">
+        <div class="thought-header">
+          <span class="thought-author">Leana&#x27;s Thoughts</span>
+          <span class="thought-tag">Femurs vs. Seat Pitch &amp; Electronics Completely Off</span>
+        </div>
+        <div class="thought-body">
+          <p>Our British Airways plane was so tiny that my femurs were physically longer than the seat pitch—I literally couldn&#x27;t tuck my legs straight behind the seat ahead of me. At least all four of us lucked into empty middle seats between us, which on European short-haul jets is essentially complimentary First Class.</p>
+          <p>Forget the forgettable airline dinner—the strangest moment came during descent, when the cabin announcement didn&#x27;t just ask for airplane mode, but ordered every phone and electronic device switched completely off for low visibility, followed by a mid-descent repeat of the full emergency evacuation briefing. We held hands, held our breath, and cheered quietly the second those wheels kissed the runway.</p>
+        </div>
+      </aside>
+        </div>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-3/17-amman-suite-finally-inside.jpg" alt="Victory Inside Our Amman Suite at 1:05 AM" data-lb-id="16" data-lb-title="Victory Inside Our Amman Suite at 1:05 AM" data-lb-caption="Leana smiling from the sofa at The House Boutique Suites after surviving dense airport fog, a spirited manual-minivan ride, and five hotel staff tackling a dead door-lock battery." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Victory Inside Our Amman Suite at 1:05 AM</div>
+            <p class="photo-desc">Leana smiling from the sofa at The House Boutique Suites after surviving dense airport fog, a spirited manual-minivan ride, and five hotel staff tackling a dead door-lock battery.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="story-split">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/18-amman-late-night-room-service.jpg" alt="2:00 AM Grilled Halloumi &amp; Crispy Kibbeh" data-lb-id="17" data-lb-title="2:00 AM Grilled Halloumi &amp; Crispy Kibbeh" data-lb-caption="Our hard-earned Jordanian welcome feast: golden seared halloumi with cucumbers, tomatoes, and herbed olive oil alongside piping-hot fried kibbeh and pomegranate molasses." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">2:00 AM Grilled Halloumi &amp; Crispy Kibbeh</div>
+            <p class="photo-desc">Our hard-earned Jordanian welcome feast: golden seared halloumi with cucumbers, tomatoes, and herbed olive oil alongside piping-hot fried kibbeh and pomegranate molasses.</p>
+          </figcaption>
+        </figure>
+      <aside class="thought-box thought-kyle thought-in-split">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">The Yellow Light of Death &amp; 2:00 AM Victory</span>
+        </div>
+        <div class="thought-body">
+          <p>After a spirited midnight minivan ride through Amman—complete with our phone-chatting driver outmaneuvering an angry brake-checking car uphill in a manual stick-shift—Gary and Pauline strolled straight into their room at The House Boutique Suites while Leana and I were greeted by a blinking yellow light on our door lock.</p>
+          <p>From my Ritz-Carlton days, I knew instantly what the &#x27;yellow light of death&#x27; meant: the battery inside the keycard reader was dead. Still, it took five different hotel staff members tag-teaming the hallway before the lock finally surrendered past 1:00 AM. We celebrated with room-service grilled halloumi, crisp vegetables, and piping-hot fried kibbeh—finally collapsing into bed close to 4:00 AM after a marathon day across two continents.</p>
+        </div>
+      </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#8249;</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo" onclick="stepLightbox(1)">&#8250;</button>
+    <div class="lb-meta">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-caption" id="lb-caption"></div>
+      <div class="lb-count" id="lb-count"></div>
+    </div>
+  </div>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Day 3 &middot; London to Amman, Jordan</strong> &mdash; London, Jordan, Egypt, &amp; Scotland (2026&ndash;2027)
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-2.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-4.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Interactive Route Map (Leaflet + Esri) */
+    const DAY_STOPS = [{"num": 1, "name": "The Royal Horseguards Hotel", "time": "8:00 AM \u00b7 Whitehall, London", "lat": 51.506, "lng": -0.1239, "note": "Golden sunrise behind the London Eye, meeting Previs the Head Doorman, and returning later by black cab to scoop up our luggage."}, {"num": 2, "name": "Fortnum & Mason", "time": "9:00 \u2013 11:45 AM \u00b7 Piccadilly, London", "lat": 51.5082, "lng": -0.1382, "note": "Advent calendar clock chimes, first-in-the-door holiday displays, Queen Consort Camilla's honey, Welsh Rarebit brunch at The Parlour, and festive hampers."}, {"num": 3, "name": "London Heathrow Airport (Terminal 5)", "time": "1:30 \u2013 4:30 PM \u00b7 London, UK", "lat": 51.4713, "lng": -0.488, "note": "Turbo wheelchair sprints past waving teddy bears and another Fortnum & Mason bar, a mile-long lounge line, progressive sitting, and boarding for Amman."}, {"num": 4, "name": "Queen Alia International Airport (AMM)", "time": "11:45 PM \u00b7 Amman, Jordan", "lat": 31.7226, "lng": 35.9932, "note": "A smooth low-visibility landing through thick ground fog, breezy customs clearance, and the hilarious Egyptian-pounds-versus-dinars tipping save."}, {"num": 5, "name": "The House Boutique Suites", "time": "1:05 AM (Dec 15) \u00b7 Amman, Jordan", "lat": 31.9513, "lng": 35.9178, "note": "A spirited manual-minivan arrival, five hotel staff versus the yellow-light-of-death door lock, and 2:00 AM grilled halloumi and kibbeh room service."}];
+    let dayMap = null;
+    let mapMarkers = [];
+    let dayBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initDayMap() {
+      if (typeof L === 'undefined') return;
+      dayMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(dayMap);
+
+      const latLngs = [];
+      DAY_STOPS.forEach((st) => {
+        const ll = [st.lat, st.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + st.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.lat + ',' + st.lng;
+        const popupHtml =
+          '<div class="popup-time">' + st.time + '</div>' +
+          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-note">' + st.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(dayMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#4A6B5D',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(dayMap);
+
+      dayBounds = L.latLngBounds(latLngs);
+      dayMap.fitBounds(dayBounds, { padding: [44, 44] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!dayMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) dayMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(dayMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!dayMap || !mapMarkers[index]) return;
+      const st = DAY_STOPS[index];
+      dayMap.setView([st.lat, st.lng], 14, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!dayMap || !dayBounds) return;
+      dayMap.closePopup();
+      dayMap.fitBounds(dayBounds, { padding: [44, 44], animate: true });
+    }
+
+    initDayMap();
+
+    /* Swipeable Carousels */
+    const CAROUSEL_DATA = {"fortnum-wonderland": [{"title": "Miniature Afternoon Tea Ornament", "caption": "Leana admiring a tiny silver-and-turquoise tea service ornament\u2014complete with miniature teapot, teacups, and pastries\u2014amid shelves of signature Eau de Nil tins."}, {"title": "The Six-Story Edible Biscuit Cutaway", "caption": "Hand-painted frosted biscuits recreating every floor of Fortnum & Mason, populated by elephants, penguins, tigers, a peacock on the blue spiral staircase, and a rooftop grand piano."}, {"title": "The Coronation Biscuit-Tin Pheasant", "caption": "A sculptural golden pheasant inside the Biscuitorium, its layered plumage crafted entirely from upcycled King Charles III Coronation Scottish Heather Honey biscuit tins."}, {"title": "Glowing Mushrooms & Miniature Hampers", "caption": "A whimsical woodland corner tucked upstairs with fairy-lit woven mushrooms, plush fawns, and trees trimmed in tiny wicker Fortnum & Mason hampers."}, {"title": "Figgy Christmas Pudding in Eau de Nil", "caption": "Richly illustrated holiday packaging for Fortnum & Mason's Figgy Christmas Pudding, complete with painted figs, holly berries, candles, and a perched robin."}]};
+    const carouselState = {
+      'fortnum-wonderland': 0
+    };
+
+    function goToSlide(id, idx) {
+      const items = CAROUSEL_DATA[id];
+      if (!items) return;
+      const n = items.length;
+      const target = ((idx % n) + n) % n;
+      carouselState[id] = target;
+
+      const root = document.getElementById('carousel-' + id);
+      if (!root) return;
+      root.querySelectorAll('.carousel-slide').forEach((el, i) => {
+        el.classList.toggle('active', i === target);
+      });
+      root.querySelectorAll('.carousel-dot').forEach((el, i) => {
+        el.classList.toggle('active', i === target);
+      });
+
+      const counter = document.getElementById('counter-' + id);
+      const capTitle = document.getElementById('cap-title-' + id);
+      const capDesc = document.getElementById('cap-desc-' + id);
+      if (counter) counter.textContent = (target + 1) + ' / ' + n;
+      if (capTitle) capTitle.textContent = items[target].title;
+      if (capDesc) capDesc.textContent = items[target].caption;
+    }
+
+    function stepSlide(id, delta) {
+      goToSlide(id, (carouselState[id] || 0) + delta);
+    }
+
+    document.querySelectorAll('.carousel-stage').forEach((stage) => {
+      let startX = 0;
+      const cid = stage.getAttribute('data-stage');
+      stage.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 40) {
+          stepSlide(cid, diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    });
+
+    /* Full-Screen Lightbox */
+    const lbImgs = Array.from(document.querySelectorAll('img[data-lb-id]')).sort(
+      (a, b) => Number(a.getAttribute('data-lb-id')) - Number(b.getAttribute('data-lb-id'))
+    );
+    const lbOverlay = document.getElementById('lightbox');
+    const lbImgEl = document.getElementById('lb-img');
+    const lbTitleEl = document.getElementById('lb-title');
+    const lbCaptionEl = document.getElementById('lb-caption');
+    const lbCountEl = document.getElementById('lb-count');
+    let currentLbIndex = 0;
+
+    function openLightbox(index) {
+      if (!lbImgs.length) return;
+      currentLbIndex = ((index % lbImgs.length) + lbImgs.length) % lbImgs.length;
+      const el = lbImgs[currentLbIndex];
+      lbImgEl.src = el.getAttribute('src');
+      lbImgEl.alt = el.getAttribute('alt') || '';
+      lbTitleEl.textContent = el.getAttribute('data-lb-title') || '';
+      lbCaptionEl.textContent = el.getAttribute('data-lb-caption') || '';
+      lbCountEl.textContent = (currentLbIndex + 1) + ' / ' + lbImgs.length;
+      lbOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lbOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(currentLbIndex + delta);
+    }
+
+    lbImgs.forEach((img, idx) => {
+      img.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbOverlay.addEventListener('click', (e) => {
+      if (e.target === lbOverlay) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbOverlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    let lbTouchStartX = 0;
+    lbOverlay.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbOverlay.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
