@@ -8,9 +8,31 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
+    /* Default Palette: London (Soft Fog, Royal Navy, Classic Crimson) */
     :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #FAFBFD;
+      --primary: #1D3557;
+      --accent: #B22234;
+      --accent-soft: #F9EAEB;
+      --badge-bg: #E9EFF6;
+      --border: #E3E7EE;
+      --hero-fallback: #132033;
+      --eyebrow: #F3D7B3;
+      --text: #1F2A33;
+      --muted: #5B6773;
+      --shadow: 0 6px 22px rgba(29, 53, 87, 0.07);
+      --shadow-hover: 0 12px 30px rgba(29, 53, 87, 0.14);
+      --radius: 14px;
+    }
+
+    /* Act 2 Palette: Jordan (Warm Rose Sand, Petra Terracotta, Desert Sage) */
+    .jordan-zone,
+    .jordan-theme {
       --bg: #FBF7F4;
       --surface: #FFFFFF;
+      --surface-soft: #FCF9F6;
       --primary: #9E4738;
       --accent: #4A6B5D;
       --accent-soft: #EBF2EF;
@@ -22,7 +44,6 @@
       --muted: #6E5D57;
       --shadow: 0 6px 22px rgba(158, 71, 56, 0.08);
       --shadow-hover: 0 12px 30px rgba(158, 71, 56, 0.14);
-      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,17 +118,23 @@
       color: #FFFFFF;
       font-weight: 700;
     }
+    .arc-stop.active-next {
+      background: #9E4738;
+      color: #FFFFFF;
+      font-weight: 700;
+      border: 1px solid rgba(244, 222, 200, 0.45);
+    }
     .arc-sep {
       opacity: 0.45;
       font-size: 0.72rem;
     }
 
-    /* 2. Hero Header */
+    /* 2. Hero Header (London Palette) */
     .hero {
       position: relative;
       background-color: var(--hero-fallback);
       background-image:
-        linear-gradient(180deg, rgba(58, 30, 25, 0.48) 0%, rgba(58, 30, 25, 0.76) 62%, rgba(58, 30, 25, 0.94) 100%),
+        linear-gradient(180deg, rgba(19, 32, 51, 0.48) 0%, rgba(19, 32, 51, 0.76) 62%, rgba(19, 32, 51, 0.94) 100%),
         url('images/day-3/02-fortnum-mason-advent-facade.jpg');
       background-size: cover;
       background-position: center 44%;
@@ -159,6 +186,10 @@
       padding: 5px 12px;
       border-radius: 999px;
     }
+    .route-pill.pill-jordan-hero {
+      background: rgba(158, 71, 56, 0.55);
+      border-color: rgba(244, 222, 200, 0.5);
+    }
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -184,16 +215,25 @@
       color: #FFFFFF;
     }
 
-    /* 3. Sticky Chapter Navigation Bar */
+    /* 3. Sticky Chapter Navigation Bar (shifts smoothly when crossing into Jordan) */
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 500;
-      background: rgba(251, 247, 244, 0.95);
+      background: rgba(246, 247, 249, 0.95);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 20px;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .sticky-nav.is-jordan {
+      background: rgba(251, 247, 244, 0.96);
+      border-bottom-color: #EDE3DC;
+      --primary: #9E4738;
+      --accent: #4A6B5D;
+      --accent-soft: #EBF2EF;
+      --muted: #6E5D57;
     }
     .sticky-nav-inner {
       max-width: 1080px;
@@ -225,6 +265,13 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .chapter-link.nav-jordan-link {
+      color: #9E4738;
+    }
+    .chapter-link.nav-jordan-link:hover {
+      background: #EBF2EF;
+      color: #4A6B5D;
+    }
     .zoom-hint {
       white-space: nowrap;
       font-size: 0.75rem;
@@ -233,11 +280,73 @@
       flex-shrink: 0;
     }
 
-    /* Main Container */
+    /* Main Containers (London Act 1 + Jordan Act 2 Bands) */
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 36px 20px 64px;
+      padding: 36px 20px 56px;
+    }
+    .jordan-zone {
+      background-color: var(--bg);
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+    .jordan-zone .container {
+      padding: 44px 20px 64px;
+    }
+
+    /* Full-Bleed Act 1 -> Act 2 Touchdown Transition Strip */
+    .region-handoff {
+      background: linear-gradient(135deg, #1D3557 0%, #3A2A3B 46%, #9E4738 100%);
+      color: #FFFFFF;
+      padding: 34px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 3px solid #4A6B5D;
+    }
+    .region-handoff-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+    .handoff-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F4DEC8;
+      margin-bottom: 6px;
+    }
+    .handoff-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .handoff-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 680px;
+    }
+    .handoff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(74, 107, 93, 0.38);
+      border: 1px solid rgba(244, 222, 200, 0.45);
+      color: #F4DEC8;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     /* 4. Interactive Route Map */
@@ -260,7 +369,7 @@
       gap: 10px 16px;
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
-      background: #FCF9F6;
+      background: var(--surface-soft);
     }
     .map-title {
       font-family: Georgia, "Times New Roman", serif;
@@ -298,13 +407,13 @@
     #day-route-map {
       width: 100%;
       height: 410px;
-      background: #F6E9E6;
+      background: #E9EFF6;
     }
     .custom-map-pin {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #B22234;
       border: 2.5px solid #FFFFFF;
       color: #FFFFFF;
       font-size: 0.76rem;
@@ -312,19 +421,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 10px rgba(58, 30, 25, 0.35);
+      box-shadow: 0 3px 10px rgba(29, 53, 87, 0.35);
+    }
+    .custom-map-pin.pin-jordan {
+      background: #4A6B5D;
+      box-shadow: 0 3px 10px rgba(158, 71, 56, 0.38);
     }
     .popup-time {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent);
+      color: #B22234;
       margin-bottom: 2px;
+    }
+    .popup-time.jordan {
+      color: #4A6B5D;
     }
     .popup-title {
       font-weight: 700;
       font-size: 0.92rem;
-      color: var(--primary);
+      color: #1D3557;
       margin-bottom: 4px;
+    }
+    .popup-title.jordan {
+      color: #9E4738;
     }
     .popup-note {
       font-size: 0.8rem;
@@ -336,11 +455,13 @@
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--primary);
+      color: #1D3557;
       text-decoration: none;
     }
+    .popup-link.jordan {
+      color: #9E4738;
+    }
     .popup-link:hover {
-      color: var(--accent);
       text-decoration: underline;
     }
     .map-stops-bar {
@@ -349,7 +470,7 @@
       gap: 8px;
       padding: 14px 20px;
       border-top: 1px solid var(--border);
-      background: #FCF9F6;
+      background: var(--surface-soft);
     }
     .map-stop-pill {
       display: inline-flex;
@@ -369,6 +490,14 @@
       background: var(--accent-soft);
       border-color: var(--accent);
     }
+    .map-stop-pill.pill-jordan {
+      color: #9E4738;
+      border-color: #EDE3DC;
+    }
+    .map-stop-pill.pill-jordan:hover {
+      background: #EBF2EF;
+      border-color: #4A6B5D;
+    }
     .pill-num {
       width: 18px;
       height: 18px;
@@ -380,6 +509,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    .map-stop-pill.pill-jordan .pill-num {
+      background: #4A6B5D;
     }
 
     /* 5. Timeline Chapters */
@@ -394,7 +526,7 @@
       scroll-margin-top: 72px;
     }
     .chapter:last-child {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .chapter-dot {
       position: absolute;
@@ -483,6 +615,9 @@
       align-items: center;
       margin: 20px 0;
     }
+    .story-split.split-reverse {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
 
     .photo-card {
       background: var(--surface);
@@ -554,7 +689,7 @@
       gap: 8px 16px;
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
-      background: #FCF9F6;
+      background: var(--surface-soft);
     }
     .carousel-title {
       font-family: Georgia, "Times New Roman", serif;
@@ -611,7 +746,7 @@
       height: 42px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(58, 30, 25, 0.72);
+      background: rgba(19, 32, 51, 0.72);
       color: #FFFFFF;
       font-size: 1.2rem;
       font-weight: 700;
@@ -706,7 +841,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--eyebrow);
-      background: rgba(58, 30, 25, 0.72);
+      background: rgba(19, 32, 51, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 11px;
       border-radius: 999px;
@@ -728,7 +863,7 @@
     }
     .video-poster:hover .video-play-btn {
       transform: scale(1.08);
-      background: var(--primary);
+      background: #C92A3E;
     }
     .video-poster-title {
       font-family: Georgia, "Times New Roman", serif;
@@ -764,13 +899,7 @@
       border-color: var(--accent);
     }
 
-    /* 9. Woven Traveler Thought Boxes */
-    .thought-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin: 20px 0 22px;
-    }
+    /* 9. Organically Woven Traveler Thought Boxes */
     .thought-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -783,13 +912,10 @@
     .thought-box:last-child {
       margin-bottom: 0;
     }
-    .thought-box.thought-in-split,
-    .thought-box.thought-in-grid {
+    .thought-box.thought-in-split {
       margin: 0;
     }
-    .thought-box.thought-leana {
-      border-left-color: var(--primary);
-    }
+    .thought-box.thought-leana,
     .thought-box.thought-gary {
       border-left-color: var(--primary);
     }
@@ -838,7 +964,7 @@
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(18, 12, 10, 0.95);
+      background: rgba(11, 16, 24, 0.95);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -921,7 +1047,7 @@
       color: var(--eyebrow);
     }
 
-    /* 11. Footer Navigation */
+    /* 11. Footer Navigation (Jordan Palette Handoff to Day 4) */
     .footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -980,7 +1106,7 @@
 
     @media (max-width: 820px) {
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .story-split, .thought-grid-2 { grid-template-columns: 1fr; }
+      .story-split, .story-split.split-reverse { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -1001,9 +1127,9 @@
         <div class="trip-brand">London, Jordan, Egypt, &amp; Scotland &middot; 2026&ndash;2027</div>
       </div>
       <div class="arc-stops" aria-label="Journey stages">
-        <span class="arc-stop">London</span>
+        <span class="arc-stop active">London</span>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop active">Jordan</span>
+        <span class="arc-stop active-next">Jordan</span>
         <span class="arc-sep">&rarr;</span>
         <span class="arc-stop">Cairo &amp; Giza</span>
         <span class="arc-sep">&rarr;</span>
@@ -1014,7 +1140,7 @@
     </div>
   </div>
 
-  <!-- 2. Hero Header -->
+  <!-- 2. Hero Header (London Palette) -->
   <header class="hero" id="top">
     <div class="hero-inner">
       <span class="hero-eyebrow">Act 1 &rarr; Act 2 &middot; Day 3 &middot; London, United Kingdom to Amman, Jordan</span>
@@ -1025,7 +1151,7 @@
         <span class="route-pill">Fortnum &amp; Mason</span>
         <span class="route-pill">Heathrow Terminal 5</span>
         <span class="route-pill">British Airways to Amman</span>
-        <span class="route-pill">The House Boutique Suites</span>
+        <span class="route-pill pill-jordan-hero">The House Boutique Suites &middot; Amman</span>
       </div>
       <div class="stats-strip">
         <div class="stat-item">
@@ -1045,58 +1171,61 @@
   </header>
 
   <!-- 3. Sticky Chapter Navigation Bar -->
-  <nav class="sticky-nav" aria-label="Day 3 chapters">
+  <nav class="sticky-nav" id="sticky-nav" aria-label="Day 3 chapters">
     <div class="sticky-nav-inner">
       <div class="chapter-links">
         <a class="chapter-link" href="#route-map">Route Map</a>
         <a class="chapter-link" href="#ch-horseguards">Sunrise &amp; Previs</a>
         <a class="chapter-link" href="#ch-fortnum">Fortnum &amp; Mason</a>
         <a class="chapter-link" href="#ch-heathrow">Heathrow Sprint</a>
-        <a class="chapter-link" href="#ch-amman">Flight &amp; Amman</a>
+        <a class="chapter-link" href="#ch-flight">Flight East</a>
+        <a class="chapter-link nav-jordan-link" href="#ch-amman">Touchdown in Amman</a>
       </div>
       <span class="zoom-hint">Tap any photo to zoom</span>
     </div>
   </nav>
 
-  <main class="container">
+  <!-- ACT 1: LONDON PALETTE SECTION -->
+  <div class="london-zone">
+    <main class="container">
 
-    <!-- 4. Interactive Daily Route Map -->
-    <section class="map-section" id="route-map">
-      <div class="map-card">
-        <div class="map-header">
-          <div>
-            <div class="map-title">From Piccadilly to the Hills of Amman</div>
-            <div class="map-sub">Morning stops in Whitehall and Piccadilly, Heathrow Terminal 5, and our late-night leap across Europe to Jordan</div>
+      <!-- 4. Interactive Daily Route Map -->
+      <section class="map-section" id="route-map">
+        <div class="map-card">
+          <div class="map-header">
+            <div>
+              <div class="map-title">From Piccadilly to the Hills of Amman</div>
+              <div class="map-sub">London morning stops in crimson, crossing over to Amman&rsquo;s desert-sage pins upon touchdown</div>
+            </div>
+            <div class="map-controls">
+              <button type="button" id="map-btn-street" class="map-btn active" onclick="setMapBasemap('street')">Street</button>
+              <button type="button" id="map-btn-topo" class="map-btn" onclick="setMapBasemap('topo')">Topo</button>
+              <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+            </div>
           </div>
-          <div class="map-controls">
-            <button type="button" id="map-btn-street" class="map-btn active" onclick="setMapBasemap('street')">Street</button>
-            <button type="button" id="map-btn-topo" class="map-btn" onclick="setMapBasemap('topo')">Topo</button>
-            <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+          <div id="day-route-map"></div>
+          <div class="map-stops-bar">
+            <button type="button" class="map-stop-pill " onclick="focusMapStop(0)"><span class="pill-num">1</span>The Royal Horseguards Hotel</button><button type="button" class="map-stop-pill " onclick="focusMapStop(1)"><span class="pill-num">2</span>Fortnum &amp; Mason</button><button type="button" class="map-stop-pill " onclick="focusMapStop(2)"><span class="pill-num">3</span>London Heathrow Airport (Terminal 5)</button><button type="button" class="map-stop-pill pill-jordan" onclick="focusMapStop(3)"><span class="pill-num">4</span>Queen Alia International Airport (AMM)</button><button type="button" class="map-stop-pill pill-jordan" onclick="focusMapStop(4)"><span class="pill-num">5</span>The House Boutique Suites</button>
           </div>
         </div>
-        <div id="day-route-map"></div>
-        <div class="map-stops-bar">
-          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>The Royal Horseguards Hotel</button><button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Fortnum &amp; Mason</button><button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>London Heathrow Airport (Terminal 5)</button><button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Queen Alia International Airport (AMM)</button><button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>The House Boutique Suites</button>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 5. Chronological Timeline Chapters -->
-    <div class="timeline">
+      <!-- 5. Chronological Timeline Chapters (London -> Airborne) -->
+      <div class="timeline">
 
-      <!-- Chapter 1 -->
-      <section class="chapter" id="ch-horseguards">
-        <div class="chapter-dot"></div>
-        <div class="chapter-meta">
-          <span class="time-badge">08:00 &ndash; 08:45 AM &middot; Dec 14</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; The Royal Horseguards Hotel &middot; Whitehall &nearr;</a>
-        </div>
-        <h2>Thames Sunrise &amp; Meeting Previs, the Head Doorman</h2>
-        <p class="chapter-lead">
-          London sent us off with a glorious amber-and-peach sunrise glowing directly behind the London Eye across the Thames. While Kyle and Leana wrangled the final bags upstairs, Gary and Pauline headed down early, befriended Previs the Head Doorman over shared knee-surgery stories and breakdancing jokes, and politely declined one more enthusiastic offer for a private tour of the National Liberal Club.
-        </p>
+        <!-- Chapter 1 -->
+        <section class="chapter" id="ch-horseguards">
+          <div class="chapter-dot"></div>
+          <div class="chapter-meta">
+            <span class="time-badge">08:00 &ndash; 08:45 AM &middot; Dec 14</span>
+            <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5060,-0.1239" target="_blank" rel="noopener">&#128205; The Royal Horseguards Hotel &middot; Whitehall &nearr;</a>
+          </div>
+          <h2>Thames Sunrise &amp; Meeting Previs, the Head Doorman</h2>
+          <p class="chapter-lead">
+            London sent us off with a glorious amber-and-peach sunrise glowing directly behind the London Eye across the Thames. Downstairs in the lobby, checkout quickly turned into a lively morning send-off with the hotel&rsquo;s front-drive regulars before our cab pulled up for Piccadilly.
+          </p>
 
-        <div class="photo-grid grid-1">
+          <div class="photo-grid grid-1">
         <figure class="photo-card">
           <div class="photo-frame ratio-16-10">
             <img src="images/day-3/01-london-eye-sunrise.jpg" alt="Golden Sunrise Behind the London Eye" data-lb-id="0" data-lb-title="Golden Sunrise Behind the London Eye" data-lb-caption="Warm amber and peach light breaking behind the London Eye across the Thames, framed past the carved stone finial outside our window at The Royal Horseguards Hotel." loading="lazy" decoding="async">
@@ -1106,45 +1235,44 @@
             <p class="photo-desc">Warm amber and peach light breaking behind the London Eye across the Thames, framed past the carved stone finial outside our window at The Royal Horseguards Hotel.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
 
-        <div class="thought-grid-2">
-      <aside class="thought-box thought-gary thought-in-grid">
+      <aside class="thought-box thought-gary">
         <div class="thought-header">
           <span class="thought-author">Gary &amp; Pauline&#x27;s Thoughts</span>
           <span class="thought-tag">Previs, Knee Surgery, &amp; Breakdancing</span>
         </div>
         <div class="thought-body">
-          <p>While Kyle and Leana were still upstairs packing, we headed down early and met Previs, the proud Head Doorman—who explained we hadn&#x27;t spotted him over the weekend because, as he put it, &#x27;I am the head person; I don&#x27;t work on the weekends.&#x27; He bounded straight up to bring down our bags and happily stored them while we warned him more luggage was on the way.</p>
-          <p>The moment we mentioned Pauline&#x27;s strained knee, Previs lit right up—he had undergone knee surgery himself—and suddenly we were deep into swapping recovery notes and joking about breakdancing. Before we knew it, he was offering to grab the key for Winston Churchill&#x27;s old office bar and give us yet another private tour of the National Liberal Club. We smiled and told him we&#x27;d already peeked through the windows.</p>
+          <p>While Kyle and Leana were still upstairs wrapping up the luggage, we headed down early and met Previs, the Head Doorman—who explained why we hadn&#x27;t crossed paths over the weekend: &#x27;I am the head person; I don&#x27;t work on the weekends.&#x27; He bounded straight up for our bags and happily stored everything while we warned him plenty more suitcases were on the way.</p>
+          <p>The second we mentioned Pauline&#x27;s strained knee, Previs lit up—he had gone through knee surgery himself—and suddenly we were swapping recovery stories and joking about breakdancing. Before long, he was offering to grab the key to Winston Churchill&#x27;s old office bar and take us on yet another private tour of the National Liberal Club. We smiled and let him know we&#x27;d already peeked through the windows.</p>
         </div>
       </aside>
-      <aside class="thought-box thought-kyle thought-in-grid">
+
+      <aside class="thought-box thought-kyle">
         <div class="thought-header">
           <span class="thought-author">Kyle&#x27;s Thoughts</span>
-          <span class="thought-tag">Head Doorman Politics &amp; The Concierge Stand-In</span>
+          <span class="thought-tag">Behind the Front Drive &amp; The Concierge Stand-In</span>
         </div>
         <div class="thought-body">
-          <p>From my hotel days, I immediately appreciated Previs&#x27;s rank—the Head Doorman is a legitimately huge deal, overseeing the doormen, bellmen, and entire front drive. Nothing at The Royal Horseguards is ever left unstaffed.</p>
-          <p>Case in point: when concierge Javier stepped away, a poor bellman was stationed behind the concierge desk strictly so the post wouldn&#x27;t sit empty. We walked right up asking for local recommendations, and he looked at us with total honesty and said, &#x27;You&#x27;ll have to wait for the concierge—I just have to stand here while he&#x27;s gone. I&#x27;m filling in, and I have no idea what&#x27;s going on.&#x27;</p>
+          <p>Having worked in hotels before, I got a kick out of hearing Previs was the Head Doorman—it&#x27;s one of those behind-the-scenes roles that quietly keeps the whole front drive, bell desk, and luggage operation humming. Clearly, The Royal Horseguards takes never leaving a post unattended seriously, too.</p>
+          <p>Case in point: earlier when concierge Javier stepped away, a poor bellman was stationed behind the concierge desk strictly so the spot wouldn&#x27;t sit empty. We walked right up asking for local recommendations, and he looked at us with complete honesty and said, &#x27;You&#x27;ll have to wait for the concierge—I just have to stand here while he&#x27;s gone. I&#x27;m filling in, and I have no idea what&#x27;s going on.&#x27;</p>
         </div>
       </aside>
-        </div>
-      </section>
+        </section>
 
-      <!-- Chapter 2 -->
-      <section class="chapter" id="ch-fortnum">
-        <div class="chapter-dot"></div>
-        <div class="chapter-meta">
-          <span class="time-badge">09:00 &ndash; 11:45 AM &middot; Dec 14</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5082,-0.1382" target="_blank" rel="noopener">&#128205; Fortnum &amp; Mason &middot; Piccadilly &nearr;</a>
-        </div>
-        <h2>First Through the Doors at Fortnum &amp; Mason</h2>
-        <p class="chapter-lead">
-          A London black cab delivered us to Piccadilly just ahead of Fortnum &amp; Mason&rsquo;s 9:00 AM opening&mdash;tipped off by our driver that the gilded Advent calendar clock was about to chime on the hour. We had the storybook window displays all to ourselves, admiring scurrying mice, a light-casting magic fairy, and intricate angled miniatures (alongside a few comically oversized pre-made jars nobody had resized). Peeking through the front glass moments before unlocking revealed an entire armada of staff vacuuming and straightening every tin, jar, and book label to millimeter perfection.
-        </p>
+        <!-- Chapter 2 -->
+        <section class="chapter" id="ch-fortnum">
+          <div class="chapter-dot"></div>
+          <div class="chapter-meta">
+            <span class="time-badge">09:00 &ndash; 11:45 AM &middot; Dec 14</span>
+            <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.5082,-0.1382" target="_blank" rel="noopener">&#128205; Fortnum &amp; Mason &middot; Piccadilly &nearr;</a>
+          </div>
+          <h2>First Through the Doors at Fortnum &amp; Mason</h2>
+          <p class="chapter-lead">
+            A London black cab delivered us to Piccadilly just ahead of Fortnum &amp; Mason&rsquo;s 9:00 AM opening&mdash;tipped off by our driver that the gilded Advent calendar clock was about to chime on the hour. We had the storybook window displays all to ourselves, admiring scurrying mice, a light-casting magic fairy, and intricate angled miniatures (alongside a few comically oversized pre-made jars nobody had resized). Peeking through the front glass moments before unlocking revealed an entire armada of staff vacuuming and straightening every tin, jar, and book label to millimeter perfection.
+          </p>
 
-        <div class="photo-grid grid-1">
+          <div class="photo-grid grid-1">
         <figure class="photo-card">
           <div class="photo-frame ratio-16-10">
             <img src="images/day-3/02-fortnum-mason-advent-facade.jpg" alt="Fortnum &amp; Mason&#x27;s Illuminated Advent Calendar Facade" data-lb-id="1" data-lb-title="Fortnum &amp; Mason&#x27;s Illuminated Advent Calendar Facade" data-lb-caption="Arriving on Piccadilly right before 9:00 AM to claim the garland-framed Advent windows, gilded automaton clock, and storybook displays ahead of the crowds." loading="lazy" decoding="async">
@@ -1154,19 +1282,30 @@
             <p class="photo-desc">Arriving on Piccadilly right before 9:00 AM to claim the garland-framed Advent windows, gilded automaton clock, and storybook displays ahead of the crowds.</p>
           </figcaption>
         </figure>
-        </div>
-
-        <div class="video-grid video-grid-1">
-          <div class="video-card">
-            <a class="video-poster" href="https://drive.google.com/file/d/1dyDDXJ0jZrmxVGWgcFF3US-lPh0V9Fkt/view" target="_blank" rel="noopener" style="background-image: linear-gradient(180deg, rgba(58, 30, 25, 0.56) 0%, rgba(58, 30, 25, 0.86) 100%), url('images/day-3/02-fortnum-mason-advent-facade.jpg');">
-              <span class="video-badge">Video Clip &middot; 9:00 AM on Piccadilly</span>
-              <span class="video-play-btn" aria-hidden="true">&#9654;</span>
-              <span class="video-poster-title">The Gilded Advent Clock Strikes the Hour</span>
-              <span class="video-poster-desc">Watch the mechanical figures emerge beneath Fortnum &amp; Mason&rsquo;s Advent windows as red double-decker buses glide by and Leana chimes in with a cheerful &ldquo;Ta-da!&rdquo;</span>
-              <span class="video-cta">Tap to Watch Video &rarr;</span>
-            </a>
           </div>
+
+          <div class="video-grid video-grid-1">
+            <div class="video-card">
+              <a class="video-poster" href="https://drive.google.com/file/d/1dyDDXJ0jZrmxVGWgcFF3US-lPh0V9Fkt/view" target="_blank" rel="noopener" style="background-image: linear-gradient(180deg, rgba(19, 32, 51, 0.56) 0%, rgba(19, 32, 51, 0.86) 100%), url('images/day-3/02-fortnum-mason-advent-facade.jpg');">
+                <span class="video-badge">Video Clip &middot; 9:00 AM on Piccadilly</span>
+                <span class="video-play-btn" aria-hidden="true">&#9654;</span>
+                <span class="video-poster-title">The Gilded Advent Clock Strikes the Hour</span>
+                <span class="video-poster-desc">Watch the mechanical figures emerge beneath Fortnum &amp; Mason&rsquo;s Advent windows as red double-decker buses glide by and Leana chimes in with a cheerful &ldquo;Ta-da!&rdquo;</span>
+                <span class="video-cta">Tap to Watch Video &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+      <aside class="thought-box thought-leana">
+        <div class="thought-header">
+          <span class="thought-author">Leana&#x27;s Thoughts</span>
+          <span class="thought-tag">Stepping Inside a Christmas Movie</span>
         </div>
+        <div class="thought-body">
+          <p>Walking through the doors right at 9:00 AM—a full hour before most people realized Fortnum &amp; Mason was open—felt like stepping inside what every Christmas-movie department store has ever tried to be. Every shelf stood completely full, every tin was faced straight ahead, and the floor specialists were genuinely excited to chat about every display.</p>
+          <p>Later in the morning, once the rest of London woke up, that calm magic flipped almost overnight into wall-to-wall crowds—and those same warm specialists shifted straight into &#x27;keep moving&#x27; traffic control.</p>
+        </div>
+      </aside>
 
       <div class="carousel-card" id="carousel-fortnum-wonderland" data-carousel="fortnum-wonderland">
         <div class="carousel-header">
@@ -1198,16 +1337,16 @@
           <span class="thought-tag">Queen Consort Camilla&#x27;s &#x27;Back Garden&#x27; Honey</span>
         </div>
         <div class="thought-body">
-          <p>In the honey department, a wonderfully enthusiastic specialist let us sample a creamed honey—carefully conserving her tasting spoons for the afternoon rush—and smell a summer blend she had hand-picked as &#x27;something breakfasty.&#x27; She excitedly told us one jar came straight from Camilla&#x27;s back garden, producing 250 jars this year to benefit her pony charity.</p>
-          <p>For the entire rest of the day, I pictured &#x27;Camilla&#x27; as a lovely local beekeeper who worked at the store and happened to enjoy horses—mildly baffled why her honey cost three times as much as every other jar. It wasn&#x27;t until we sat down to recap the trip that Leana, Gary, and Pauline gently broke the news: Queen Consort Camilla. Suddenly the price tag, the giant garden, and the charity ponies made a whole lot more sense.</p>
+          <p>In the honey department, an enthusiastic specialist let us sample a creamed honey—carefully conserving her tasting spoons for the afternoon rush—and smell a summer blend she had chosen as &#x27;something breakfasty.&#x27; She excitedly told us one jar came straight from Camilla&#x27;s back garden, producing 250 jars this year to benefit her pony charity.</p>
+          <p>For the entire rest of the day, I pictured &#x27;Camilla&#x27; as a lovely local beekeeper who worked at the store and happened to enjoy horses—mildly baffled why her jar cost three times as much as every other honey on the shelf. It wasn&#x27;t until we sat down to recap the trip that Leana, Gary, and Pauline gently broke the news: Queen Consort Camilla. Suddenly the price tag, the sprawling garden, and the charity ponies made a whole lot more sense.</p>
         </div>
       </aside>
 
-        <p class="story-bridge">
-          Mid-morning, we headed upstairs to The Parlour for brunch&mdash;easily the standout meal of the day. Framed by festive window wreaths and whimsical storybook murals (including a yawning caterpillar gliding on a paper airplane), Gary and Pauline toasted with fresh orange juice over stellar BLTs, while Kyle honored his blind-ordering code with Welsh Rarebit. Both Kyle and Gary half-expected actual rabbit to arrive; instead, out came glorious golden cheese toast crowned with a roasted pesto tomato, leaving its mysterious menu cousin&mdash;&ldquo;Elegant Rarebit&rdquo;&mdash;unsolved for another visit.
-        </p>
+          <p class="story-bridge">
+            Mid-morning, we headed upstairs to The Parlour for brunch&mdash;easily the standout meal of the day. Framed by festive window wreaths and whimsical storybook murals (including a yawning caterpillar gliding on a paper airplane), Gary and Pauline toasted with fresh orange juice over stellar BLTs, while Kyle honored his blind-ordering code with Welsh Rarebit. Both Kyle and Gary half-expected actual rabbit to arrive; instead, out came glorious golden cheese toast crowned with a roasted pesto tomato, leaving its mysterious menu cousin&mdash;&ldquo;Elegant Rarebit&rdquo;&mdash;unsolved for another visit.
+          </p>
 
-        <div class="photo-grid grid-1">
+          <div class="photo-grid grid-1">
         <figure class="photo-card">
           <div class="photo-frame ratio-16-10">
             <img src="images/day-3/08-gary-pauline-brunch-toast.jpg" alt="Orange Juice Toast at The Parlour" data-lb-id="7" data-lb-title="Orange Juice Toast at The Parlour" data-lb-caption="Gary and Pauline clinking glasses of fresh orange juice beneath festive wreaths and storybook murals before tucking into the best meal of the day." loading="lazy" decoding="async">
@@ -1217,9 +1356,9 @@
             <p class="photo-desc">Gary and Pauline clinking glasses of fresh orange juice beneath festive wreaths and storybook murals before tucking into the best meal of the day.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
 
-        <div class="photo-grid grid-2">
+          <div class="photo-grid grid-2">
         <figure class="photo-card">
           <div class="photo-frame ratio-3-4">
             <img src="images/day-3/07-parlour-yawn-caterpillar-mural.jpg" alt="Foreshadowing on the Parlour Wall" data-lb-id="8" data-lb-title="Foreshadowing on the Parlour Wall" data-lb-caption="A wide-yawning green caterpillar soaring on a paper airplane across the illustrated mural inside The Parlour—a remarkably accurate preview of our travel day ahead." loading="lazy" decoding="async">
@@ -1238,20 +1377,20 @@
             <p class="photo-desc">Golden melted cheese toast topped with a roasted pesto tomato alongside a turquoise teacup of coffee—ordered completely blind, with zero rabbits harmed despite cartoon-fueled expectations.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
 
-        <p class="story-bridge">
-          After brunch, we wandered up and down the sweeping Eau de Nil spiral staircase&mdash;confirming the edible biscuit cutaway&rsquo;s accurate three-story blueprint&mdash;picking out tea ornaments, Figgy Christmas Pudding, and holiday hampers before the quiet morning oasis swelled into a full-blown December shopping spectacle.
-        </p>
+          <p class="story-bridge">
+            After brunch, we wandered up and down the sweeping Eau de Nil spiral staircase&mdash;confirming the edible biscuit cutaway&rsquo;s accurate three-story blueprint&mdash;picking out tea ornaments, Figgy Christmas Pudding, and festive hampers for Brandon, Amanda, and Kyle&rsquo;s mom and grandma back home before the quiet morning oasis swelled into a full-blown December shopping spectacle.
+          </p>
 
-        <div class="photo-grid grid-3">
+          <div class="photo-grid grid-3">
         <figure class="photo-card">
           <div class="photo-frame ratio-3-4">
-            <img src="images/day-3/11-leana-spiral-staircase.jpg" alt="Climbing the Eau de Nil Spiral Staircase" data-lb-id="10" data-lb-title="Climbing the Eau de Nil Spiral Staircase" data-lb-caption="Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee mid-way through our morning holiday shopping spree." loading="lazy" decoding="async">
+            <img src="images/day-3/11-leana-spiral-staircase.jpg" alt="Climbing the Eau de Nil Spiral Staircase" data-lb-id="10" data-lb-title="Climbing the Eau de Nil Spiral Staircase" data-lb-caption="Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee midway through our morning holiday shopping spree." loading="lazy" decoding="async">
           </div>
           <figcaption class="photo-cap">
             <div class="photo-title">Climbing the Eau de Nil Spiral Staircase</div>
-            <p class="photo-desc">Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee mid-way through our morning holiday shopping spree.</p>
+            <p class="photo-desc">Leana pausing on the sweeping mahogany-and-turquoise steps with a fresh coffee midway through our morning holiday shopping spree.</p>
           </figcaption>
         </figure>
         <figure class="photo-card">
@@ -1272,33 +1411,22 @@
             <p class="photo-desc">Gazing straight up the curve of Fortnum &amp; Mason&#x27;s iconic three-story spiral staircase toward its glowing tiered crystal chandelier.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
+        </section>
 
-      <aside class="thought-box thought-leana">
-        <div class="thought-header">
-          <span class="thought-author">Leana&#x27;s Thoughts</span>
-          <span class="thought-tag">Before the Crowds &amp; Holiday Hampers</span>
-        </div>
-        <div class="thought-body">
-          <p>Getting through the doors at 9:00 AM—an hour before most people realized Fortnum &amp; Mason was open—made it feel like stepping inside what every Christmas-movie department store has ever tried to be. Every shelf stood completely full, every tin was faced forward, and the floor specialists were eager to chat about every display.</p>
-          <p>Kyle and I picked out festive hampers and gifts for Brandon, Amanda, and Kyle&#x27;s mom and grandma back home before taking a breather by the window seat. By the time Dad headed back downstairs, the serene morning magic had flipped into wall-to-wall holiday crowds—and those same friendly specialists had shifted straight into &#x27;keep moving&#x27; traffic control.</p>
-        </div>
-      </aside>
-      </section>
+        <!-- Chapter 3 -->
+        <section class="chapter" id="ch-heathrow">
+          <div class="chapter-dot"></div>
+          <div class="chapter-meta">
+            <span class="time-badge">12:00 &ndash; 04:30 PM &middot; Dec 14</span>
+            <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.4713,-0.4880" target="_blank" rel="noopener">&#128205; Heathrow Airport &middot; Terminal 5 &nearr;</a>
+          </div>
+          <h2>The Terminal 5 Sprint &amp; Musical Chairs in the Lounge</h2>
+          <p class="chapter-lead">
+            Back into a spacious black cab we hopped&mdash;Kyle happily claiming a backward-facing jump seat&mdash;for a quick luggage pickup at The Royal Horseguards and an easy ride out to Heathrow Terminal 5. Inside, waving teddy bears and one last turquoise Fortnum &amp; Mason bar ushered us toward the British Airways South Lounges, where the afternoon&rsquo;s real cardio began.
+          </p>
 
-      <!-- Chapter 3 -->
-      <section class="chapter" id="ch-heathrow">
-        <div class="chapter-dot"></div>
-        <div class="chapter-meta">
-          <span class="time-badge">12:00 &ndash; 04:30 PM &middot; Dec 14</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=51.4713,-0.4880" target="_blank" rel="noopener">&#128205; Heathrow Airport &middot; Terminal 5 &nearr;</a>
-        </div>
-        <h2>The Terminal 5 Sprint &amp; Musical Chairs in the Lounge</h2>
-        <p class="chapter-lead">
-          Back into a spacious black cab we hopped&mdash;Kyle happily claiming a backward-facing jump seat&mdash;for a quick luggage pickup at The Royal Horseguards and an easy sprint out to Heathrow Terminal 5. Inside, waving teddy bears and a gleaming turquoise Fortnum &amp; Mason airport bar waved us along toward the British Airways South Lounges, where a mile-long line and creative seating strategies awaited.
-        </p>
-
-        <div class="photo-grid grid-2">
+          <div class="story-split">
         <figure class="photo-card">
           <div class="photo-frame ratio-3-4">
             <img src="images/day-3/14-heathrow-bair-bears-mural.jpg" alt="Farewell From Doris &amp; Edward Bair" data-lb-id="13" data-lb-title="Farewell From Doris &amp; Edward Bair" data-lb-caption="Heathrow Terminal 5&#x27;s cheerful waving teddy bears bidding us goodbye from London as we geared up for our airport sprint and lounge queue." loading="lazy" decoding="async">
@@ -1308,29 +1436,20 @@
             <p class="photo-desc">Heathrow Terminal 5&#x27;s cheerful waving teddy bears bidding us goodbye from London as we geared up for our airport sprint and lounge queue.</p>
           </figcaption>
         </figure>
-        <figure class="photo-card">
-          <div class="photo-frame ratio-3-4">
-            <img src="images/day-3/15-heathrow-fortnum-mason-bar.jpg" alt="One Last Glimpse of Fortnum &amp; Mason" data-lb-id="14" data-lb-title="One Last Glimpse of Fortnum &amp; Mason" data-lb-caption="Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges." loading="lazy" decoding="async">
-          </div>
-          <figcaption class="photo-cap">
-            <div class="photo-title">One Last Glimpse of Fortnum &amp; Mason</div>
-            <p class="photo-desc">Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges.</p>
-          </figcaption>
-        </figure>
-        </div>
-
-        <div class="thought-grid-2">
-      <aside class="thought-box thought-leana thought-in-grid">
+      <aside class="thought-box thought-leana thought-in-split">
         <div class="thought-header">
           <span class="thought-author">Leana&#x27;s Thoughts</span>
           <span class="thought-tag">Turbo Wheelchair Duty &amp; Holding the Line</span>
         </div>
         <div class="thought-body">
-          <p>To spare Mom&#x27;s knee across Heathrow Terminal 5, I took over as her personal chauffeur—and apparently set a pace fast enough that Dad had to jog behind us trying to keep up (for the record, I wasn&#x27;t even at top speed). Then we hit a mile-long queue for the British Airways lounge, where Mom and I held down our spot while Kyle and Dad mysteriously vanished, prompting multiple sympathetic strangers to ask if I needed help juggling all our bags.</p>
+          <p>To spare Mom&#x27;s knee across Heathrow Terminal 5, I took over as her personal chauffeur—and apparently set a pace brisk enough that Dad had to jog behind us trying to keep up (for the record, I wasn&#x27;t even at top speed). Then we hit a mile-long queue for the British Airways lounge, where Mom and I held down our spot while Kyle and Dad mysteriously vanished, prompting multiple sympathetic strangers to ask if I needed help juggling all our bags.</p>
           <p>When we finally reached the desk, the attendant told us there was no waiting list—we were welcome to go inside, there were just zero seats, and we&#x27;d have to leave the wheelchair outside. I politely declined abandoning the wheelchair and marched us straight in anyway.</p>
         </div>
       </aside>
-      <aside class="thought-box thought-kyle thought-in-grid">
+          </div>
+
+          <div class="story-split split-reverse">
+      <aside class="thought-box thought-kyle thought-in-split">
         <div class="thought-header">
           <span class="thought-author">Kyle&#x27;s Thoughts</span>
           <span class="thought-tag">Progressive Sitting &amp; Hot-Bar Fusion</span>
@@ -1340,22 +1459,31 @@
           <p>Lunch was a baffling hot-bar fusion of Asian noodles paired with beef bourguignon, washed down by bouncing back and forth between coffee machines in various states of dysfunction. Coming right after brunch at Fortnum &amp; Mason, the contrast was dramatic.</p>
         </div>
       </aside>
-        </div>
-      </section>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-3/15-heathrow-fortnum-mason-bar.jpg" alt="One Last Glimpse of Fortnum &amp; Mason" data-lb-id="14" data-lb-title="One Last Glimpse of Fortnum &amp; Mason" data-lb-caption="Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">One Last Glimpse of Fortnum &amp; Mason</div>
+            <p class="photo-desc">Even inside Terminal 5, Fortnum &amp; Mason&#x27;s glowing turquoise-and-brass bar greeted us right beside the escalators leading up to the British Airways South Lounges.</p>
+          </figcaption>
+        </figure>
+          </div>
+        </section>
 
-      <!-- Chapter 4 -->
-      <section class="chapter" id="ch-amman">
-        <div class="chapter-dot"></div>
-        <div class="chapter-meta">
-          <span class="time-badge">04:30 PM Dec 14 &ndash; 02:00 AM Dec 15</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9513,35.9178" target="_blank" rel="noopener">&#128205; The House Boutique Suites &middot; Amman &nearr;</a>
-        </div>
-        <h2>Crimson Skies, Dense Fog, &amp; Five Men Against a Door Lock</h2>
-        <p class="chapter-lead">
-          Takeoff rewarded us with a blazing crimson-and-magenta sunset draped over winter cloud banks and twinkling city lights below. Five hours later, an unnervingly thorough low-visibility briefing gave way to a silky-smooth touchdown in thick Jordanian fog, effortless customs clearance, a wild late-night stick-shift minivan climb into Amman, and one last test of patience outside our suite door.
-        </p>
+        <!-- Chapter 4 (Airborne — still London palette until touchdown!) -->
+        <section class="chapter" id="ch-flight">
+          <div class="chapter-dot"></div>
+          <div class="chapter-meta">
+            <span class="time-badge">04:30 &ndash; 11:45 PM &middot; Dec 14</span>
+            <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.7226,35.9932" target="_blank" rel="noopener">&#128205; London Heathrow &rarr; Amman Approach &nearr;</a>
+          </div>
+          <h2>Crimson Skies &amp; The Tightest Cabin Over Europe</h2>
+          <p class="chapter-lead">
+            Takeoff out of London rewarded us with a blazing crimson-and-magenta sunset draped over winter cloud banks and twinkling city lights below. Over the next five hours, legroom grew tight, overhead bins turned into a live game of Tetris, and clear starlit skies gradually gave way to a thick blanket of fog waiting over Jordan.
+          </p>
 
-        <div class="photo-grid grid-1">
+          <div class="photo-grid grid-1">
         <figure class="photo-card">
           <div class="photo-frame ratio-16-10">
             <img src="images/day-3/16-crimson-sunset-above-clouds.jpg" alt="Crimson Dusk Above a Sea of Winter Clouds" data-lb-id="15" data-lb-title="Crimson Dusk Above a Sea of Winter Clouds" data-lb-caption="A blazing ribbon of magenta and crimson twilight stretching above winter cloud banks and glowing city lights shortly after takeoff for Jordan." loading="lazy" decoding="async">
@@ -1365,32 +1493,76 @@
             <p class="photo-desc">A blazing ribbon of magenta and crimson twilight stretching above winter cloud banks and glowing city lights shortly after takeoff for Jordan.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
 
-        <div class="thought-grid-2">
-      <aside class="thought-box thought-kyle thought-in-grid">
+      <aside class="thought-box thought-kyle">
         <div class="thought-header">
           <span class="thought-author">Kyle&#x27;s Thoughts</span>
-          <span class="thought-tag">Overhead-Bin Guilt, Fog, &amp; The $1,200 Tip That Wasn&#x27;t</span>
+          <span class="thought-tag">Overhead-Bin Guilt &amp; Moisture-Farming Fog</span>
         </div>
         <div class="thought-body">
-          <p>At check-in I responsibly asked if we should gate-check our roller bags, and the agent assured me there was plenty of room. So I greedily hoisted both roller bags and both backpacks into the overhead bin—then sat frozen in pure guilt as flight attendants wrestled luggage like puzzle pieces, chanting &#x27;wheels first, turn it up like a book!&#x27; and yanking our coats right back out.</p>
-          <p>Approaching Amman, clear skies sat over impenetrable ground fog—giving me an instant flashback to a 2013 World&#x27;s Fair exhibit on Jordanian moisture farming. After a smooth touchdown and breezing past customs, I ran Egyptian exchange-rate math on what I thought were Jordanian dinars and accidentally told Gary to tip our wheelchair attendant roughly $1,200 USD. Thankfully, Gary had accidentally pulled out Egyptian pounds instead—making the math work out to a generous, totally sane tip.</p>
+          <p>At check-in I responsibly asked if we should gate-check our roller bags, and the agent assured me there was plenty of room. So I greedily hoisted both roller bags and both backpacks into the overhead bin—then sat frozen in guilt as flight attendants wrestled luggage like puzzle pieces, chanting &#x27;wheels first, turn it up like a book!&#x27; and yanking our coats right back out.</p>
+          <p>Hours later, approaching Amman, crystal-clear skies floated right above impenetrable ground fog—giving me an instant flashback to a 2013 World&#x27;s Fair exhibit on how Jordan harvests moisture from night mist with giant nets.</p>
         </div>
       </aside>
-      <aside class="thought-box thought-leana thought-in-grid">
+
+      <aside class="thought-box thought-leana">
         <div class="thought-header">
           <span class="thought-author">Leana&#x27;s Thoughts</span>
           <span class="thought-tag">Femurs vs. Seat Pitch &amp; Electronics Completely Off</span>
         </div>
         <div class="thought-body">
           <p>Our British Airways plane was so tiny that my femurs were physically longer than the seat pitch—I literally couldn&#x27;t tuck my legs straight behind the seat ahead of me. At least all four of us lucked into empty middle seats between us, which on European short-haul jets is essentially complimentary First Class.</p>
-          <p>Forget the forgettable airline dinner—the strangest moment came during descent, when the cabin announcement didn&#x27;t just ask for airplane mode, but ordered every phone and electronic device switched completely off for low visibility, followed by a mid-descent repeat of the full emergency evacuation briefing. We held hands, held our breath, and cheered quietly the second those wheels kissed the runway.</p>
+          <p>Forget the forgettable airline dinner—the strangest moment came during descent, when the cabin announcement didn&#x27;t just ask for airplane mode, but ordered every phone and electronic device switched completely off for low visibility, followed by a mid-descent repeat of the full emergency evacuation briefing. We held hands, held our breath, and cheered quietly the second our wheels kissed the runway.</p>
         </div>
       </aside>
-        </div>
+        </section>
 
-        <div class="photo-grid grid-1">
+      </div>
+    </main>
+  </div>
+
+  <!-- FULL-BLEED PALETTE TRANSITION: TOUCHDOWN IN JORDAN -->
+  <div class="region-handoff" id="jordan-touchdown">
+    <div class="region-handoff-inner">
+      <div>
+        <span class="handoff-eyebrow">Act 2 Begins &middot; Wheels Down at Queen Alia International Airport</span>
+        <div class="handoff-title">Welcome to Jordan</div>
+        <p class="handoff-sub">From London&rsquo;s winter fog and navy skies to Amman&rsquo;s warm rose-sand hills, midnight highways, and our first taste of Jordanian hospitality.</p>
+      </div>
+      <span class="handoff-badge">London &rarr; Amman, Jordan</span>
+    </div>
+  </div>
+
+  <!-- ACT 2: JORDAN PALETTE SECTION -->
+  <div class="jordan-zone">
+    <div class="container">
+      <div class="timeline">
+
+        <!-- Chapter 5 -->
+        <section class="chapter" id="ch-amman">
+          <div class="chapter-dot"></div>
+          <div class="chapter-meta">
+            <span class="time-badge">11:45 PM Dec 14 &ndash; 02:00 AM Dec 15</span>
+            <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9513,35.9178" target="_blank" rel="noopener">&#128205; The House Boutique Suites &middot; Amman &nearr;</a>
+          </div>
+          <h2>Midnight Touchdown, Currency Gymnastics, &amp; Five Staff Against a Lock</h2>
+          <p class="chapter-lead">
+            The wheels kissed the runway smoothly through the mist, customs waved us straight through, and our driver waited just outside to whisk us up into the hills of Amman. Between a close call on airport currency conversion and a stubborn midnight hotel door, Jordan wasted no time serving up memorable stories.
+          </p>
+
+      <aside class="thought-box thought-kyle">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">The $1,200 Tip That Wasn&#x27;t</span>
+        </div>
+        <div class="thought-body">
+          <p>After a silky-smooth touchdown and breezing past Jordanian customs without even a pause, I went to calculate a tip for our wheelchair attendant—and accidentally ran Egyptian exchange-rate math on what I thought were Jordanian dinars. Without blinking, I told Gary to hand the man roughly $1,200 USD.</p>
+          <p>Thankfully, Gary had accidentally pulled out Egyptian pounds instead of dinars, so the two mistakes canceled each other out into a generous, totally sane tip—and a very happy attendant.</p>
+        </div>
+      </aside>
+
+          <div class="photo-grid grid-1">
         <figure class="photo-card">
           <div class="photo-frame ratio-16-10">
             <img src="images/day-3/17-amman-suite-finally-inside.jpg" alt="Victory Inside Our Amman Suite at 1:05 AM" data-lb-id="16" data-lb-title="Victory Inside Our Amman Suite at 1:05 AM" data-lb-caption="Leana smiling from the sofa at The House Boutique Suites after surviving dense airport fog, a spirited manual-minivan ride, and five hotel staff tackling a dead door-lock battery." loading="lazy" decoding="async">
@@ -1400,9 +1572,9 @@
             <p class="photo-desc">Leana smiling from the sofa at The House Boutique Suites after surviving dense airport fog, a spirited manual-minivan ride, and five hotel staff tackling a dead door-lock battery.</p>
           </figcaption>
         </figure>
-        </div>
+          </div>
 
-        <div class="story-split">
+          <div class="story-split">
         <figure class="photo-card">
           <div class="photo-frame ratio-3-4">
             <img src="images/day-3/18-amman-late-night-room-service.jpg" alt="2:00 AM Grilled Halloumi &amp; Crispy Kibbeh" data-lb-id="17" data-lb-title="2:00 AM Grilled Halloumi &amp; Crispy Kibbeh" data-lb-caption="Our hard-earned Jordanian welcome feast: golden seared halloumi with cucumbers, tomatoes, and herbed olive oil alongside piping-hot fried kibbeh and pomegranate molasses." loading="lazy" decoding="async">
@@ -1418,15 +1590,16 @@
           <span class="thought-tag">The Yellow Light of Death &amp; 2:00 AM Victory</span>
         </div>
         <div class="thought-body">
-          <p>After a spirited midnight minivan ride through Amman—complete with our phone-chatting driver outmaneuvering an angry brake-checking car uphill in a manual stick-shift—Gary and Pauline strolled straight into their room at The House Boutique Suites while Leana and I were greeted by a blinking yellow light on our door lock.</p>
-          <p>From my Ritz-Carlton days, I knew instantly what the &#x27;yellow light of death&#x27; meant: the battery inside the keycard reader was dead. Still, it took five different hotel staff members tag-teaming the hallway before the lock finally surrendered past 1:00 AM. We celebrated with room-service grilled halloumi, crisp vegetables, and piping-hot fried kibbeh—finally collapsing into bed close to 4:00 AM after a marathon day across two continents.</p>
+          <p>Once we survived our spirited midnight minivan climb into Amman—with our phone-chatting driver deftly outmaneuvering an angry brake-checking car uphill in a manual stick-shift—Gary and Pauline strolled straight into their room at The House Boutique Suites while Leana and I were greeted by a blinking yellow light on our door lock.</p>
+          <p>Having seen that exact blink during my hotel days, I knew right away what the &#x27;yellow light of death&#x27; meant: the battery inside the keycard reader was dead. Still, it took five different hotel staff members tag-teaming the hallway before the lock finally surrendered past 1:00 AM. We celebrated with room-service grilled halloumi, crisp vegetables, and piping-hot fried kibbeh—finally collapsing into bed close to 4:00 AM after a marathon day across two continents.</p>
         </div>
       </aside>
-        </div>
-      </section>
+          </div>
+        </section>
 
+      </div>
     </div>
-  </main>
+  </div>
 
   <!-- Full-Screen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -1441,8 +1614,8 @@
     </div>
   </div>
 
-  <!-- 11. Footer Navigation -->
-  <footer class="footer">
+  <!-- 11. Footer Navigation (Jordan Palette Handoff) -->
+  <footer class="footer jordan-theme">
     <div class="footer-inner">
       <div class="footer-credit">
         <strong>Day 3 &middot; London to Amman, Jordan</strong> &mdash; London, Jordan, Egypt, &amp; Scotland (2026&ndash;2027)
@@ -1457,8 +1630,21 @@
   </footer>
 
   <script>
+    /* Sticky Nav Palette Shift Upon Entering Jordan Section */
+    (function () {
+      const stickyNav = document.getElementById('sticky-nav');
+      const handoff = document.getElementById('jordan-touchdown');
+      if (!stickyNav || !handoff) return;
+      function updateNavTheme() {
+        const rect = handoff.getBoundingClientRect();
+        stickyNav.classList.toggle('is-jordan', rect.top <= 56);
+      }
+      window.addEventListener('scroll', updateNavTheme, { passive: true });
+      updateNavTheme();
+    })();
+
     /* Interactive Route Map (Leaflet + Esri) */
-    const DAY_STOPS = [{"num": 1, "name": "The Royal Horseguards Hotel", "time": "8:00 AM \u00b7 Whitehall, London", "lat": 51.506, "lng": -0.1239, "note": "Golden sunrise behind the London Eye, meeting Previs the Head Doorman, and returning later by black cab to scoop up our luggage."}, {"num": 2, "name": "Fortnum & Mason", "time": "9:00 \u2013 11:45 AM \u00b7 Piccadilly, London", "lat": 51.5082, "lng": -0.1382, "note": "Advent calendar clock chimes, first-in-the-door holiday displays, Queen Consort Camilla's honey, Welsh Rarebit brunch at The Parlour, and festive hampers."}, {"num": 3, "name": "London Heathrow Airport (Terminal 5)", "time": "1:30 \u2013 4:30 PM \u00b7 London, UK", "lat": 51.4713, "lng": -0.488, "note": "Turbo wheelchair sprints past waving teddy bears and another Fortnum & Mason bar, a mile-long lounge line, progressive sitting, and boarding for Amman."}, {"num": 4, "name": "Queen Alia International Airport (AMM)", "time": "11:45 PM \u00b7 Amman, Jordan", "lat": 31.7226, "lng": 35.9932, "note": "A smooth low-visibility landing through thick ground fog, breezy customs clearance, and the hilarious Egyptian-pounds-versus-dinars tipping save."}, {"num": 5, "name": "The House Boutique Suites", "time": "1:05 AM (Dec 15) \u00b7 Amman, Jordan", "lat": 31.9513, "lng": 35.9178, "note": "A spirited manual-minivan arrival, five hotel staff versus the yellow-light-of-death door lock, and 2:00 AM grilled halloumi and kibbeh room service."}];
+    const DAY_STOPS = [{"num": 1, "region": "london", "name": "The Royal Horseguards Hotel", "time": "8:00 AM \u00b7 Whitehall, London", "lat": 51.506, "lng": -0.1239, "note": "Golden sunrise behind the London Eye, meeting Previs the Head Doorman, and returning later by black cab to scoop up our luggage."}, {"num": 2, "region": "london", "name": "Fortnum & Mason", "time": "9:00 \u2013 11:45 AM \u00b7 Piccadilly, London", "lat": 51.5082, "lng": -0.1382, "note": "Advent calendar clock chimes, first-in-the-door holiday displays, Queen Consort Camilla's honey, Welsh Rarebit brunch at The Parlour, and festive hampers."}, {"num": 3, "region": "london", "name": "London Heathrow Airport (Terminal 5)", "time": "1:30 \u2013 4:30 PM \u00b7 London, UK", "lat": 51.4713, "lng": -0.488, "note": "Turbo wheelchair sprints past waving teddy bears and another Fortnum & Mason bar, a mile-long lounge line, progressive sitting, and boarding for Amman."}, {"num": 4, "region": "jordan", "name": "Queen Alia International Airport (AMM)", "time": "11:45 PM \u00b7 Amman, Jordan", "lat": 31.7226, "lng": 35.9932, "note": "A smooth low-visibility landing through thick ground fog, breezy customs clearance, and the hilarious Egyptian-pounds-versus-dinars tipping save."}, {"num": 5, "region": "jordan", "name": "The House Boutique Suites", "time": "1:05 AM (Dec 15) \u00b7 Amman, Jordan", "lat": 31.9513, "lng": 35.9178, "note": "A spirited manual-minivan arrival, five hotel staff versus the yellow-light-of-death door lock, and 2:00 AM grilled halloumi and kibbeh room service."}];
     let dayMap = null;
     let mapMarkers = [];
     let dayBounds = null;
@@ -1483,14 +1669,26 @@
       };
       activeTileLayer = mapTileLayers.street.addTo(dayMap);
 
-      const latLngs = [];
+      const allLatLngs = [];
+      const londonLatLngs = [];
+      const jordanLatLngs = [];
+
       DAY_STOPS.forEach((st) => {
         const ll = [st.lat, st.lng];
-        latLngs.push(ll);
+        allLatLngs.push(ll);
+        if (st.region === 'jordan') {
+          jordanLatLngs.push(ll);
+        } else {
+          londonLatLngs.push(ll);
+        }
+
+        const isJordan = st.region === 'jordan';
+        const pinCls = isJordan ? 'custom-map-pin pin-jordan' : 'custom-map-pin';
+        const regCls = isJordan ? ' jordan' : '';
 
         const icon = L.divIcon({
           className: '',
-          html: '<div class="custom-map-pin">' + st.num + '</div>',
+          html: '<div class="' + pinCls + '">' + st.num + '</div>',
           iconSize: [28, 28],
           iconAnchor: [14, 14],
           popupAnchor: [0, -14]
@@ -1498,23 +1696,44 @@
 
         const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.lat + ',' + st.lng;
         const popupHtml =
-          '<div class="popup-time">' + st.time + '</div>' +
-          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-time' + regCls + '">' + st.time + '</div>' +
+          '<div class="popup-title' + regCls + '">' + st.num + '. ' + st.name + '</div>' +
           '<div class="popup-note">' + st.note + '</div>' +
-          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>';
+          '<a class="popup-link' + regCls + '" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>';
 
         const marker = L.marker(ll, { icon: icon }).addTo(dayMap).bindPopup(popupHtml);
         mapMarkers.push(marker);
       });
 
-      L.polyline(latLngs, {
-        color: '#4A6B5D',
-        weight: 3,
-        opacity: 0.85,
-        dashArray: '7, 7'
-      }).addTo(dayMap);
+      /* London leg (Crimson) */
+      if (londonLatLngs.length >= 2) {
+        L.polyline(londonLatLngs, {
+          color: '#B22234',
+          weight: 3,
+          opacity: 0.9,
+          dashArray: '7, 7'
+        }).addTo(dayMap);
+      }
+      /* Flight leg LHR -> AMM (Terracotta) */
+      if (londonLatLngs.length && jordanLatLngs.length) {
+        L.polyline([londonLatLngs[londonLatLngs.length - 1], jordanLatLngs[0]], {
+          color: '#9E4738',
+          weight: 2.5,
+          opacity: 0.78,
+          dashArray: '6, 9'
+        }).addTo(dayMap);
+      }
+      /* Jordan leg (Desert Sage) */
+      if (jordanLatLngs.length >= 2) {
+        L.polyline(jordanLatLngs, {
+          color: '#4A6B5D',
+          weight: 3,
+          opacity: 0.9,
+          dashArray: '7, 7'
+        }).addTo(dayMap);
+      }
 
-      dayBounds = L.latLngBounds(latLngs);
+      dayBounds = L.latLngBounds(allLatLngs);
       dayMap.fitBounds(dayBounds, { padding: [44, 44] });
     }
 
