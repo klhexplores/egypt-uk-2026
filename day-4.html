@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4: Amman Handicrafts, Patio Knafeh, &amp; A 9.7/10 Four Seasons Masterclass — Digital Travel Photobook</title>
+  <link rel="preload" as="image" href="images/day-4/13-four-seasons-golden-christmas-tree.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    /* Jordan Palette: Warm Rose Sand, Petra Terracotta, Desert Sage */
+    :root {
+      --bg: #FBF7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #FCF9F6;
+      --primary: #9E4738;
+      --accent: #4A6B5D;
+      --accent-soft: #EBF2EF;
+      --badge-bg: #F6E9E6;
+      --border: #EDE3DC;
+      --hero-fallback: #3A1E19;
+      --eyebrow: #F4DEC8;
+      --text: #2B211E;
+      --muted: #6E5D57;
+      --shadow: 0 6px 22px rgba(158, 71, 56, 0.08);
+      --shadow-hover: 0 12px 30px rgba(158, 71, 56, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: var(--eyebrow);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(58, 30, 25, 0.50) 0%, rgba(58, 30, 25, 0.76) 62%, rgba(58, 30, 25, 0.94) 100%),
+        url('images/day-4/13-four-seasons-golden-christmas-tree.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      color: #FFFFFF;
+      padding: 66px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 880px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 800px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.94;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(251, 247, 244, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* 4. Interactive Route Map */
+    .map-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 68px;
+    }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .map-btn:hover,
+    .map-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 410px;
+      background: #F6E9E6;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(58, 30, 25, 0.35);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 5. Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 54px;
+      scroll-margin-top: 72px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -37px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .time-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .gps-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .story-bridge {
+      font-size: 0.97rem;
+      color: var(--text);
+      max-width: 820px;
+      margin: 22px 0 20px;
+    }
+
+    /* 6. Photo Grids & Story Splits */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .photo-grid:last-child {
+      margin-bottom: 0;
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .story-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+      cursor: zoom-in;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.025);
+    }
+    .photo-cap {
+      padding: 13px 16px 15px;
+      flex-grow: 1;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Organically Woven Traveler Thought Boxes & Hospitality Scorecard */
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin: 18px 0 22px;
+    }
+    .thought-box:last-child {
+      margin-bottom: 0;
+    }
+    .thought-box.thought-in-split {
+      margin: 0;
+    }
+    .thought-box.thought-leana {
+      border-left-color: var(--primary);
+    }
+    .thought-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .thought-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .thought-leana .thought-tag {
+      color: var(--primary);
+      background: var(--badge-bg);
+    }
+    .thought-body p {
+      font-size: 0.91rem;
+      color: var(--text);
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+    .thought-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .commandments-card {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .commandments-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .commandments-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .score-pill {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .commandments-list,
+    .sins-list {
+      padding-left: 20px;
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+    .commandments-list li,
+    .sins-list li {
+      margin-bottom: 7px;
+    }
+    .commandments-list li:last-child,
+    .sins-list li:last-child {
+      margin-bottom: 0;
+    }
+    .sins-list {
+      margin: 10px 0 12px;
+    }
+
+    /* 8. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(18, 12, 10, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-close:hover {
+      background: var(--accent);
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-nav:hover {
+      background: var(--accent);
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-img {
+      max-width: min(92vw, 1240px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    .lb-meta {
+      margin-top: 14px;
+      max-width: 780px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .lb-caption {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
+    }
+    .lb-count {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+
+    /* 9. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .timeline { padding-left: 20px; }
+      .chapter-dot { left: -29px; }
+      .zoom-hint { display: none; }
+      .lb-nav { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="index.html">&larr; Trip Home</a>
+        <div class="trip-brand">London, Jordan, Egypt, &amp; Scotland &middot; 2026&ndash;2027</div>
+      </div>
+      <div class="arc-stops" aria-label="Journey stages">
+        <span class="arc-stop">London</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop active">Jordan</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Cairo &amp; Giza</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Nile Cruise</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Scotland</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Act 2 &middot; Day 4 &middot; Amman, Jordan</span>
+      <h1>Amman Handicrafts, Patio Knafeh, &amp; A 9.7/10 Four Seasons Masterclass</h1>
+      <p class="hero-subtitle">A leisurely first full day in Jordan unfolding from the dawn call to prayer, handmade treasures, and an accidental living-room cafe detour to a nearly impossible 9.7/10 luxury check-in, spa pampering, mezze overload, and cloudy Arak chemistry.</p>
+      <div class="route-pills">
+        <span class="route-pill">The House Boutique Suites</span>
+        <span class="route-pill">Alaydi Jordan Craft Centre</span>
+        <span class="route-pill">Tarla Patio Cafe</span>
+        <span class="route-pill">Four Seasons Hotel Amman</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Tue, Dec 15, 2026</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Four Seasons Hotel Amman</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 4 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-house-morning">Amman Morning</a>
+        <a class="chapter-link" href="#ch-alaydi-tarla">Crafts &amp; Knafeh</a>
+        <a class="chapter-link" href="#ch-four-seasons">Four Seasons 9.7</a>
+        <a class="chapter-link" href="#ch-spa-dinner">Spa &amp; Arak Roulette</a>
+      </div>
+      <span class="zoom-hint">Tap any photo to zoom</span>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-section" id="route-map">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-title">A Leisurely Day Across Amman</div>
+            <div class="map-sub">From Second Circle&rsquo;s craft center and sunny courtyard cafes up to the limestone fortress of the Four Seasons at Fifth Circle</div>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="map-btn-street" class="map-btn active" onclick="setMapBasemap('street')">Street</button>
+            <button type="button" id="map-btn-topo" class="map-btn" onclick="setMapBasemap('topo')">Topo</button>
+            <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+          </div>
+        </div>
+        <div id="day-route-map"></div>
+        <div class="map-stops-bar">
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>The House Boutique Suites</button><button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Alaydi – Jordan Craft Centre</button><button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Tarla Patio Cafe</button><button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Four Seasons Hotel Amman</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-house-morning">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Morning &middot; Dec 15</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9514,35.9177" target="_blank" rel="noopener">&#128205; The House Boutique Suites &middot; Amman &nearr;</a>
+        </div>
+        <h2>Dawn Call to Prayer &amp; Enough Luggage for Twelve</h2>
+        <p class="chapter-lead">
+          Our first morning in Amman opened with the melodic, haunting sound of the early-morning call to prayer echoing across the hillsides&mdash;a magical wake-up call for Kyle and Leana that Gary and Pauline slept blissfully straight through. In full daylight, The House Boutique Suites was lovely: huge sunlit rooms, helpful staff, a great breakfast spread, and a festive gingerbread village waiting in the dining room before we stacked our luggage convoy downstairs for safekeeping.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/01-house-suites-gingerbread-village.jpg" alt="Holiday Gingerbread Village at The House" data-lb-id="0" data-lb-title="Holiday Gingerbread Village at The House" data-lb-caption="Icing-roofed gingerbread cottages, fairy lights, pinecones, and wrapped presents greeting us on our way down for breakfast at The House Boutique Suites." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Holiday Gingerbread Village at The House</div>
+            <p class="photo-desc">Icing-roofed gingerbread cottages, fairy lights, pinecones, and wrapped presents greeting us on our way down for breakfast at The House Boutique Suites.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/02-leana-amman-morning-window.jpg" alt="Morning Light Over Amman&#x27;s Limestone Hills" data-lb-id="1" data-lb-title="Morning Light Over Amman&#x27;s Limestone Hills" data-lb-caption="Leana taking in our sunny daytime view from our huge suite at The House Boutique Suites—tall evergreens framing Amman&#x27;s pale stone hillsides after last night&#x27;s fog." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Morning Light Over Amman&#x27;s Limestone Hills</div>
+            <p class="photo-desc">Leana taking in our sunny daytime view from our huge suite at The House Boutique Suites—tall evergreens framing Amman&#x27;s pale stone hillsides after last night&#x27;s fog.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/03-retro-pull-tab-diet-pepsi.jpg" alt="A Retro Pull-Tab Time Warp" data-lb-id="2" data-lb-title="A Retro Pull-Tab Time Warp" data-lb-caption="An Arabic-labeled Diet Pepsi sporting an old-school detachable ring pull-tab—a delightfully nostalgic surprise before we packed up for the morning." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">A Retro Pull-Tab Time Warp</div>
+            <p class="photo-desc">An Arabic-labeled Diet Pepsi sporting an old-school detachable ring pull-tab—a delightfully nostalgic surprise before we packed up for the morning.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/04-luggage-for-twelve-pile.jpg" alt="Enough Luggage for Twelve People" data-lb-id="3" data-lb-title="Enough Luggage for Twelve People" data-lb-caption="Our four-traveler collection of rollers, backpacks, and duffels lined up in the marble lobby, prompting the cheerful hotel staff to joke that we had packed for a dozen." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Enough Luggage for Twelve People</div>
+            <p class="photo-desc">Our four-traveler collection of rollers, backpacks, and duffels lined up in the marble lobby, prompting the cheerful hotel staff to joke that we had packed for a dozen.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-alaydi-tarla">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Morning &ndash; Midday &middot; Dec 15</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9527,35.9154" target="_blank" rel="noopener">&#128205; Alaydi Craft Centre &amp; Tarla &middot; Second Circle &nearr;</a>
+        </div>
+        <h2>Museum-Grade Handicrafts &amp; The Living-Room Cafe Detour</h2>
+        <p class="chapter-lead">
+          We spent the late morning ambling through Amman&rsquo;s pale-stone streets to Alaydi &ndash; Jordan Craft Centre, where every single object is handmade in Jordan and the whole building feels like a curated museum&mdash;glowing with brass coffee sets, inlaid dressers, hand-embroidered textiles, and woven straps we mistook for belts. Kyle walked out grinning with a vibrant woven camera strap (hoping it isn&rsquo;t too long for the Fujifilm) and a block of exfoliating soap.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/05-leana-alaydi-jordan-craft-centre.jpg" alt="Outside Alaydi – Jordan Craft Centre" data-lb-id="4" data-lb-title="Outside Alaydi – Jordan Craft Centre" data-lb-caption="Leana smiling in front of the turquoise iron gates and embroidered-heritage banners near Second Circle with a yellow Hamsa-stamped shopping bag in hand." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Outside Alaydi – Jordan Craft Centre</div>
+            <p class="photo-desc">Leana smiling in front of the turquoise iron gates and embroidered-heritage banners near Second Circle with a yellow Hamsa-stamped shopping bag in hand.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/06-handwoven-camera-strap-and-soap.jpg" alt="Hand-Embroidered Camera Strap &amp; Exfoliating Soap" data-lb-id="5" data-lb-title="Hand-Embroidered Camera Strap &amp; Exfoliating Soap" data-lb-caption="Kyle&#x27;s vibrant purple, turquoise, and burnt-orange woven strap from the Jordan Craft Centre and TIRAZ project, tucked right beside a bar of Naturaliz exfoliating soap." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Hand-Embroidered Camera Strap &amp; Exfoliating Soap</div>
+            <p class="photo-desc">Kyle&#x27;s vibrant purple, turquoise, and burnt-orange woven strap from the Jordan Craft Centre and TIRAZ project, tucked right beside a bar of Naturaliz exfoliating soap.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+      <aside class="thought-box thought-leana">
+        <div class="thought-header">
+          <span class="thought-author">Pauline, Gary, &amp; Leana&#x27;s Thoughts</span>
+          <span class="thought-tag">Ahmed, Camel Belts, &amp; Petra Keepsakes</span>
+        </div>
+        <div class="thought-body">
+          <p>Inside Alaydi, Gary quickly made a new friend in Ahmed—a joyful textile enthusiast who lit up talking about turquoise jewelry, American Indian artistry, and the tribes of Arizona and New Mexico.</p>
+          <p>Meanwhile, Leana spotted a gorgeous hand-woven strip of fabric and fell in love with it as a belt, only to discover it was actually sized for camels (and definitely far too big for Captain back home). Pauline rounded out our haul with a little carved box picturing Petra on the lid, a hand-woven pouch, and a bar of mineral soap—between that and Kyle&#x27;s exfoliating soap, we are going to be the cleanest travelers in Jordan.</p>
+        </div>
+      </aside>
+
+        <p class="story-bridge">
+          From there we wandered over to Tarla, a charming neighborhood cafe sharing a stone building with a private residence. Faced with two staircases leading inside&mdash;one into the coffee shop and one straight into the family&rsquo;s living room&mdash;we naturally chose the living room. A quick, apologetic hop across a threshold delivered us onto a gorgeous glass-enclosed patio draped in olive trees, with French music floating softly overhead as we shared hot Turkish coffee and a warm, crispy plate of pistachio-blanketed knafeh. What a wonderful introduction to Jordanian hospitality.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-4/07-tarla-patio-pauline-kyle-coffee.jpg" alt="Turkish Coffee on the Sunlit Patio at Tarla" data-lb-id="6" data-lb-title="Turkish Coffee on the Sunlit Patio at Tarla" data-lb-caption="Pauline and Kyle settling into the glass-enclosed courtyard surrounded by olive trees and soft French music, with tiny coffee trays, cookies, and a bright yellow chrysanthemum." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Turkish Coffee on the Sunlit Patio at Tarla</div>
+            <p class="photo-desc">Pauline and Kyle settling into the glass-enclosed courtyard surrounded by olive trees and soft French music, with tiny coffee trays, cookies, and a bright yellow chrysanthemum.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/08-pistachio-knafeh-with-syrup.jpg" alt="Golden Pistachio Knafeh &amp; Fragrant Syrup" data-lb-id="7" data-lb-title="Golden Pistachio Knafeh &amp; Fragrant Syrup" data-lb-caption="Confirmed: classic Levantine knafeh—crisp shredded kataifi pastry layered over warm, melting white cheese, blanketed in crushed pistachios, and paired with a pitcher of sweet syrup." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Golden Pistachio Knafeh &amp; Fragrant Syrup</div>
+            <p class="photo-desc">Confirmed: classic Levantine knafeh—crisp shredded kataifi pastry layered over warm, melting white cheese, blanketed in crushed pistachios, and paired with a pitcher of sweet syrup.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/09-gary-pauline-tarla-steps.jpg" alt="A Warm Introduction to Jordanian Hospitality" data-lb-id="8" data-lb-title="A Warm Introduction to Jordanian Hospitality" data-lb-caption="Gary and Pauline pausing on the limestone steps outside Tarla—after our accidental detour up the family living-room staircase—before heading back to collect our bags." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">A Warm Introduction to Jordanian Hospitality</div>
+            <p class="photo-desc">Gary and Pauline pausing on the limestone steps outside Tarla—after our accidental detour up the family living-room staircase—before heading back to collect our bags.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-four-seasons">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Early Afternoon &middot; Dec 15</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9619,35.8813" target="_blank" rel="noopener">&#128205; Four Seasons Hotel Amman &middot; Fifth Circle &nearr;</a>
+        </div>
+        <h2>Checking Into the Four Seasons: A 9.7/10 Masterclass</h2>
+        <p class="chapter-lead">
+          Scooping up our twelve-person luggage pile from The House Boutique Suites, we rolled up to the Four Seasons Hotel Amman&mdash;which rises like a gleaming limestone fortress complete with guards inspecting arriving cars and walk-through metal detectors at the doors (a detail that fascinated Gary every single time we passed through, though the guards cheerfully waved him on). What followed inside set an entirely new bar for luxury hospitality.
+        </p>
+
+      <aside class="thought-box thought-kyle">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">The Impossible Rubric &amp; An Unheard-Of 9.7</span>
+        </div>
+        <div class="thought-body">
+          <p>I have a completely arbitrary luxury hospitality checklist designed to be impossible to ace. I judge everything by how faithfully it delivers on what it promises to be—which is how a Sourdough Jack from Jack in the Box, that greasy, delicious abomination of fat and processed cheese, can rightfully earn a 10/10 as the ultimate quick late-night snack.</p>
+          <p>Luxury hospitality, though, promises perfection—which no human operation can actually reach. Shaped by three years watching everything go brilliantly right (or hilariously wrong) from a luxury front desk, my scale only deducts points and never gives them back. Most luxury properties land around an 8, and below 7 I stop counting. The Four Seasons Amman scored an unheard-of 9.7.</p>
+          <div class="commandments-card">
+            <div class="commandments-head">
+              <span class="commandments-title">Kyle&rsquo;s Six Commandments of Luxury Hospitality</span>
+              <span class="score-pill">Four Seasons Amman &middot; 9.7 / 10</span>
+            </div>
+            <ol class="commandments-list">
+              <li><strong>Thou shalt not make me think</strong> to solve a problem that the hotel has caused. <em>(The most egregious clause to violate&mdash;at best, present a single, perfect solution without the burden of choice.)</em></li>
+              <li><strong>Thou shalt anticipate</strong> any problem that I could potentially have and have a system in place to solve it.</li>
+              <li><strong>Thou shalt complete requests</strong> in a reasonable amount of time, or contact me to explain why you are unable to do so and provide alternate solutions right then.</li>
+              <li><strong>Thou shalt know my preferences</strong> without me having to state them a second time&mdash;or even state them at all if you art paying attention.</li>
+              <li><strong>Thou shalt never show</strong> the &ldquo;behind the scenes&rdquo; mechanism of a process, unless asked.</li>
+              <li><strong>Thou shalt know me</strong> and welcome me as a friend.</li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+
+        <p class="story-bridge">
+          Check-in unfolded like rehearsed choreography. The valet opened our doors, caught our names, and whisked away every single suitcase without Kyle even needing to point out whose was whose. A seamless handoff brought warm banter from the doorman, another led smoothly through the bellmen to the front desk&mdash;where our reservation was already open, both Kyle&rsquo;s and Leana&rsquo;s last names were used the requisite three times without ever feeling scripted, and the conversation about our arrival felt genuinely warm. When our elevator key balked on the ride upstairs, our front desk agent literally <em>sprinted</em> back to the desk to fix it: a textbook single, perfect solution.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/10-four-seasons-rose-petal-swans.jpg" alt="Rose Petals, Red Balloons, &amp; Swan Towels" data-lb-id="9" data-lb-title="Rose Petals, Red Balloons, &amp; Swan Towels" data-lb-caption="Stepping into our Four Seasons suite to find red balloons, heart-forming swan towels, and &#x27;LOVE U&#x27; spelled across the crisp white duvet in rose petals for our early anniversary celebration." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Rose Petals, Red Balloons, &amp; Swan Towels</div>
+            <p class="photo-desc">Stepping into our Four Seasons suite to find red balloons, heart-forming swan towels, and &#x27;LOVE U&#x27; spelled across the crisp white duvet in rose petals for our early anniversary celebration.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/11-welcome-back-amenity-card.jpg" alt="Sweet Amenities—And Hospitality Sin #1" data-lb-id="10" data-lb-title="Sweet Amenities—And Hospitality Sin #1" data-lb-caption="Fresh fruit and pistachio-filled pastries dusted with dried rose petals arrived right after our bags, accompanied by a handwritten card politely welcoming us &#x27;back&#x27; on our very first visit." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Sweet Amenities—And Hospitality Sin #1</div>
+            <p class="photo-desc">Fresh fruit and pistachio-filled pastries dusted with dried rose petals arrived right after our bags, accompanied by a handwritten card politely welcoming us &#x27;back&#x27; on our very first visit.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="story-split">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/12-amman-teacup-window-view.jpg" alt="Gold-Rimmed Tea Over Fifth Circle" data-lb-id="11" data-lb-title="Gold-Rimmed Tea Over Fifth Circle" data-lb-caption="Sipping afternoon tea from gold-accented porcelain by the sunny window overlooking Amman&#x27;s pale limestone towers and curving boulevards." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Gold-Rimmed Tea Over Fifth Circle</div>
+            <p class="photo-desc">Sipping afternoon tea from gold-accented porcelain by the sunny window overlooking Amman&#x27;s pale limestone towers and curving boulevards.</p>
+          </figcaption>
+        </figure>
+      <aside class="thought-box thought-kyle thought-in-split">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Three Tiny Hospitality Sins</span>
+        </div>
+        <div class="thought-body">
+          <p>No fewer than two bellmen arranged every piece of our luggage in the room, and minutes later someone from the dining team appeared with both sweet and savory amenities—and then asked when we would like our celebratory cake delivered. Across the entire stay, the property committed only three minor sins:</p>
+          <ol class="sins-list">
+            <li>The amenity card warmly welcomed us &ldquo;back&rdquo; to the Four Seasons Amman&mdash;even though this was our first visit.</li>
+            <li>The wonderful in-room dining team missed bringing up a requested bottle of water once.</li>
+            <li>We tapped the housekeeping request button on our way out to dinner and service didn&rsquo;t happen&mdash;though that one was partly on us for requesting it outside normal housekeeping hours.</li>
+          </ol>
+          <p>And that was literally it. Everything else across our entire stay was un-nitpickably perfect.</p>
+        </div>
+      </aside>
+        </div>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/13-four-seasons-golden-christmas-tree.jpg" alt="The Illuminated Glass-and-Gold Christmas Tree" data-lb-id="12" data-lb-title="The Illuminated Glass-and-Gold Christmas Tree" data-lb-caption="A soaring architectural tree packed with glowing gold and silver ornaments anchoring the marble-arched atrium of the Four Seasons Hotel Amman." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The Illuminated Glass-and-Gold Christmas Tree</div>
+            <p class="photo-desc">A soaring architectural tree packed with glowing gold and silver ornaments anchoring the marble-arched atrium of the Four Seasons Hotel Amman.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/14-leana-four-seasons-marble-staircase.jpg" alt="Marble Steps &amp; Ornate Ironwork" data-lb-id="13" data-lb-title="Marble Steps &amp; Ornate Ironwork" data-lb-caption="Leana pausing on the sweeping curved staircase above the glowing holiday lobby on our way down for personal, guided tours of the spa." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Marble Steps &amp; Ornate Ironwork</div>
+            <p class="photo-desc">Leana pausing on the sweeping curved staircase above the glowing holiday lobby on our way down for personal, guided tours of the spa.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-spa-dinner">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Afternoon &ndash; Evening &middot; Dec 15</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.9619,35.8813" target="_blank" rel="noopener">&#128205; The Spa &amp; Suite Dining &middot; Four Seasons Amman &nearr;</a>
+        </div>
+        <h2>Spa Pampering, Mezze Overload, &amp; Arak Roulette</h2>
+        <p class="chapter-lead">
+          In true Four Seasons fashion, an afternoon stop at the spa came with personal, guided tours for each of us walking through every amenity available. Gary and Pauline treated travel-weary backs, necks, and shoulders to massages while Leana snagged a walk-in manicure in festive burgundy and gold. Though we originally planned to head out for dinner, we surrendered happily to room service&mdash;ordering far too much mezze, gathering together over our glossy chocolate anniversary cake, and letting Kyle take another brave spin at beverage roulette.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/15-room-service-mezze-and-arak.jpg" alt="The Mezze Feast &amp; Milky Arak Decanter" data-lb-id="14" data-lb-title="The Mezze Feast &amp; Milky Arak Decanter" data-lb-caption="Crispy kibbeh, golden cheese rolls, stuffed pastries, sautéed meat with peppers, fresh Levantine cheeses, olives, toasted bread, and the cobalt-blue bottle of Arak freshly turned cloudy white with water." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The Mezze Feast &amp; Milky Arak Decanter</div>
+            <p class="photo-desc">Crispy kibbeh, golden cheese rolls, stuffed pastries, sautéed meat with peppers, fresh Levantine cheeses, olives, toasted bread, and the cobalt-blue bottle of Arak freshly turned cloudy white with water.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/16-kyle-brave-arak-smile.jpg" alt="Beverage Roulette, Round Two" data-lb-id="15" data-lb-title="Beverage Roulette, Round Two" data-lb-caption="Kyle smiling bravely behind our overflowing room-service spread and his milky glass of Jordanian Arak, with Amman&#x27;s evening lights and our balloon-filled bed reflected in the glass behind him." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Beverage Roulette, Round Two</div>
+            <p class="photo-desc">Kyle smiling bravely behind our overflowing room-service spread and his milky glass of Jordanian Arak, with Amman&#x27;s evening lights and our balloon-filled bed reflected in the glass behind him.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+      <aside class="thought-box thought-kyle">
+        <div class="thought-header">
+          <span class="thought-author">Kyle&#x27;s Thoughts</span>
+          <span class="thought-tag">Live Chemistry &amp; Losing at Beverage Roulette (Again)</span>
+        </div>
+        <div class="thought-body">
+          <p>Never one to pass up a mystery menu item, I ordered a bottle of Arak—a local spirit I had never heard of. Our waiter graciously offered to mix it in a decanter with the proper ratio of water so it would be drinkable, and as the two crystal-clear liquids met, the entire carafe swirled into an opaque, milky shade of white. Who doesn&#x27;t love a little live chemistry with their cocktail?</p>
+          <p>Curious, we asked what the spirit was flavored with, and our waiter smiled apologetically—he couldn&#x27;t quite remember the English word. The instant he bid us adieu and we took our first sip, the mystery solved itself: fennel and anise. I had essentially ordered Jordanian absinthe, my least favorite liquor on Earth. Watching him mix it with water really should have tipped me off—yet I stayed bound and determined to finish my glass of grape-based fennel spirit for the sake of the experience.</p>
+        </div>
+      </aside>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/17-chocolate-anniversary-cake.jpg" alt="Dark-Chocolate Anniversary Cake" data-lb-id="16" data-lb-title="Dark-Chocolate Anniversary Cake" data-lb-caption="Our complimentary celebratory cake—glossy dark chocolate ganache topped with chocolate batons, blackberries, and blueberries above a plaque reading &#x27;Happy Anniversary to you and me.&#x27;" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Dark-Chocolate Anniversary Cake</div>
+            <p class="photo-desc">Our complimentary celebratory cake—glossy dark chocolate ganache topped with chocolate batons, blackberries, and blueberries above a plaque reading &#x27;Happy Anniversary to you and me.&#x27;</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-4/18-leana-burgundy-gold-nails.jpg" alt="Burgundy &amp; Sparkling Gold Spa Manicure" data-lb-id="17" data-lb-title="Burgundy &amp; Sparkling Gold Spa Manicure" data-lb-caption="Leana showing off her fresh Four Seasons spa manicure—rich holiday burgundy paired with glittering gold accent nails—before we cleared the rose petals off the bed for the night." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Burgundy &amp; Sparkling Gold Spa Manicure</div>
+            <p class="photo-desc">Leana showing off her fresh Four Seasons spa manicure—rich holiday burgundy paired with glittering gold accent nails—before we cleared the rose petals off the bed for the night.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <p class="story-bridge">
+          Blissfully stuffed with mezze, dark-chocolate anniversary cake, and a full glass of grape-based fennel liquor, Kyle and Leana finally swept the rose petals off the duvet and tucked in for a deep, well-earned night&rsquo;s sleep in Amman.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#8249;</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo" onclick="stepLightbox(1)">&#8250;</button>
+    <div class="lb-meta">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-caption" id="lb-caption"></div>
+      <div class="lb-count" id="lb-count"></div>
+    </div>
+  </div>
+
+  <!-- 9. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Day 4 &middot; Amman, Jordan</strong> &mdash; London, Jordan, Egypt, &amp; Scotland (2026&ndash;2027)
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-3.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-5.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Interactive Route Map (Leaflet + Esri) */
+    const DAY_STOPS = [{"num": 1, "name": "The House Boutique Suites", "time": "Morning \u00b7 Amman, Jordan", "lat": 31.9514, "lng": 35.9177, "note": "Waking to the morning call to prayer over Amman's limestone hills, breakfast, a retro pull-tab Diet Pepsi, and our 'luggage for 12' lobby stack."}, {"num": 2, "name": "Alaydi \u2013 Jordan Craft Centre", "time": "Late Morning \u00b7 Second Circle, Amman", "lat": 31.9527, "lng": 35.9154, "note": "Museum-like shop of handmade Jordanian crafts, Gary chatting with Ahmed about Southwest tribes, camel belts, Kyle's woven camera strap, and Pauline's Petra keepsakes."}, {"num": 3, "name": "Tarla Patio Cafe", "time": "Midday \u00b7 Amman, Jordan", "lat": 31.9517, "lng": 35.9176, "note": "Accidentally climbing into a family's living room before hopping onto a stylish enclosed patio for French music, Turkish coffee, and pistachio-blanketed knafeh."}, {"num": 4, "name": "Four Seasons Hotel Amman", "time": "Afternoon \u2013 Evening \u00b7 Fifth Circle, Amman", "lat": 31.9619, "lng": 35.8813, "note": "A 9.7/10 hospitality masterclass: sprinting front-desk heroics, rose-petal swan towels, guided spa tours, burgundy-and-gold nails, mezze, chocolate cake, and milky Arak."}];
+    let dayMap = null;
+    let mapMarkers = [];
+    let dayBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initDayMap() {
+      if (typeof L === 'undefined') return;
+      dayMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(dayMap);
+
+      const latLngs = [];
+      DAY_STOPS.forEach((st) => {
+        const ll = [st.lat, st.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + st.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.lat + ',' + st.lng;
+        const popupHtml =
+          '<div class="popup-time">' + st.time + '</div>' +
+          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-note">' + st.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(dayMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#4A6B5D',
+        weight: 3,
+        opacity: 0.88,
+        dashArray: '7, 7'
+      }).addTo(dayMap);
+
+      dayBounds = L.latLngBounds(latLngs);
+      dayMap.fitBounds(dayBounds, { padding: [44, 44] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!dayMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) dayMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(dayMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!dayMap || !mapMarkers[index]) return;
+      const st = DAY_STOPS[index];
+      dayMap.setView([st.lat, st.lng], 16, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!dayMap || !dayBounds) return;
+      dayMap.closePopup();
+      dayMap.fitBounds(dayBounds, { padding: [44, 44], animate: true });
+    }
+
+    initDayMap();
+
+    /* Full-Screen Lightbox */
+    const lbImgs = Array.from(document.querySelectorAll('img[data-lb-id]')).sort(
+      (a, b) => Number(a.getAttribute('data-lb-id')) - Number(b.getAttribute('data-lb-id'))
+    );
+    const lbOverlay = document.getElementById('lightbox');
+    const lbImgEl = document.getElementById('lb-img');
+    const lbTitleEl = document.getElementById('lb-title');
+    const lbCaptionEl = document.getElementById('lb-caption');
+    const lbCountEl = document.getElementById('lb-count');
+    let currentLbIndex = 0;
+
+    function openLightbox(index) {
+      if (!lbImgs.length) return;
+      currentLbIndex = ((index % lbImgs.length) + lbImgs.length) % lbImgs.length;
+      const el = lbImgs[currentLbIndex];
+      lbImgEl.src = el.getAttribute('src');
+      lbImgEl.alt = el.getAttribute('alt') || '';
+      lbTitleEl.textContent = el.getAttribute('data-lb-title') || '';
+      lbCaptionEl.textContent = el.getAttribute('data-lb-caption') || '';
+      lbCountEl.textContent = (currentLbIndex + 1) + ' / ' + lbImgs.length;
+      lbOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lbOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(currentLbIndex + delta);
+    }
+
+    lbImgs.forEach((img, idx) => {
+      img.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbOverlay.addEventListener('click', (e) => {
+      if (e.target === lbOverlay) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbOverlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    let lbTouchStartX = 0;
+    lbOverlay.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbOverlay.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
