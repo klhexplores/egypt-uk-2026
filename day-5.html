@@ -656,6 +656,21 @@
     }
 
     /* 8. Ad-Free Video Launch Card */
+    .video-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+    .video-grid-2 .video-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-grid-2 .video-poster {
+      flex-grow: 1;
+      padding: 36px 22px;
+    }
     .video-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -946,7 +961,7 @@
 
     @media (max-width: 820px) {
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-asym, .grid-asym-43-34, .grid-asym-34-43, .story-split, .story-split-reverse, .thought-grid-2 { grid-template-columns: 1fr; }
+      .grid-asym, .grid-asym-43-34, .grid-asym-34-43, .story-split, .story-split-reverse, .thought-grid-2, .video-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -1101,7 +1116,7 @@
         </aside>
 
         <p class="story-bridge">
-          Passing Hadrian&rsquo;s Arch and the South Gate&mdash;historically the <strong>Philadelphia Gate</strong>, leading straight down the Roman road toward ancient Philadelphia (modern Amman), while the North Gate pointed toward Damascus and Pella&mdash;we stepped into the jaw-dropping sweep of the Oval Plaza. Right above it rose the South Theater, where Jordanian musicians in kilts filled the ancient stone bowl with Scottish bagpipes and drums (<em>Amazing Grace</em> and <em>Jingle Bells</em> echoing off Roman limestone!), we tested the &ldquo;Jordanian walkie-talkie&rdquo; acoustic niches, and Leana stepped onto center stage for an impromptu holiday solo.
+          Passing Hadrian&rsquo;s Arch and the South Gate&mdash;historically the <strong>Philadelphia Gate</strong>, leading straight down the Roman road toward ancient Philadelphia (modern Amman), while the North Gate pointed toward Damascus and Pella&mdash;we stepped into the jaw-dropping sweep of the Oval Plaza. Right above it rose the South Theater, where Jordanian musicians in traditional uniforms and keffiyehs filled the ancient stone bowl with Scottish bagpipes and a booming bass drum (<em>Amazing Grace</em> and <em>Jingle Bells</em> echoing off Roman limestone!), we tested the &ldquo;Jordanian walkie-talkie&rdquo; acoustic niches, and Leana stepped onto center stage for an impromptu holiday solo.
         </p>
 
         <div class="photo-grid grid-asym-34-43">
@@ -1116,7 +1131,7 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/05-group-selfie-jerash-oval-plaza.jpg" alt="All Four in the Sweeping Oval Plaza" data-lb-id="4" data-lb-title="All Four in the Sweeping Oval Plaza" data-lb-caption="Leana, Pauline, Kyle, and Gary grinning inside Jerash&#x27;s iconic curved Ionic colonnade, with the Jordanian flag fluttering overhead under a crystal-clear blue sky." width="1600" height="1200" loading="lazy" decoding="async">
+              <img src="images/day-5/05-group-selfie-jerash-oval-plaza.jpg" alt="All Four in the Sweeping Oval Plaza" data-lb-id="3" data-lb-title="All Four in the Sweeping Oval Plaza" data-lb-caption="Leana, Pauline, Kyle, and Gary grinning inside Jerash&#x27;s iconic curved Ionic colonnade, with the Jordanian flag fluttering overhead under a crystal-clear blue sky." width="1600" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">All Four in the Sweeping Oval Plaza</div>
@@ -1128,7 +1143,7 @@
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/04-gary-pauline-jerash-roman-archway.jpg" alt="Stepping Into Ancient Gerasa" data-lb-id="3" data-lb-title="Stepping Into Ancient Gerasa" data-lb-caption="Gary and Pauline strolling hand-in-hand through a sun-drenched Roman stone archway near the southern entrance while Leana pauses along the limestone wall to capture the morning light." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/04-gary-pauline-jerash-roman-archway.jpg" alt="Stepping Into Ancient Gerasa" data-lb-id="4" data-lb-title="Stepping Into Ancient Gerasa" data-lb-caption="Gary and Pauline strolling hand-in-hand through a sun-drenched Roman stone archway near the southern entrance while Leana pauses along the limestone wall to capture the morning light." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Stepping Into Ancient Gerasa</div>
@@ -1146,15 +1161,26 @@
           </figure>
         </div>
 
-        <!-- Ad-Free Video Launch Card -->
-        <div class="video-card">
-          <a class="video-poster" href="https://drive.google.com/file/d/1MdG9AsUP29tL3nQcg16pjBL7bLXPkloM/view" target="_blank" rel="noopener">
-            <div class="video-play-circle">&#9654;</div>
-            <span class="video-eyebrow">Live Acoustics &middot; South Theater, Jerash</span>
-            <div class="video-poster-title">Leana Singing &ldquo;O Holy Night&rdquo; in a 2,000-Year-Old Roman Amphitheater</div>
-            <p class="video-poster-sub">Eyad gives the cue (&ldquo;Yalla!&rdquo;), and Leana puts Jerash&rsquo;s legendary Roman acoustics to the test with a soaring verse of Christmas music across the empty stone tiers.</p>
-            <span class="video-cta-pill">Tap to Watch Video &rarr;</span>
-          </a>
+        <!-- Ad-Free Video Launch Cards: South Theater -->
+        <div class="video-grid-2">
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1EDmusxGYynbabFERPcMGMCprx_lkvKQ4/view" target="_blank" rel="noopener" style="background-image: linear-gradient(135deg, rgba(58, 30, 25, 0.88) 0%, rgba(158, 71, 56, 0.82) 55%, rgba(74, 107, 93, 0.86) 100%), url('images/day-5/23-leana-oval-plaza-wide-panorama.jpg');">
+              <div class="video-play-circle">&#9654;</div>
+              <span class="video-eyebrow">Live Music &middot; South Theater, Jerash</span>
+              <div class="video-poster-title">Jordanian Bagpipes &amp; Bass Drum in a Roman Amphitheater</div>
+              <p class="video-poster-sub">Two musicians in khaki uniforms and keffiyehs stride onto the circular stone orchestra floor, filling two-thousand-year-old Jerash with bagpipes and booming drums.</p>
+              <span class="video-cta-pill">Tap to Watch Video &rarr;</span>
+            </a>
+          </div>
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1MdG9AsUP29tL3nQcg16pjBL7bLXPkloM/view" target="_blank" rel="noopener">
+              <div class="video-play-circle">&#9654;</div>
+              <span class="video-eyebrow">Live Acoustics &middot; South Theater, Jerash</span>
+              <div class="video-poster-title">Leana Singing &ldquo;O Holy Night&rdquo; on the Roman Stage</div>
+              <p class="video-poster-sub">Eyad gives the cue (&ldquo;Yalla!&rdquo;), and Leana puts Jerash&rsquo;s legendary Roman acoustics to the test with a soaring verse of Christmas music across the empty stone tiers.</p>
+              <span class="video-cta-pill">Tap to Watch Video &rarr;</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1217,18 +1243,6 @@
           At the hilltop Temple of Artemis, we learned why nearly all of Zeus&rsquo;s columns tumbled in earthquakes while Artemis&rsquo;s soaring pillars survived: clever Roman seismic engineering. None of us quite believed a massive stone column could physically move until a guide wedged a spoon and a small pebble into the base crack, leaned his weight against the shaft, and made the spoon visibly bob up and down. (When he offered to let Gary stick a finger in the gap instead, Gary wisely declined: <em>&ldquo;Uh-uh, I&rsquo;m not losing a finger.&rdquo;</em>) Even the local postcard vendor joined the comedy, cheerfully negotiating his price all the way up to <strong>one million dollars</strong> and asking Pauline if she happened to be carrying a cool million in her pocket.
         </p>
 
-        <div class="photo-grid grid-1">
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <img src="images/day-5/12-temple-of-artemis-columns-leana.jpg" alt="Beneath the Swaying Columns of Artemis" data-lb-id="11" data-lb-title="Beneath the Swaying Columns of Artemis" data-lb-caption="Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways." width="1600" height="1067" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-cap">
-              <div class="photo-title">Beneath the Swaying Columns of Artemis</div>
-              <p class="photo-desc">Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways.</p>
-            </figcaption>
-          </figure>
-        </div>
-
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
             <div class="photo-frame">
@@ -1246,6 +1260,18 @@
             <figcaption class="photo-cap">
               <div class="photo-title">Straight Up Into the Corinthian Capitals</div>
               <p class="photo-desc">Kyle and Leana peering skyward from the base of the Temple of Artemis colonnade, where eleven monumental columns still hold their carved acanthus-leaf crowns high above the sanctuary.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="images/day-5/12-temple-of-artemis-columns-leana.jpg" alt="Beneath the Swaying Columns of Artemis" data-lb-id="11" data-lb-title="Beneath the Swaying Columns of Artemis" data-lb-caption="Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways." width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-cap">
+              <div class="photo-title">Beneath the Swaying Columns of Artemis</div>
+              <p class="photo-desc">Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways.</p>
             </figcaption>
           </figure>
         </div>
@@ -1269,7 +1295,7 @@
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/15-leana-north-theater-stone-archway.jpg" alt="Framed Inside a Roman Vomitorium" data-lb-id="14" data-lb-title="Framed Inside a Roman Vomitorium" data-lb-caption="Leana smiling inside a shaded stone entrance passage overlooking the North Theater&#x27;s sunlit stage wall and mosaic-accented orchestra." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/15-leana-north-theater-stone-archway.jpg" alt="Framed Inside a Roman Vomitorium" data-lb-id="13" data-lb-title="Framed Inside a Roman Vomitorium" data-lb-caption="Leana smiling inside a shaded stone entrance passage overlooking the North Theater&#x27;s sunlit stage wall and mosaic-accented orchestra." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Framed Inside a Roman Vomitorium</div>
@@ -1278,7 +1304,7 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/14-leana-gary-north-theater-tiers.jpg" alt="Halfway Up the Roman Seating Tiers" data-lb-id="13" data-lb-title="Halfway Up the Roman Seating Tiers" data-lb-caption="Leana and Gary pausing in the sunlight along the solid stone steps of the North Theater—while Pauline took one glance at the steep drop-off and promptly turned right back around." width="1200" height="1600" loading="lazy" decoding="async">
+              <img src="images/day-5/14-leana-gary-north-theater-tiers.jpg" alt="Halfway Up the Roman Seating Tiers" data-lb-id="14" data-lb-title="Halfway Up the Roman Seating Tiers" data-lb-caption="Leana and Gary pausing in the sunlight along the solid stone steps of the North Theater—while Pauline took one glance at the steep drop-off and promptly turned right back around." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Halfway Up the Roman Seating Tiers</div>
@@ -1368,7 +1394,7 @@
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/23-leana-oval-plaza-wide-panorama.jpg" alt="One Last Sweep Across the Oval Plaza" data-lb-id="22" data-lb-title="One Last Sweep Across the Oval Plaza" data-lb-caption="Leana striding across the vast limestone paving stones on the way out, with the Temple of Zeus crowning the ridge and the curved colonnade stretching toward the hills." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/23-leana-oval-plaza-wide-panorama.jpg" alt="One Last Sweep Across the Oval Plaza" data-lb-id="21" data-lb-title="One Last Sweep Across the Oval Plaza" data-lb-caption="Leana striding across the vast limestone paving stones on the way out, with the Temple of Zeus crowning the ridge and the curved colonnade stretching toward the hills." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">One Last Sweep Across the Oval Plaza</div>
@@ -1380,7 +1406,7 @@
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/22-gary-pauline-cardo-maximus-pigeons.jpg" alt="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-id="21" data-lb-title="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-caption="Gary and Pauline walking hand-in-hand down the rutted flagstones of the Cardo Maximus, complete with underground Roman drains below and flocks of pigeons lining the column tops overhead." width="1200" height="1600" loading="lazy" decoding="async">
+              <img src="images/day-5/22-gary-pauline-cardo-maximus-pigeons.jpg" alt="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-id="22" data-lb-title="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-caption="Gary and Pauline walking hand-in-hand down the rutted flagstones of the Cardo Maximus, complete with underground Roman drains below and flocks of pigeons lining the column tops overhead." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Strolling the Cardo Beneath Pigeon-Crowned Capitals</div>
@@ -1439,7 +1465,7 @@
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/28-leana-amman-citadel-overlook.jpg" alt="Overlooking Amman&#x27;s Seven Hills" data-lb-id="27" data-lb-title="Overlooking Amman&#x27;s Seven Hills" data-lb-caption="Leana smiling on the Citadel terrace with coffee in hand while Eyad points out landmarks across the sprawling limestone basin below." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/28-leana-amman-citadel-overlook.jpg" alt="Overlooking Amman&#x27;s Seven Hills" data-lb-id="26" data-lb-title="Overlooking Amman&#x27;s Seven Hills" data-lb-caption="Leana smiling on the Citadel terrace with coffee in hand while Eyad points out landmarks across the sprawling limestone basin below." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Overlooking Amman&#x27;s Seven Hills</div>
@@ -1448,7 +1474,7 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/27-citadel-walk-gary-pauline-iyad-kyle.jpg" alt="Climbing the Hilltop Paths of the Citadel" data-lb-id="26" data-lb-title="Climbing the Hilltop Paths of the Citadel" data-lb-caption="Gary and Pauline holding hands, Eyad hoisting his green AmaWaterways paddle with a grin, and Kyle leading the charge with camera and coffee cup in hand." width="1200" height="1600" loading="lazy" decoding="async">
+              <img src="images/day-5/27-citadel-walk-gary-pauline-iyad-kyle.jpg" alt="Climbing the Hilltop Paths of the Citadel" data-lb-id="27" data-lb-title="Climbing the Hilltop Paths of the Citadel" data-lb-caption="Gary and Pauline holding hands, Eyad hoisting his green AmaWaterways paddle with a grin, and Kyle leading the charge with camera and coffee cup in hand." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Climbing the Hilltop Paths of the Citadel</div>
@@ -1460,7 +1486,7 @@
         <div class="photo-grid grid-1">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/30-gary-pauline-temple-of-hercules-arch.jpg" alt="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-id="29" data-lb-title="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-caption="Posing joyfully between the monumental carved Corinthian capitals of the Temple of Hercules against bright afternoon clouds." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/30-gary-pauline-temple-of-hercules-arch.jpg" alt="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-id="28" data-lb-title="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-caption="Posing joyfully between the monumental carved Corinthian capitals of the Temple of Hercules against bright afternoon clouds." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Gary &amp; Pauline Framed in Ancient Limestone</div>
@@ -1472,7 +1498,7 @@
         <div class="photo-grid grid-2">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/29-leana-kyle-temple-of-hercules-selfie.jpg" alt="Beneath the Columns of the Temple of Hercules" data-lb-id="28" data-lb-title="Beneath the Columns of the Temple of Hercules" data-lb-caption="Leana and Kyle smiling together in front of the reconstructed Roman columns and massive fallen stone drums crowning Amman&#x27;s highest historic ridge." width="1200" height="1600" loading="lazy" decoding="async">
+              <img src="images/day-5/29-leana-kyle-temple-of-hercules-selfie.jpg" alt="Beneath the Columns of the Temple of Hercules" data-lb-id="29" data-lb-title="Beneath the Columns of the Temple of Hercules" data-lb-caption="Leana and Kyle smiling together in front of the reconstructed Roman columns and massive fallen stone drums crowning Amman&#x27;s highest historic ridge." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Beneath the Columns of the Temple of Hercules</div>
@@ -1500,6 +1526,17 @@
             <p>Right as we stood up on that hilltop, afternoon prayer time began. Suddenly, the call to prayer rose from mosques on every hillside at once, layering and echoing across the entire valley below us. Standing above Amman wrapped in that sound was unforgettable.</p>
           </div>
         </aside>
+
+        <!-- Ad-Free Video Launch Card: Call to Prayer -->
+        <div class="video-card">
+          <a class="video-poster" href="https://drive.google.com/file/d/1e-s_cadb99lHfe22J9z2I0U7yJv35bJx/view" target="_blank" rel="noopener" style="background-image: linear-gradient(135deg, rgba(58, 30, 25, 0.88) 0%, rgba(158, 71, 56, 0.80) 55%, rgba(74, 107, 93, 0.86) 100%), url('images/day-5/28-leana-amman-citadel-overlook.jpg');">
+            <div class="video-play-circle">&#9654;</div>
+            <span class="video-eyebrow">Soundscape &middot; Amman Citadel, Jordan</span>
+            <div class="video-poster-title">Afternoon Call to Prayer Echoing Over Amman&rsquo;s Hills</div>
+            <p class="video-poster-sub">Turn the sound up for this view across Amman&rsquo;s stacked limestone hillsides as overlapping calls to prayer rise from mosques across the entire valley below the Citadel.</p>
+            <span class="video-cta-pill">Tap to Watch Video &rarr;</span>
+          </a>
+        </div>
       </section>
 
       <!-- Chapter 4 -->
@@ -1517,7 +1554,7 @@
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/33-giant-tray-of-fresh-knafeh.jpg" alt="Fresh Off the Giant Aluminum Tray" data-lb-id="32" data-lb-title="Fresh Off the Giant Aluminum Tray" data-lb-caption="A gleaming wheel of freshly baked knafeh glistening with sugar syrup and bright green pistachios on the counter right after our bus survived a round of downtown Amman parking Tetris." width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="images/day-5/33-giant-tray-of-fresh-knafeh.jpg" alt="Fresh Off the Giant Aluminum Tray" data-lb-id="31" data-lb-title="Fresh Off the Giant Aluminum Tray" data-lb-caption="A gleaming wheel of freshly baked knafeh glistening with sugar syrup and bright green pistachios on the counter right after our bus survived a round of downtown Amman parking Tetris." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Fresh Off the Giant Aluminum Tray</div>
@@ -1526,7 +1563,7 @@
           </figure>
           <figure class="photo-card">
             <div class="photo-frame">
-              <img src="images/day-5/32-downtown-amman-warm-knafeh-plate.jpg" alt="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-id="31" data-lb-title="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-caption="Golden, crisp, syrup-drenched, and stretching with molten warm white cheese under a dusting of crushed pistachios—paired with tiny cups of strong coffee at Al-Sahl Al-Akhdar Sweets." width="1200" height="1600" loading="lazy" decoding="async">
+              <img src="images/day-5/32-downtown-amman-warm-knafeh-plate.jpg" alt="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-id="32" data-lb-title="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-caption="Golden, crisp, syrup-drenched, and stretching with molten warm white cheese under a dusting of crushed pistachios—paired with tiny cups of strong coffee at Al-Sahl Al-Akhdar Sweets." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Kyle&#x27;s Reigning Champion of Knafeh</div>
@@ -1542,7 +1579,7 @@
           </div>
           <div class="thought-body">
             <p>As incredible as the knafeh tasted, two quiet gestures outside the counter stuck with us even longer. First, we watched the shop owner gently hand fresh cups of cool water to a local man passing by outside.</p>
-            <p>Moments later, when neighborhood kids gathered hopeful near the doorway, Eyad quietly asked our group not to hand out cash directly&mdash;and then used his extra excursion cash to purchase a full tray of warm sweets and carry them straight out to the kids himself. Genuine, dignified kindness from start to finish.</p>
+            <p>Moments later, when neighborhood kids gathered hopeful near the doorway, Eyad quietly asked our group not to hand out cash directly&mdash;and then worked with the shop owner to get them a tray of warm treats and carry them straight out to the kids himself. Genuine, dignified kindness from start to finish.</p>
           </div>
         </aside>
       </section>
@@ -1556,7 +1593,7 @@
         </div>
         <h2>Accidental Spa Appointments, Telepathic Tissues, &amp; Four Breads of Room Service</h2>
         <p class="chapter-lead">
-          Back at the Four Seasons, Leana and Pauline strolled downstairs with the entirely innocent intention of &ldquo;just looking at the spa&rdquo;&mdash;and somehow emerged with a manicure and a massage already underway while Kyle retreated upstairs to work on the travel photobook. That evening, the group split delightfully for dinner: Kyle and Leana settled into The Foyer Lounge for olive focaccia, slow-simmered beef ragu rigatoni, and wood-fired white pizza, while Gary and Pauline hosted an epic room-service feast upstairs.
+          Back at the Four Seasons, Leana and Pauline strolled downstairs with the entirely innocent intention of &ldquo;just looking at the spa&rdquo;&mdash;and somehow emerged with a manicure and a massage already underway while Kyle retreated upstairs to work on the travel photobook. That evening, the group split delightfully for dinner: Kyle and Leana settled into The Foyer Lounge for olive focaccia, slow-simmered beef ragu rigatoni, and wood-fired white pizza, while Gary and Pauline hosted a room-service feast upstairs.
         </p>
 
         <div class="photo-grid grid-3">
@@ -1589,28 +1626,16 @@
           </figure>
         </div>
 
-        <div class="thought-grid-2">
-          <aside class="thought-box">
-            <div class="thought-header">
-              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
-              <span class="thought-tag">Four Seasons Telepathy</span>
-            </div>
-            <div class="thought-body">
-              <p>At breakfast that morning, Leana hit her classic post-meal sneezes and the staff promptly brought over a box of tissues. Fast-forward to dinner: the second we sat down and gave our room number, a server silently placed a leather-wrapped Foyer Lounge tissue box right onto our table.</p>
-              <p>I choose to believe it was pure five-star telepathy&mdash;and when Leana casually chatted with the team about this being our first Four Seasons stay, they topped it off with a gorgeous geometric chocolate cake piped with <em>&ldquo;Welcome To Fs Amman.&rdquo;</em></p>
-            </div>
-          </aside>
-          <aside class="thought-box thought-leana">
-            <div class="thought-header">
-              <span class="thought-author">Gary &amp; Pauline&rsquo;s Thoughts</span>
-              <span class="thought-tag">Philadelphia Cheesesteak in Ancient Philadelphia</span>
-            </div>
-            <div class="thought-body">
-              <p>Feeling a bit tired after our marathon day, Pauline and Gary stayed cozy upstairs with room service&mdash;and were greeted like royalty. Gary ordered a surprisingly fantastic Philadelphia cheesesteak (hilariously fitting, considering Amman&rsquo;s ancient name was Philadelphia), while Pauline&rsquo;s minestrone soup arrived tucked inside a secret hot box hidden underneath the trolley.</p>
-              <p>Best of all was the server&rsquo;s cheerful parting gift: <em>&ldquo;I got you extra bread, too!&rdquo;</em>&mdash;revealing no fewer than four different kinds of fresh bread stacked high across the table.</p>
-            </div>
-          </aside>
-        </div>
+        <aside class="thought-box">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+            <span class="thought-tag">Four Seasons Telepathy</span>
+          </div>
+          <div class="thought-body">
+            <p>At breakfast that morning, Leana hit her classic post-meal sneezes and the staff promptly brought over a box of tissues. Fast-forward to dinner: the second we sat down and gave our room number, a server silently placed a leather-wrapped Foyer Lounge tissue box right onto our table.</p>
+            <p>I choose to believe it was pure five-star telepathy&mdash;and when Leana casually chatted with the team about this being our first Four Seasons stay, they topped it off with a gorgeous geometric chocolate cake piped with <em>&ldquo;Welcome To Fs Amman.&rdquo;</em></p>
+          </div>
+        </aside>
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
@@ -1632,6 +1657,17 @@
             </figcaption>
           </figure>
         </div>
+
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Gary &amp; Pauline&rsquo;s Thoughts</span>
+            <span class="thought-tag">Philadelphia Cheesesteak in Ancient Philadelphia</span>
+          </div>
+          <div class="thought-body">
+            <p>Feeling a bit tired after our marathon day, Pauline and Gary stayed cozy upstairs with room service&mdash;and were greeted like royalty. Gary ordered a surprisingly fantastic Philadelphia cheesesteak (hilariously fitting, considering Amman&rsquo;s ancient name was Philadelphia), while Pauline&rsquo;s minestrone soup arrived tucked inside a secret hot box hidden underneath the trolley.</p>
+            <p>Best of all was the server&rsquo;s cheerful parting gift: <em>&ldquo;I got you extra bread, too!&rdquo;</em>&mdash;revealing no fewer than four different kinds of fresh bread stacked high across the table.</p>
+          </div>
+        </aside>
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
