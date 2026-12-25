@@ -478,7 +478,9 @@
     .grid-1 { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+    .grid-asym { grid-template-columns: 2fr 1fr; }
+    .grid-asym-43-34 { grid-template-columns: 1.78fr 1fr; }
+    .grid-asym-34-43 { grid-template-columns: 1fr 1.78fr; }
     .story-split {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
@@ -512,18 +514,14 @@
       position: relative;
       width: 100%;
       overflow: hidden;
-      background: #14191F;
+      background: transparent;
       cursor: zoom-in;
+      flex-shrink: 0;
     }
-    .ratio-16-10 { aspect-ratio: 16 / 10; }
-    .ratio-3-2 { aspect-ratio: 3 / 2; }
-    .ratio-4-3 { aspect-ratio: 4 / 3; }
-    .ratio-3-4 { aspect-ratio: 3 / 4; }
 
     .photo-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
       transition: transform 0.35s ease;
     }
@@ -597,20 +595,15 @@
       display: block;
     }
     .carousel-stage {
+      position: relative;
       width: 100%;
-      height: clamp(320px, 52vw, 520px);
-      background: #14191F;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      height: auto;
+      background: transparent;
       cursor: zoom-in;
     }
     .carousel-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
+      width: 100%;
       height: auto;
-      object-fit: contain;
       display: block;
     }
     .carousel-cap {
@@ -618,7 +611,8 @@
     }
     .carousel-btn {
       position: absolute;
-      top: clamp(140px, 24vw, 240px);
+      top: 42%;
+      transform: translateY(-50%);
       z-index: 5;
       width: 42px;
       height: 42px;
@@ -636,7 +630,7 @@
     }
     .carousel-btn:hover {
       background: var(--accent);
-      transform: scale(1.06);
+      transform: translateY(-50%) scale(1.06);
     }
     .carousel-prev { left: 14px; }
     .carousel-next { right: 14px; }
@@ -952,7 +946,7 @@
 
     @media (max-width: 820px) {
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-asym, .story-split, .story-split-reverse, .thought-grid-2 { grid-template-columns: 1fr; }
+      .grid-asym, .grid-asym-43-34, .grid-asym-34-43, .story-split, .story-split-reverse, .thought-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -1074,10 +1068,10 @@
           First things first: our opening breakfast buffet at the Four Seasons Hotel Amman was worthy of its own monument&mdash;flaky pastries, za&rsquo;atar flatbread, smoked salmon, and gingerbread houses perched cheerfully above clay spice tagines. Fueled up, we drove north with our towering, wonderful AmaWaterways guide, Eyad, arriving at ancient Jerash (Roman Gerasa) right at opening time without a single other tour bus in the parking lot. Walking through the quiet entrance bazaar meant every shopkeeper popped out determined to extract a solemn vow that we would visit on the way back.
         </p>
 
-        <div class="photo-grid grid-asym">
+        <div class="photo-grid grid-asym-43-34">
           <figure class="photo-card">
-            <div class="photo-frame ratio-4-3">
-              <img src="images/day-5/01-four-seasons-amman-breakfast-plate.jpg" alt="First Morning at the Four Seasons Buffet" data-lb-id="0" data-lb-title="First Morning at the Four Seasons Buffet" data-lb-caption="An essential start to a big ruins day: flaky sesame croissant, za&#x27;atar flatbread, smoked salmon, olive-and-tomato focaccia, sausages, roasted potatoes, and crisp bell-pepper salad." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/01-four-seasons-amman-breakfast-plate.jpg" alt="First Morning at the Four Seasons Buffet" data-lb-id="0" data-lb-title="First Morning at the Four Seasons Buffet" data-lb-caption="An essential start to a big ruins day: flaky sesame croissant, za&#x27;atar flatbread, smoked salmon, olive-and-tomato focaccia, sausages, roasted potatoes, and crisp bell-pepper salad." width="1600" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">First Morning at the Four Seasons Buffet</div>
@@ -1085,8 +1079,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/02-four-seasons-gingerbread-and-zaatar.jpg" alt="Gingerbread Meets Za&#x27;atar &amp; Pink Pickles" data-lb-id="1" data-lb-title="Gingerbread Meets Za&#x27;atar &amp; Pink Pickles" data-lb-caption="Holiday cheer with unmistakable Jordanian flair—an icing-trimmed gingerbread house perched right above clay tagines of fragrant za&#x27;atar and a glowing jar of neon-pink pickled turnips." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/02-four-seasons-gingerbread-and-zaatar.jpg" alt="Gingerbread Meets Za&#x27;atar &amp; Pink Pickles" data-lb-id="1" data-lb-title="Gingerbread Meets Za&#x27;atar &amp; Pink Pickles" data-lb-caption="Holiday cheer with unmistakable Jordanian flair—an icing-trimmed gingerbread house perched right above clay tagines of fragrant za&#x27;atar and a glowing jar of neon-pink pickled turnips." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Gingerbread Meets Za&#x27;atar &amp; Pink Pickles</div>
@@ -1110,10 +1104,10 @@
           Passing Hadrian&rsquo;s Arch and the South Gate&mdash;historically the <strong>Philadelphia Gate</strong>, leading straight down the Roman road toward ancient Philadelphia (modern Amman), while the North Gate pointed toward Damascus and Pella&mdash;we stepped into the jaw-dropping sweep of the Oval Plaza. Right above it rose the South Theater, where Jordanian musicians in kilts filled the ancient stone bowl with Scottish bagpipes and drums (<em>Amazing Grace</em> and <em>Jingle Bells</em> echoing off Roman limestone!), we tested the &ldquo;Jordanian walkie-talkie&rdquo; acoustic niches, and Leana stepped onto center stage for an impromptu holiday solo.
         </p>
 
-        <div class="photo-grid grid-2">
+        <div class="photo-grid grid-asym-34-43">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/03-hadrians-arch-morning-coffee.jpg" alt="Cardamom Coffee at Hadrian&#x27;s Arch" data-lb-id="2" data-lb-title="Cardamom Coffee at Hadrian&#x27;s Arch" data-lb-caption="Leana and Kyle raising warm paper cups of Jordanian coffee outside the golden limestone Arch of Hadrian, having arrived at Jerash before a single other tour bus pulled into the lot." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/03-hadrians-arch-morning-coffee.jpg" alt="Cardamom Coffee at Hadrian&#x27;s Arch" data-lb-id="2" data-lb-title="Cardamom Coffee at Hadrian&#x27;s Arch" data-lb-caption="Leana and Kyle raising warm paper cups of Jordanian coffee outside the golden limestone Arch of Hadrian, having arrived at Jerash before a single other tour bus pulled into the lot." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Cardamom Coffee at Hadrian&#x27;s Arch</div>
@@ -1121,8 +1115,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/05-group-selfie-jerash-oval-plaza.jpg" alt="All Four in the Sweeping Oval Plaza" data-lb-id="4" data-lb-title="All Four in the Sweeping Oval Plaza" data-lb-caption="Leana, Pauline, Kyle, and Gary grinning inside Jerash&#x27;s iconic curved Ionic colonnade, with the Jordanian flag fluttering overhead under a crystal-clear blue sky." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/05-group-selfie-jerash-oval-plaza.jpg" alt="All Four in the Sweeping Oval Plaza" data-lb-id="4" data-lb-title="All Four in the Sweeping Oval Plaza" data-lb-caption="Leana, Pauline, Kyle, and Gary grinning inside Jerash&#x27;s iconic curved Ionic colonnade, with the Jordanian flag fluttering overhead under a crystal-clear blue sky." width="1600" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">All Four in the Sweeping Oval Plaza</div>
@@ -1133,8 +1127,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/04-gary-pauline-jerash-roman-archway.jpg" alt="Stepping Into Ancient Gerasa" data-lb-id="3" data-lb-title="Stepping Into Ancient Gerasa" data-lb-caption="Gary and Pauline strolling hand-in-hand through a sun-drenched Roman stone archway near the southern entrance while Leana pauses along the limestone wall to capture the morning light." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/04-gary-pauline-jerash-roman-archway.jpg" alt="Stepping Into Ancient Gerasa" data-lb-id="3" data-lb-title="Stepping Into Ancient Gerasa" data-lb-caption="Gary and Pauline strolling hand-in-hand through a sun-drenched Roman stone archway near the southern entrance while Leana pauses along the limestone wall to capture the morning light." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Stepping Into Ancient Gerasa</div>
@@ -1142,8 +1136,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/06-jordanian-walkie-talkie-sonic-hole.jpg" alt="The &#x27;Jordanian Walkie-Talkie&#x27; Acoustic Niche" data-lb-id="5" data-lb-title="The &#x27;Jordanian Walkie-Talkie&#x27; Acoustic Niche" data-lb-caption="One of the ancient stone acoustic openings where whispers carry straight across the theater—complete with a determined bright green sprout growing inside two-thousand-year-old limestone." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/06-jordanian-walkie-talkie-sonic-hole.jpg" alt="The &#x27;Jordanian Walkie-Talkie&#x27; Acoustic Niche" data-lb-id="5" data-lb-title="The &#x27;Jordanian Walkie-Talkie&#x27; Acoustic Niche" data-lb-caption="One of the ancient stone acoustic openings where whispers carry straight across the theater—complete with a determined bright green sprout growing inside two-thousand-year-old limestone." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">The &#x27;Jordanian Walkie-Talkie&#x27; Acoustic Niche</div>
@@ -1178,8 +1172,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/07-jerash-colonnaded-avenue-city-view.jpg" alt="Ancient Columns Framing Modern Jerash" data-lb-id="6" data-lb-title="Ancient Columns Framing Modern Jerash" data-lb-caption="Morning shadows striping worn Roman paving stones along a colonnaded avenue that leads the eye directly into the hillside neighborhoods of modern-day Jerash." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/07-jerash-colonnaded-avenue-city-view.jpg" alt="Ancient Columns Framing Modern Jerash" data-lb-id="6" data-lb-title="Ancient Columns Framing Modern Jerash" data-lb-caption="Morning shadows striping worn Roman paving stones along a colonnaded avenue that leads the eye directly into the hillside neighborhoods of modern-day Jerash." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Ancient Columns Framing Modern Jerash</div>
@@ -1187,8 +1181,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/08-jerash-byzantine-mosaic-floor.jpg" alt="Centuries-Old Tesserae &amp; Wildlife Mosaics" data-lb-id="7" data-lb-title="Centuries-Old Tesserae &amp; Wildlife Mosaics" data-lb-caption="Taking the longer uphill path paid off with one of Jordan&#x27;s most intricate surviving Byzantine mosaic floors—packed with Greek inscriptions, geometric braids, birds, and creatures that still look startlingly vivid." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/08-jerash-byzantine-mosaic-floor.jpg" alt="Centuries-Old Tesserae &amp; Wildlife Mosaics" data-lb-id="7" data-lb-title="Centuries-Old Tesserae &amp; Wildlife Mosaics" data-lb-caption="Taking the longer uphill path paid off with one of Jordan&#x27;s most intricate surviving Byzantine mosaic floors—packed with Greek inscriptions, geometric braids, birds, and creatures that still look startlingly vivid." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Centuries-Old Tesserae &amp; Wildlife Mosaics</div>
@@ -1199,8 +1193,8 @@
 
         <div class="story-split">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/09-pigeons-atop-corinthian-capital.jpg" alt="Humanity&#x27;s Oldest Friends on Roman Stone" data-lb-id="8" data-lb-title="Humanity&#x27;s Oldest Friends on Roman Stone" data-lb-caption="Three pigeons perched comfortably atop a deeply carved Corinthian column capital, claiming the highest seats in ancient Gerasa just as their ancestors likely did two millennia ago." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/09-pigeons-atop-corinthian-capital.jpg" alt="Humanity&#x27;s Oldest Friends on Roman Stone" data-lb-id="8" data-lb-title="Humanity&#x27;s Oldest Friends on Roman Stone" data-lb-caption="Three pigeons perched comfortably atop a deeply carved Corinthian column capital, claiming the highest seats in ancient Gerasa just as their ancestors likely did two millennia ago." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Humanity&#x27;s Oldest Friends on Roman Stone</div>
@@ -1225,8 +1219,8 @@
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-16-10">
-              <img src="images/day-5/12-temple-of-artemis-columns-leana.jpg" alt="Beneath the Swaying Columns of Artemis" data-lb-id="11" data-lb-title="Beneath the Swaying Columns of Artemis" data-lb-caption="Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/12-temple-of-artemis-columns-leana.jpg" alt="Beneath the Swaying Columns of Artemis" data-lb-id="11" data-lb-title="Beneath the Swaying Columns of Artemis" data-lb-caption="Leana descending the monumental temple steps beneath the warm honey-colored columns—right after watching a guide slide a spoon and pebble into the base to prove the towering stone subtly sways." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Beneath the Swaying Columns of Artemis</div>
@@ -1237,8 +1231,8 @@
 
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/10-leana-climbing-temple-of-artemis.jpg" alt="Approaching the Temple of Artemis" data-lb-id="9" data-lb-title="Approaching the Temple of Artemis" data-lb-caption="Leana climbing the sunlit limestone staircase toward the soaring golden columns dedicated to Jerash&#x27;s patron goddess—engineered with seismic flexibility that kept them standing through ancient earthquakes." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/10-leana-climbing-temple-of-artemis.jpg" alt="Approaching the Temple of Artemis" data-lb-id="9" data-lb-title="Approaching the Temple of Artemis" data-lb-caption="Leana climbing the sunlit limestone staircase toward the soaring golden columns dedicated to Jerash&#x27;s patron goddess—engineered with seismic flexibility that kept them standing through ancient earthquakes." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Approaching the Temple of Artemis</div>
@@ -1246,8 +1240,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/11-kyle-leana-looking-up-artemis-columns.jpg" alt="Straight Up Into the Corinthian Capitals" data-lb-id="10" data-lb-title="Straight Up Into the Corinthian Capitals" data-lb-caption="Kyle and Leana peering skyward from the base of the Temple of Artemis colonnade, where eleven monumental columns still hold their carved acanthus-leaf crowns high above the sanctuary." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/11-kyle-leana-looking-up-artemis-columns.jpg" alt="Straight Up Into the Corinthian Capitals" data-lb-id="10" data-lb-title="Straight Up Into the Corinthian Capitals" data-lb-caption="Kyle and Leana peering skyward from the base of the Temple of Artemis colonnade, where eleven monumental columns still hold their carved acanthus-leaf crowns high above the sanctuary." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Straight Up Into the Corinthian Capitals</div>
@@ -1262,8 +1256,8 @@
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-16-10">
-              <img src="images/day-5/13-north-theater-top-step-vertigo-view.jpg" alt="The Exact Moment Jelly-Legs Kicked In" data-lb-id="12" data-lb-title="The Exact Moment Jelly-Legs Kicked In" data-lb-caption="Kyle&#x27;s view from the very top step of the North Theater—looking straight down over steep limestone tiers, the patterned marble orchestra floor, and the hills beyond just before inching cautiously back down." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/13-north-theater-top-step-vertigo-view.jpg" alt="The Exact Moment Jelly-Legs Kicked In" data-lb-id="12" data-lb-title="The Exact Moment Jelly-Legs Kicked In" data-lb-caption="Kyle&#x27;s view from the very top step of the North Theater—looking straight down over steep limestone tiers, the patterned marble orchestra floor, and the hills beyond just before inching cautiously back down." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">The Exact Moment Jelly-Legs Kicked In</div>
@@ -1274,8 +1268,8 @@
 
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/15-leana-north-theater-stone-archway.jpg" alt="Framed Inside a Roman Vomitorium" data-lb-id="14" data-lb-title="Framed Inside a Roman Vomitorium" data-lb-caption="Leana smiling inside a shaded stone entrance passage overlooking the North Theater&#x27;s sunlit stage wall and mosaic-accented orchestra." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/15-leana-north-theater-stone-archway.jpg" alt="Framed Inside a Roman Vomitorium" data-lb-id="14" data-lb-title="Framed Inside a Roman Vomitorium" data-lb-caption="Leana smiling inside a shaded stone entrance passage overlooking the North Theater&#x27;s sunlit stage wall and mosaic-accented orchestra." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Framed Inside a Roman Vomitorium</div>
@@ -1283,8 +1277,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/14-leana-gary-north-theater-tiers.jpg" alt="Halfway Up the Roman Seating Tiers" data-lb-id="13" data-lb-title="Halfway Up the Roman Seating Tiers" data-lb-caption="Leana and Gary pausing in the sunlight along the solid stone steps of the North Theater—while Pauline took one glance at the steep drop-off and promptly turned right back around." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/14-leana-gary-north-theater-tiers.jpg" alt="Halfway Up the Roman Seating Tiers" data-lb-id="13" data-lb-title="Halfway Up the Roman Seating Tiers" data-lb-caption="Leana and Gary pausing in the sunlight along the solid stone steps of the North Theater—while Pauline took one glance at the steep drop-off and promptly turned right back around." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Halfway Up the Roman Seating Tiers</div>
@@ -1307,7 +1301,7 @@
             <div class="carousel-track">
             <div class="carousel-slide active" data-slide-idx="0">
               <div class="carousel-stage">
-                <img src="images/day-5/16-kyle-pauline-roman-road-loader.jpg" alt="Two Millennia of Stonework (Plus One Yellow Loader)" data-lb-id="15" data-lb-title="Two Millennia of Stonework (Plus One Yellow Loader)" data-lb-caption="Kyle and Pauline walking arm-in-arm down a dusty hillside track beside the ancient walls, photobombed by a bright yellow front-end loader peeking straight through a Roman stone arch." loading="lazy" decoding="async">
+                <img src="images/day-5/16-kyle-pauline-roman-road-loader.jpg" alt="Two Millennia of Stonework (Plus One Yellow Loader)" data-lb-id="15" data-lb-title="Two Millennia of Stonework (Plus One Yellow Loader)" data-lb-caption="Kyle and Pauline walking arm-in-arm down a dusty hillside track beside the ancient walls, photobombed by a bright yellow front-end loader peeking straight through a Roman stone arch." width="1200" height="1600" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">Two Millennia of Stonework (Plus One Yellow Loader)</div>
@@ -1316,7 +1310,7 @@
             </div>
             <div class="carousel-slide" data-slide-idx="1">
               <div class="carousel-stage">
-                <img src="images/day-5/17-gary-inspecting-cardo-columns.jpg" alt="Gary Checking the Roman Engineering" data-lb-id="16" data-lb-title="Gary Checking the Roman Engineering" data-lb-caption="Gary inspecting the weathered limestone drums along the Cardo Maximus, marveling at the builders who engineered roads, underground drainage, and earthquake-resilient columns." loading="lazy" decoding="async">
+                <img src="images/day-5/17-gary-inspecting-cardo-columns.jpg" alt="Gary Checking the Roman Engineering" data-lb-id="16" data-lb-title="Gary Checking the Roman Engineering" data-lb-caption="Gary inspecting the weathered limestone drums along the Cardo Maximus, marveling at the builders who engineered roads, underground drainage, and earthquake-resilient columns." width="1200" height="1600" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">Gary Checking the Roman Engineering</div>
@@ -1325,7 +1319,7 @@
             </div>
             <div class="carousel-slide" data-slide-idx="2">
               <div class="carousel-stage">
-                <img src="images/day-5/18-jerash-propylaeum-monumental-gate.jpg" alt="Through the Monumental Propylaeum" data-lb-id="17" data-lb-title="Through the Monumental Propylaeum" data-lb-caption="Towering twin gateways and fluted columns dwarfing a lone visitor midway up the ceremonial staircase leading toward the Sanctuary of Artemis." loading="lazy" decoding="async">
+                <img src="images/day-5/18-jerash-propylaeum-monumental-gate.jpg" alt="Through the Monumental Propylaeum" data-lb-id="17" data-lb-title="Through the Monumental Propylaeum" data-lb-caption="Towering twin gateways and fluted columns dwarfing a lone visitor midway up the ceremonial staircase leading toward the Sanctuary of Artemis." width="1600" height="1067" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">Through the Monumental Propylaeum</div>
@@ -1334,7 +1328,7 @@
             </div>
             <div class="carousel-slide" data-slide-idx="3">
               <div class="carousel-stage">
-                <img src="images/day-5/19-jerash-nymphaeum-iyad-lion-fountain.jpg" alt="The Nymphaeum &amp; Eyad&#x27;s Lion-Mouth Demonstration" data-lb-id="18" data-lb-title="The Nymphaeum &amp; Eyad&#x27;s Lion-Mouth Demonstration" data-lb-caption="Jerash&#x27;s ornate Roman public fountain and massive pink-granite basin—with our tall guide Eyad reaching up on the right to pour water through the carved lion&#x27;s mouth (after warning everyone about scorpions)." loading="lazy" decoding="async">
+                <img src="images/day-5/19-jerash-nymphaeum-iyad-lion-fountain.jpg" alt="The Nymphaeum &amp; Eyad&#x27;s Lion-Mouth Demonstration" data-lb-id="18" data-lb-title="The Nymphaeum &amp; Eyad&#x27;s Lion-Mouth Demonstration" data-lb-caption="Jerash&#x27;s ornate Roman public fountain and massive pink-granite basin—with our tall guide Eyad reaching up on the right to pour water through the carved lion&#x27;s mouth (after warning everyone about scorpions)." width="1600" height="1067" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">The Nymphaeum &amp; Eyad&#x27;s Lion-Mouth Demonstration</div>
@@ -1343,7 +1337,7 @@
             </div>
             <div class="carousel-slide" data-slide-idx="4">
               <div class="carousel-stage">
-                <img src="images/day-5/20-sparrow-peeking-from-roman-column.jpg" alt="A Feathered Neighbor Peeking Around the Stone" data-lb-id="19" data-lb-title="A Feathered Neighbor Peeking Around the Stone" data-lb-caption="A curious sparrow leaning out from the sun-warmed edge of an ancient column against an electric-blue Jordanian sky—a living echo of the birds woven into Jerash&#x27;s mosaics." loading="lazy" decoding="async">
+                <img src="images/day-5/20-sparrow-peeking-from-roman-column.jpg" alt="A Feathered Neighbor Peeking Around the Stone" data-lb-id="19" data-lb-title="A Feathered Neighbor Peeking Around the Stone" data-lb-caption="A curious sparrow leaning out from the sun-warmed edge of an ancient column against an electric-blue Jordanian sky—a living echo of the birds woven into Jerash&#x27;s mosaics." width="1200" height="1600" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">A Feathered Neighbor Peeking Around the Stone</div>
@@ -1352,7 +1346,7 @@
             </div>
             <div class="carousel-slide" data-slide-idx="5">
               <div class="carousel-stage">
-                <img src="images/day-5/21-kyle-pretending-to-be-roman-statue.jpg" alt="Kyle Takes His Place in the Alcove" data-lb-id="20" data-lb-title="Kyle Takes His Place in the Alcove" data-lb-caption="Tucked neatly beneath two towering columns with his Fujifilm in hand, Kyle auditioning as the newest statue along the Roman street." loading="lazy" decoding="async">
+                <img src="images/day-5/21-kyle-pretending-to-be-roman-statue.jpg" alt="Kyle Takes His Place in the Alcove" data-lb-id="20" data-lb-title="Kyle Takes His Place in the Alcove" data-lb-caption="Tucked neatly beneath two towering columns with his Fujifilm in hand, Kyle auditioning as the newest statue along the Roman street." width="1200" height="1600" loading="lazy" decoding="async">
               </div>
               <div class="carousel-cap">
                 <div class="photo-title">Kyle Takes His Place in the Alcove</div>
@@ -1373,8 +1367,8 @@
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-16-10">
-              <img src="images/day-5/23-leana-oval-plaza-wide-panorama.jpg" alt="One Last Sweep Across the Oval Plaza" data-lb-id="22" data-lb-title="One Last Sweep Across the Oval Plaza" data-lb-caption="Leana striding across the vast limestone paving stones on the way out, with the Temple of Zeus crowning the ridge and the curved colonnade stretching toward the hills." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/23-leana-oval-plaza-wide-panorama.jpg" alt="One Last Sweep Across the Oval Plaza" data-lb-id="22" data-lb-title="One Last Sweep Across the Oval Plaza" data-lb-caption="Leana striding across the vast limestone paving stones on the way out, with the Temple of Zeus crowning the ridge and the curved colonnade stretching toward the hills." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">One Last Sweep Across the Oval Plaza</div>
@@ -1385,8 +1379,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/22-gary-pauline-cardo-maximus-pigeons.jpg" alt="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-id="21" data-lb-title="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-caption="Gary and Pauline walking hand-in-hand down the rutted flagstones of the Cardo Maximus, complete with underground Roman drains below and flocks of pigeons lining the column tops overhead." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/22-gary-pauline-cardo-maximus-pigeons.jpg" alt="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-id="21" data-lb-title="Strolling the Cardo Beneath Pigeon-Crowned Capitals" data-lb-caption="Gary and Pauline walking hand-in-hand down the rutted flagstones of the Cardo Maximus, complete with underground Roman drains below and flocks of pigeons lining the column tops overhead." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Strolling the Cardo Beneath Pigeon-Crowned Capitals</div>
@@ -1394,8 +1388,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/24-pauline-and-guide-iyad-jerash-exit.jpg" alt="Pauline &amp; Our Awesome Guide, Eyad" data-lb-id="23" data-lb-title="Pauline &amp; Our Awesome Guide, Eyad" data-lb-caption="Pausing by the visitor exit signs with Eyad—who effortlessly kept fast walkers and slower paces together all morning—before Kyle headed back through the vendor hall to keep his promise and buy a $5 jeweled frog." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/24-pauline-and-guide-iyad-jerash-exit.jpg" alt="Pauline &amp; Our Awesome Guide, Eyad" data-lb-id="23" data-lb-title="Pauline &amp; Our Awesome Guide, Eyad" data-lb-caption="Pausing by the visitor exit signs with Eyad—who effortlessly kept fast walkers and slower paces together all morning—before Kyle headed back through the vendor hall to keep his promise and buy a $5 jeweled frog." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Pauline &amp; Our Awesome Guide, Eyad</div>
@@ -1419,8 +1413,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/25-lebanese-house-grilled-kebab-platter.jpg" alt="Feasting Inside an 800-Seat Hall for Twelve" data-lb-id="24" data-lb-title="Feasting Inside an 800-Seat Hall for Twelve" data-lb-caption="Spiced grilled kebabs, tomato-herb flatbreads, charred tomatoes, roasted pearl onions, and sumac-parsley salad at Lebanese House—paired with hummus, crisp salads, and Pauline&#x27;s favorite baba ghanoush." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/25-lebanese-house-grilled-kebab-platter.jpg" alt="Feasting Inside an 800-Seat Hall for Twelve" data-lb-id="24" data-lb-title="Feasting Inside an 800-Seat Hall for Twelve" data-lb-caption="Spiced grilled kebabs, tomato-herb flatbreads, charred tomatoes, roasted pearl onions, and sumac-parsley salad at Lebanese House—paired with hummus, crisp salads, and Pauline&#x27;s favorite baba ghanoush." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Feasting Inside an 800-Seat Hall for Twelve</div>
@@ -1428,8 +1422,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/26-amman-roman-theater-from-citadel.jpg" alt="Amman&#x27;s Roman Theater Carved Into the City" data-lb-id="25" data-lb-title="Amman&#x27;s Roman Theater Carved Into the City" data-lb-caption="Looking straight down from the hilltop Citadel onto the sweeping stone tiers of Amman&#x27;s ancient Roman Theater, completely embraced by stacked cream-colored hillside apartments." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/26-amman-roman-theater-from-citadel.jpg" alt="Amman&#x27;s Roman Theater Carved Into the City" data-lb-id="25" data-lb-title="Amman&#x27;s Roman Theater Carved Into the City" data-lb-caption="Looking straight down from the hilltop Citadel onto the sweeping stone tiers of Amman&#x27;s ancient Roman Theater, completely embraced by stacked cream-colored hillside apartments." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Amman&#x27;s Roman Theater Carved Into the City</div>
@@ -1444,8 +1438,8 @@
 
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/28-leana-amman-citadel-overlook.jpg" alt="Overlooking Amman&#x27;s Seven Hills" data-lb-id="27" data-lb-title="Overlooking Amman&#x27;s Seven Hills" data-lb-caption="Leana smiling on the Citadel terrace with coffee in hand while Eyad points out landmarks across the sprawling limestone basin below." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/28-leana-amman-citadel-overlook.jpg" alt="Overlooking Amman&#x27;s Seven Hills" data-lb-id="27" data-lb-title="Overlooking Amman&#x27;s Seven Hills" data-lb-caption="Leana smiling on the Citadel terrace with coffee in hand while Eyad points out landmarks across the sprawling limestone basin below." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Overlooking Amman&#x27;s Seven Hills</div>
@@ -1453,8 +1447,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/27-citadel-walk-gary-pauline-iyad-kyle.jpg" alt="Climbing the Hilltop Paths of the Citadel" data-lb-id="26" data-lb-title="Climbing the Hilltop Paths of the Citadel" data-lb-caption="Gary and Pauline holding hands, Eyad hoisting his green AmaWaterways paddle with a grin, and Kyle leading the charge with camera and coffee cup in hand." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/27-citadel-walk-gary-pauline-iyad-kyle.jpg" alt="Climbing the Hilltop Paths of the Citadel" data-lb-id="26" data-lb-title="Climbing the Hilltop Paths of the Citadel" data-lb-caption="Gary and Pauline holding hands, Eyad hoisting his green AmaWaterways paddle with a grin, and Kyle leading the charge with camera and coffee cup in hand." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Climbing the Hilltop Paths of the Citadel</div>
@@ -1465,8 +1459,8 @@
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-16-10">
-              <img src="images/day-5/30-gary-pauline-temple-of-hercules-arch.jpg" alt="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-id="29" data-lb-title="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-caption="Posing joyfully between the monumental carved Corinthian capitals of the Temple of Hercules against bright afternoon clouds." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/30-gary-pauline-temple-of-hercules-arch.jpg" alt="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-id="29" data-lb-title="Gary &amp; Pauline Framed in Ancient Limestone" data-lb-caption="Posing joyfully between the monumental carved Corinthian capitals of the Temple of Hercules against bright afternoon clouds." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Gary &amp; Pauline Framed in Ancient Limestone</div>
@@ -1477,8 +1471,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/29-leana-kyle-temple-of-hercules-selfie.jpg" alt="Beneath the Columns of the Temple of Hercules" data-lb-id="28" data-lb-title="Beneath the Columns of the Temple of Hercules" data-lb-caption="Leana and Kyle smiling together in front of the reconstructed Roman columns and massive fallen stone drums crowning Amman&#x27;s highest historic ridge." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/29-leana-kyle-temple-of-hercules-selfie.jpg" alt="Beneath the Columns of the Temple of Hercules" data-lb-id="28" data-lb-title="Beneath the Columns of the Temple of Hercules" data-lb-caption="Leana and Kyle smiling together in front of the reconstructed Roman columns and massive fallen stone drums crowning Amman&#x27;s highest historic ridge." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Beneath the Columns of the Temple of Hercules</div>
@@ -1486,8 +1480,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/31-colossal-hand-of-hercules-amman.jpg" alt="The Colossal Hand of Hercules" data-lb-id="30" data-lb-title="The Colossal Hand of Hercules" data-lb-caption="Three giant carved marble fingers—all that remains of an enormous Roman statue that once towered over ancient Philadelphia—resting quietly above modern Amman." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/31-colossal-hand-of-hercules-amman.jpg" alt="The Colossal Hand of Hercules" data-lb-id="30" data-lb-title="The Colossal Hand of Hercules" data-lb-caption="Three giant carved marble fingers—all that remains of an enormous Roman statue that once towered over ancient Philadelphia—resting quietly above modern Amman." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">The Colossal Hand of Hercules</div>
@@ -1522,8 +1516,8 @@
 
         <div class="photo-grid grid-asym">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-2">
-              <img src="images/day-5/33-giant-tray-of-fresh-knafeh.jpg" alt="Fresh Off the Giant Aluminum Tray" data-lb-id="32" data-lb-title="Fresh Off the Giant Aluminum Tray" data-lb-caption="A gleaming wheel of freshly baked knafeh glistening with sugar syrup and bright green pistachios on the counter right after our bus survived a round of downtown Amman parking Tetris." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/33-giant-tray-of-fresh-knafeh.jpg" alt="Fresh Off the Giant Aluminum Tray" data-lb-id="32" data-lb-title="Fresh Off the Giant Aluminum Tray" data-lb-caption="A gleaming wheel of freshly baked knafeh glistening with sugar syrup and bright green pistachios on the counter right after our bus survived a round of downtown Amman parking Tetris." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Fresh Off the Giant Aluminum Tray</div>
@@ -1531,8 +1525,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/32-downtown-amman-warm-knafeh-plate.jpg" alt="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-id="31" data-lb-title="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-caption="Golden, crisp, syrup-drenched, and stretching with molten warm white cheese under a dusting of crushed pistachios—paired with tiny cups of strong coffee at Al-Sahl Al-Akhdar Sweets." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/32-downtown-amman-warm-knafeh-plate.jpg" alt="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-id="31" data-lb-title="Kyle&#x27;s Reigning Champion of Knafeh" data-lb-caption="Golden, crisp, syrup-drenched, and stretching with molten warm white cheese under a dusting of crushed pistachios—paired with tiny cups of strong coffee at Al-Sahl Al-Akhdar Sweets." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Kyle&#x27;s Reigning Champion of Knafeh</div>
@@ -1567,8 +1561,8 @@
 
         <div class="photo-grid grid-3">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/34-foyer-lounge-olive-focaccia.jpg" alt="House-Made Focaccia &amp; Golden Olive Oil" data-lb-id="33" data-lb-title="House-Made Focaccia &amp; Golden Olive Oil" data-lb-caption="Warm, blistered olive-and-caramelized-onion focaccia with bright Jordanian olive oil kicking off Kyle and Leana&#x27;s relaxed dinner downstairs at The Foyer Lounge." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/34-foyer-lounge-olive-focaccia.jpg" alt="House-Made Focaccia &amp; Golden Olive Oil" data-lb-id="33" data-lb-title="House-Made Focaccia &amp; Golden Olive Oil" data-lb-caption="Warm, blistered olive-and-caramelized-onion focaccia with bright Jordanian olive oil kicking off Kyle and Leana&#x27;s relaxed dinner downstairs at The Foyer Lounge." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">House-Made Focaccia &amp; Golden Olive Oil</div>
@@ -1576,8 +1570,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/35-foyer-lounge-rigatoni-beef-ragu.jpg" alt="Slow-Simmered Beef Ragu Rigatoni" data-lb-id="34" data-lb-title="Slow-Simmered Beef Ragu Rigatoni" data-lb-caption="Hearty tubes of rigatoni tossed in rich tomato-beef ragu, shaved Parmesan, and fresh basil after a full day exploring two millennia of Roman history." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/35-foyer-lounge-rigatoni-beef-ragu.jpg" alt="Slow-Simmered Beef Ragu Rigatoni" data-lb-id="34" data-lb-title="Slow-Simmered Beef Ragu Rigatoni" data-lb-caption="Hearty tubes of rigatoni tossed in rich tomato-beef ragu, shaved Parmesan, and fresh basil after a full day exploring two millennia of Roman history." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Slow-Simmered Beef Ragu Rigatoni</div>
@@ -1585,8 +1579,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/36-foyer-lounge-white-chicken-pizza.jpg" alt="Wood-Fired White Pizza at the Four Seasons" data-lb-id="35" data-lb-title="Wood-Fired White Pizza at the Four Seasons" data-lb-caption="Charred-crust white pizza layered with melted mozzarella, roasted chicken, and mushrooms—comfort food dialed up to five-star form." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/36-foyer-lounge-white-chicken-pizza.jpg" alt="Wood-Fired White Pizza at the Four Seasons" data-lb-id="35" data-lb-title="Wood-Fired White Pizza at the Four Seasons" data-lb-caption="Charred-crust white pizza layered with melted mozzarella, roasted chicken, and mushrooms—comfort food dialed up to five-star form." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">Wood-Fired White Pizza at the Four Seasons</div>
@@ -1620,8 +1614,8 @@
 
         <div class="photo-grid grid-2">
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/37-foyer-lounge-telepathic-tissue-box.jpg" alt="The Telepathic Tissue Box" data-lb-id="36" data-lb-title="The Telepathic Tissue Box" data-lb-caption="The moment Kyle and Leana gave their room number at dinner, a leather Foyer Lounge tissue box appeared silently beside their cocktails—pure Four Seasons memory of Leana&#x27;s post-breakfast sneezes." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/37-foyer-lounge-telepathic-tissue-box.jpg" alt="The Telepathic Tissue Box" data-lb-id="36" data-lb-title="The Telepathic Tissue Box" data-lb-caption="The moment Kyle and Leana gave their room number at dinner, a leather Foyer Lounge tissue box appeared silently beside their cocktails—pure Four Seasons memory of Leana&#x27;s post-breakfast sneezes." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">The Telepathic Tissue Box</div>
@@ -1629,8 +1623,8 @@
             </figcaption>
           </figure>
           <figure class="photo-card">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-5/38-welcome-to-fs-amman-chocolate-cake.jpg" alt="&#x27;Welcome To Fs Amman&#x27;—Because Leana Made Friends" data-lb-id="37" data-lb-title="&#x27;Welcome To Fs Amman&#x27;—Because Leana Made Friends" data-lb-caption="An intricate geometric velvet-chocolate cake stamped with the Four Seasons tree emblem, whisked out as a surprise after Leana casually mentioned this was their first-ever stay at a Four Seasons." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/38-welcome-to-fs-amman-chocolate-cake.jpg" alt="&#x27;Welcome To Fs Amman&#x27;—Because Leana Made Friends" data-lb-id="37" data-lb-title="&#x27;Welcome To Fs Amman&#x27;—Because Leana Made Friends" data-lb-caption="An intricate geometric velvet-chocolate cake stamped with the Four Seasons tree emblem, whisked out as a surprise after Leana casually mentioned this was their first-ever stay at a Four Seasons." width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">&#x27;Welcome To Fs Amman&#x27;—Because Leana Made Friends</div>
@@ -1641,8 +1635,8 @@
 
         <div class="photo-grid grid-1">
           <figure class="photo-card">
-            <div class="photo-frame ratio-16-10">
-              <img src="images/day-5/39-four-seasons-pastry-counter-gingerbread.jpg" alt="A Sweet Nightcap Past the Gingerbread Village" data-lb-id="38" data-lb-title="A Sweet Nightcap Past the Gingerbread Village" data-lb-caption="Glowing amber latticework, a tall wooden cold-drip coffee tower, and icing-roofed gingerbread cottages lighting the pastry counter as Day 5 wound to a close." loading="lazy" decoding="async">
+            <div class="photo-frame">
+              <img src="images/day-5/39-four-seasons-pastry-counter-gingerbread.jpg" alt="A Sweet Nightcap Past the Gingerbread Village" data-lb-id="38" data-lb-title="A Sweet Nightcap Past the Gingerbread Village" data-lb-caption="Glowing amber latticework, a tall wooden cold-drip coffee tower, and icing-roofed gingerbread cottages lighting the pastry counter as Day 5 wound to a close." width="1600" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-cap">
               <div class="photo-title">A Sweet Nightcap Past the Gingerbread Village</div>
