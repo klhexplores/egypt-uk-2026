@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 6: Parted Clouds at Mount Nebo, Flying Carpets, &amp; Full-Send Dead Sea Mud — Digital Travel Photobook</title>
+  <meta name="description" content="From six boxes of Four Seasons road pastries and a rare break in the clouds over the Promised Land to setting mosaic tiles in Madaba, full-body black mud at the Dead Sea, and a flying-wiper cloud drive into Petra.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KLH Explores">
+  <meta property="og:title" content="Day 6: Parted Clouds at Mount Nebo, Flying Carpets, &amp; Full-Send Dead Sea Mud">
+  <meta property="og:description" content="From six boxes of Four Seasons road pastries and a rare break in the clouds over the Promised Land to setting mosaic tiles in Madaba, full-body black mud at the Dead Sea, and a flying-wiper cloud drive into Petra.">
+  <meta property="og:url" content="https://klhexplores.github.io/egypt-uk-2026/day-6.html">
+  <meta property="og:image" content="https://klhexplores.github.io/egypt-uk-2026/images/day-6/04-leana-brazen-serpent-monument-nebo.jpg">
+  <meta property="og:image:secure_url" content="https://klhexplores.github.io/egypt-uk-2026/images/day-6/04-leana-brazen-serpent-monument-nebo.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
+  <meta property="og:image:alt" content="Leana extending her hand toward the iron Brazen Serpent monument at Mount Nebo as golden sunlight breaks through grey clouds over the Jordan Valley.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Day 6: Parted Clouds at Mount Nebo, Flying Carpets, &amp; Full-Send Dead Sea Mud">
+  <meta name="twitter:description" content="From six boxes of Four Seasons road pastries and a rare break in the clouds over the Promised Land to setting mosaic tiles in Madaba, full-body black mud at the Dead Sea, and a flying-wiper cloud drive into Petra.">
+  <meta name="twitter:image" content="https://klhexplores.github.io/egypt-uk-2026/images/day-6/04-leana-brazen-serpent-monument-nebo.jpg">
+  <link rel="preload" as="image" href="images/day-6/02-leana-mount-nebo-holy-land-overlook.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    /* Jordan Palette: Warm Rose Sand, Petra Terracotta, Desert Sage */
+    :root {
+      --bg: #FBF7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #FCF9F6;
+      --primary: #9E4738;
+      --accent: #4A6B5D;
+      --accent-soft: #EBF2EF;
+      --badge-bg: #F6E9E6;
+      --border: #EDE3DC;
+      --hero-fallback: #3A1E19;
+      --eyebrow: #F4DEC8;
+      --text: #2B211E;
+      --muted: #6E5D57;
+      --shadow: 0 6px 22px rgba(158, 71, 56, 0.08);
+      --shadow-hover: 0 12px 30px rgba(158, 71, 56, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: var(--eyebrow);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(58, 30, 25, 0.44) 0%, rgba(58, 30, 25, 0.74) 62%, rgba(58, 30, 25, 0.94) 100%),
+        url('images/day-6/02-leana-mount-nebo-holy-land-overlook.jpg');
+      background-size: cover;
+      background-position: center 35%;
+      color: #FFFFFF;
+      padding: 66px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 880px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.94;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(251, 247, 244, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* 4. Interactive Route Map */
+    .map-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 68px;
+    }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .map-btn:hover,
+    .map-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 410px;
+      background: #F6E9E6;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(58, 30, 25, 0.35);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 5. Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 54px;
+      scroll-margin-top: 72px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -37px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .time-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .gps-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .story-bridge {
+      font-size: 0.97rem;
+      color: var(--text);
+      max-width: 820px;
+      margin: 22px 0 20px;
+    }
+
+    /* 6. Photo Grids & Story Splits (Full-Width Uncropped Display) */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .photo-grid:last-child {
+      margin-bottom: 0;
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 2fr 1fr; }
+    .grid-asym-43-32 { grid-template-columns: 1fr 1.125fr; }
+    .grid-asym-43-34 { grid-template-columns: 1.78fr 1fr; }
+    .grid-asym-34-43 { grid-template-columns: 1fr 1.78fr; }
+    .story-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: center;
+      margin: 20px 0;
+    }
+    .story-split-reverse {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: transparent;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.025);
+    }
+    .photo-cap {
+      padding: 13px 16px 15px;
+      flex-grow: 1;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Organically Woven Traveler Thought Boxes */
+    .thought-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 20px 0 22px;
+    }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin: 18px 0 22px;
+    }
+    .thought-grid-2 .thought-box,
+    .thought-box.thought-in-split {
+      margin: 0;
+    }
+    .thought-box.thought-leana {
+      border-left-color: var(--primary);
+    }
+    .thought-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .thought-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .thought-leana .thought-tag {
+      color: var(--primary);
+      background: var(--badge-bg);
+    }
+    .thought-body p {
+      font-size: 0.91rem;
+      color: var(--text);
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+    .thought-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 8. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(18, 12, 10, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-close:hover {
+      background: var(--accent);
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .lb-nav:hover {
+      background: var(--accent);
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-img {
+      max-width: min(92vw, 1240px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    .lb-meta {
+      margin-top: 14px;
+      max-width: 780px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .lb-caption {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
+    }
+    .lb-count {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+
+    /* 9. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-asym, .grid-asym-43-32, .grid-asym-43-34, .grid-asym-34-43, .story-split, .story-split-reverse, .thought-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .timeline { padding-left: 20px; }
+      .chapter-dot { left: -29px; }
+      .zoom-hint { display: none; }
+      .lb-nav { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="index.html">&larr; Trip Home</a>
+        <div class="trip-brand">London, Jordan, Egypt, &amp; Scotland &middot; 2026&ndash;2027</div>
+      </div>
+      <div class="arc-stops" aria-label="Journey stages">
+        <span class="arc-stop">London</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop active">Jordan</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Cairo &amp; Giza</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Nile Cruise</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Scotland</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Act 2 &middot; Day 6 &middot; Mount Nebo, Dead Sea, &amp; Petra, Jordan</span>
+      <h1>Parted Clouds at Mount Nebo, Flying Carpets, &amp; Full-Send Dead Sea Mud</h1>
+      <p class="hero-subtitle">From disappearing Four Seasons suitcases and six boxes of road pastries to a rare clearing over the Promised Land, tweezer-placed mosaics in Madaba, pitch-black mud at the Lowest Point on Earth, and a flying-wiper cloud drive straight into Petra.</p>
+      <div class="route-pills">
+        <span class="route-pill">Four Seasons Amman</span>
+        <span class="route-pill">Mount Nebo</span>
+        <span class="route-pill">Jordan Jewel Mosaics</span>
+        <span class="route-pill">The Dead Sea</span>
+        <span class="route-pill">Petra Touristic Complex</span>
+        <span class="route-pill">Crowne Plaza Petra</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Thu, Dec 17, 2026</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Crowne Plaza Resort Petra</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 6 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-mount-nebo">Mount Nebo</a>
+        <a class="chapter-link" href="#ch-mosaic-coop">Mosaic Co-Op</a>
+        <a class="chapter-link" href="#ch-dead-sea">The Dead Sea</a>
+        <a class="chapter-link" href="#ch-road-petra">Road to Petra</a>
+      </div>
+      <span class="zoom-hint">Tap any photo to zoom</span>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-section" id="route-map">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-title">South Across Jordan: Amman to Petra via the Lowest Point on Earth</div>
+            <div class="map-sub">From Mount Nebo&rsquo;s hilltop overlook and Madaba&rsquo;s mosaic artisans down below sea level at the Dead Sea, then south through desert fog to Petra</div>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="map-btn-street" class="map-btn active" onclick="setMapBasemap('street')">Street</button>
+            <button type="button" id="map-btn-topo" class="map-btn" onclick="setMapBasemap('topo')">Topo</button>
+            <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+          </div>
+        </div>
+        <div id="day-route-map"></div>
+        <div class="map-stops-bar">
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>Four Seasons Amman</button>
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Mount Nebo</button>
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Jordan Jewel Mosaics</button>
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Dead Sea Resort</button>
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>Petra Touristic Complex</button>
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(5)"><span class="pill-num">6</span>Crowne Plaza Petra</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-mount-nebo">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Early Morning &ndash; Morning &middot; Dec 17</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.7673,35.7268" target="_blank" rel="noopener">&#128205; Mount Nebo &middot; Jordan &nearr;</a>
+        </div>
+        <h2>Disappearing Suitcases, Six Boxes of Pastries, &amp; Parted Clouds Over the Promised Land</h2>
+        <p class="chapter-lead">
+          Day 6 began with our very first test of AmaWaterways&rsquo; magic luggage system: set your bags outside the hotel room door, stroll down to breakfast, and let everything be handled. Gary placed his bag out early, popped back a few minutes later to grab one last item, and discovered his suitcase had already vanished ahead of schedule. Down at the Four Seasons breakfast table, Leana asked our waitress for a Ziploc bag&mdash;only to be presented with takeaway boxes plus <strong>six entire brown boxes of pastries</strong> (two per box) to share on the bus, paired with a warm plea to Kyle: <em>&ldquo;Please ask me for what you want. I want you to ask me for stuff.&rdquo;</em>
+        </p>
+
+        <p class="story-bridge">
+          Rolling south into a cold, drizzly, grey morning, our guide Eyad gently lowered expectations as we climbed toward Mount Nebo. In roughly thirty years of leading groups up this ridge, he had only seen it clear enough to spot Jerusalem and Jericho about ten times. With just the twelve of us wandering the quiet, misty summit past the massive Abu Badd rolling stone, olive trees planted by visiting Popes, and the rebuilt Memorial Church of Moses protecting its ancient Byzantine mosaic floors, something extraordinary happened: the heavy grey ceiling stayed overhead, but a crisp band of clear sky opened right underneath it, pouring sunbeams straight down onto the Dead Sea, Jericho, Bethlehem, and Jerusalem.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/01-mount-nebo-abu-badd-rolling-stone.jpg" alt="The Abu Badd Rolling Stone at Mount Nebo" data-lb-id="0" data-lb-title="The Abu Badd Rolling Stone at Mount Nebo" data-lb-caption="Arriving in misty morning quiet with just the twelve of us on the ridge—starting past the massive circular Abu Badd stone, once used as the fortified rolling door of a Byzantine monastery." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The Abu Badd Rolling Stone at Mount Nebo</div>
+            <p class="photo-desc">Arriving in misty morning quiet with just the twelve of us on the ridge—starting past the massive circular Abu Badd stone, once used as the fortified rolling door of a Byzantine monastery.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/02-leana-mount-nebo-holy-land-overlook.jpg" alt="The Exact Moment the Clouds Parted Over the Holy Land" data-lb-id="1" data-lb-title="The Exact Moment the Clouds Parted Over the Holy Land" data-lb-caption="Eyad warned us he had only seen a clear view here about ten times in thirty years—and then a bright band broke right beneath the grey cloud cap, lighting up the Dead Sea and Jordan Valley behind Leana." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The Exact Moment the Clouds Parted Over the Holy Land</div>
+            <p class="photo-desc">Eyad warned us he had only seen a clear view here about ten times in thirty years—and then a bright band broke right beneath the grey cloud cap, lighting up the Dead Sea and Jordan Valley behind Leana.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Kyle &amp; Leana&rsquo;s Thoughts</span>
+            <span class="thought-tag">Sunbeams on the Christmas Story</span>
+          </div>
+          <div class="thought-body">
+            <p>We had been joking that this December trip didn&rsquo;t feel traditionally &ldquo;Christmassy&rdquo;&mdash;until we stood on Mount Nebo watching sunlight spotlight Jericho, Bethlehem, and Jerusalem right across the valley, so close that Leana&rsquo;s phone switched networks thinking we were in Israel. It turns out this is the only December we have ever literally looked out at the Christmas story.</p>
+            <p>What stood out just as strongly across Jordan was the quiet respect for shared history: honoring how Christian heritage was rooted here long before Islam, and how deeply Jesus is revered as a prophet in Jordanian tradition.</p>
+          </div>
+        </aside>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/04-leana-brazen-serpent-monument-nebo.jpg" alt="Leana &amp; the Brazen Serpent Monument" data-lb-id="3" data-lb-title="Leana &amp; the Brazen Serpent Monument" data-lb-caption="Standing beside Giovanni Fantoni&#x27;s iron Serpentine Cross on Mount Nebo as golden sunlight spilled beneath the cloud ceiling across the valley Moses once gazed upon." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Leana &amp; the Brazen Serpent Monument</div>
+            <p class="photo-desc">Standing beside Giovanni Fantoni&#x27;s iron Serpentine Cross on Mount Nebo as golden sunlight spilled beneath the cloud ceiling across the valley Moses once gazed upon.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="photo-grid grid-asym-43-34">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/03-kyle-leana-mount-nebo-promised-land.jpg" alt="Sunbeams Across the Promised Land" data-lb-id="2" data-lb-title="Sunbeams Across the Promised Land" data-lb-caption="Kyle and Leana grinning above the sunlit golden hills looking toward Jericho, Bethlehem, and Jerusalem—so close to the border that Leana&#x27;s phone briefly decided we had crossed into Israel." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Sunbeams Across the Promised Land</div>
+            <p class="photo-desc">Kyle and Leana grinning above the sunlit golden hills looking toward Jericho, Bethlehem, and Jerusalem—so close to the border that Leana&#x27;s phone briefly decided we had crossed into Israel.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/05-mount-nebo-crosswalk-dog-and-guard.jpg" alt="Supervised Crossing Outside Mount Nebo" data-lb-id="4" data-lb-title="Supervised Crossing Outside Mount Nebo" data-lb-caption="Leana strolling across the rain-dampened road back toward the bus under the dual supervision of a calm black-and-white roadside dog and our ever-watchful tourist guard." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Supervised Crossing Outside Mount Nebo</div>
+            <p class="photo-desc">Leana strolling across the rain-dampened road back toward the bus under the dual supervision of a calm black-and-white roadside dog and our ever-watchful tourist guard.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-mosaic-coop">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Mid-Morning &middot; Dec 17</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.7535,35.7656" target="_blank" rel="noopener">&#128205; Jordan Jewel Art &amp; Mosaic &middot; Madaba &nearr;</a>
+        </div>
+        <h2>Tweezers, Insurance Rules, Lapis Lazuli Trees, &amp; A &ldquo;Flying Carpet&rdquo;</h2>
+        <p class="chapter-lead">
+          Just down the road from Mount Nebo waited what we quickly dubbed the &ldquo;very dangerous&rdquo; mosaic shop: <strong>Jordan Jewel Art &amp; Mosaic</strong>, a cooperative and training school affiliated with the Queen Noor Foundation that empowers artisans with disabilities and supports families across the community (including artists who craft pieces from home). Before stepping inside the studio, we traced the famous Madaba Map replica&mdash;the world&rsquo;s oldest surviving map of the Holy Land&mdash;lining up the exact valleys, rivers, and cities we had just seen from the ridge.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/06-jordan-jewel-mosaic-workshop-artisans.jpg" alt="Inside the Queen Noor Foundation Mosaic Co-Op" data-lb-id="5" data-lb-title="Inside the Queen Noor Foundation Mosaic Co-Op" data-lb-caption="Artisans working side by side at granite benches at Jordan Jewel Art &amp; Mosaic—a training workshop and cooperative supporting artists with disabilities and local families across the region." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Inside the Queen Noor Foundation Mosaic Co-Op</div>
+            <p class="photo-desc">Artisans working side by side at granite benches at Jordan Jewel Art &amp; Mosaic—a training workshop and cooperative supporting artists with disabilities and local families across the region.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <p class="story-bridge">
+          At the workbenches, Eyad began gesturing toward the stone nippers as if we were about to try cutting natural rock tiles ourselves&mdash;until the shop manager jumped in with rapid-fire Arabic, followed by a deadpan pivot to English: <em>&ldquo;You guys will not be cutting any tiles today, for insurance reasons.&rdquo;</em> Instead, all four of us tried placing minuscule hand-cut tesserae with tweezers (Leana proudly placed three). Gary was fascinated to learn the tiles are glued face-down with rough, uneven backs so the cement grips them tightly&mdash;and when a finished masterpiece is finally flipped into wet mortar, they send the artist outside so nobody has a heart attack after spending weeks or months on a single work.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/07-pauline-placing-mosaic-tiles.jpg" alt="Pauline Setting Tesserae Beneath the Madaba Map" data-lb-id="6" data-lb-title="Pauline Setting Tesserae Beneath the Madaba Map" data-lb-caption="Pauline leaning in with tweezers to lay tiny pale stone squares along a circular border, with a mosaic replica of the world&#x27;s oldest Holy Land map hanging right behind her." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Pauline Setting Tesserae Beneath the Madaba Map</div>
+            <p class="photo-desc">Pauline leaning in with tweezers to lay tiny pale stone squares along a circular border, with a mosaic replica of the world&#x27;s oldest Holy Land map hanging right behind her.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/08-kyle-placing-pomegranate-mosaic-tile.jpg" alt="Kyle Tries His Hand at Pomegranates" data-lb-id="7" data-lb-title="Kyle Tries His Hand at Pomegranates" data-lb-caption="With tile-cutting firmly vetoed &#x27;for insurance reasons,&#x27; Kyle carefully places a single hand-cut stone into an intricate round pomegranate mosaic under an artisan&#x27;s watchful eye." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Kyle Tries His Hand at Pomegranates</div>
+            <p class="photo-desc">With tile-cutting firmly vetoed &#x27;for insurance reasons,&#x27; Kyle carefully places a single hand-cut stone into an intricate round pomegranate mosaic under an artisan&#x27;s watchful eye.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="photo-grid grid-asym-43-32">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/09-gary-placing-tree-of-life-tile.jpg" alt="Gary Learning the Face-Down Mosaic Secret" data-lb-id="8" data-lb-title="Gary Learning the Face-Down Mosaic Secret" data-lb-caption="Gary setting a tiny stone into a blue Tree of Life piece—amazed to learn the lumpy backs stay exposed to grip the mortar, and artists are sent outside when finished works get flipped into wet cement." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Gary Learning the Face-Down Mosaic Secret</div>
+            <p class="photo-desc">Gary setting a tiny stone into a blue Tree of Life piece—amazed to learn the lumpy backs stay exposed to grip the mortar, and artists are sent outside when finished works get flipped into wet cement.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/10-leana-placing-tree-of-life-tile.jpg" alt="Leana Sets Three Stones on the Workbench" data-lb-id="9" data-lb-title="Leana Sets Three Stones on the Workbench" data-lb-caption="Leana adding her own careful tweezers touch beside chunks of raw Jordanian limestone, iron nippers, and an open copy of &#x27;The Mosaics of Jordan&#x27; on the studio table." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Leana Sets Three Stones on the Workbench</div>
+            <p class="photo-desc">Leana adding her own careful tweezers touch beside chunks of raw Jordanian limestone, iron nippers, and an open copy of &#x27;The Mosaics of Jordan&#x27; on the studio table.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <p class="story-bridge">
+          From there, we entered the dazzling showroom&mdash;and promptly spent our entire Jordan souvenir budget. True to form, we were the very last travelers back on the bus (with Eyad patiently hovering in the background without ever hurrying us or pressuring a single purchase&mdash;10 stars out of 5 to Eyad). Because Kyle and Leana couldn&rsquo;t agree on one mosaic, they happily solved the problem by choosing two: Leana&rsquo;s signed seven-week lapis lazuli Tree of Life, and Kyle&rsquo;s whimsical frog perched on a red-and-white mushroom. Meanwhile, Gary and Pauline couldn&rsquo;t settle on a mosaic in time, so they pivoted straight into the carpet aisle.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/11-mosaic-showroom-flying-carpet-reveal.jpg" alt="The Great Showroom &amp; the &#x27;Flying Carpet&#x27; Reveal" data-lb-id="10" data-lb-title="The Great Showroom &amp; the &#x27;Flying Carpet&#x27; Reveal" data-lb-caption="Pauline looking on as carpets unfurl in mid-air across a hall packed with inlaid mosaic tables—right where Gary and Pauline pivoted from mosaics to a woven rug destined to fly home to California." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The Great Showroom &amp; the &#x27;Flying Carpet&#x27; Reveal</div>
+            <p class="photo-desc">Pauline looking on as carpets unfurl in mid-air across a hall packed with inlaid mosaic tables—right where Gary and Pauline pivoted from mosaics to a woven rug destined to fly home to California.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="thought-grid-2">
+          <aside class="thought-box">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">Art Made by Real Hands</span>
+            </div>
+            <div class="thought-body">
+              <p>I just love bringing home something that a singular person spent hours, days, and weeks making with their own hands&mdash;and getting to meet them face to face while they ask, <em>&ldquo;Do you like it? Do you want to take it home?&rdquo;</em></p>
+              <p>Meeting the artist behind my frog-and-mushroom piece, and watching Leana connect with the artist and her sister&mdash;who had just come back after breast cancer surgery and let me lift a heavy frame off the wall for her&mdash;made every single dinar feel deeply worthwhile.</p>
+            </div>
+          </aside>
+
+          <aside class="thought-box thought-leana">
+            <div class="thought-header">
+              <span class="thought-author">Gary &amp; Pauline&rsquo;s Thoughts</span>
+              <span class="thought-tag">The Flying Carpet &amp; Winter Deals</span>
+            </div>
+            <div class="thought-body">
+              <p>Once Gary spotted the larger blue woven rug, the negotiation was on. Eyad pointed him straight to the showroom manager, who walked the price down from $3,500 to $2,500&mdash;and when Gary countered with $2,000 before Pauline could say no, the manager immediately called out, <em>&ldquo;Write it up!&rdquo;</em></p>
+              <p>Hearing him explain that January through March brings virtually zero tourists&mdash;meaning winter sales carry these artisans and their families straight through spring&mdash;made our soon-to-be-shipped &ldquo;flying carpet&rdquo; feel even sweeter.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="photo-grid grid-asym">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/12-leana-tree-of-life-mosaic-artists.jpg" alt="Leana With the Lapis Lazuli Tree of Life &amp; Its Makers" data-lb-id="11" data-lb-title="Leana With the Lapis Lazuli Tree of Life &amp; Its Makers" data-lb-caption="Leana smiling beside the artisan who spent seven weeks crafting her signed lapis lazuli Tree of Life—and her sister, who was bravely returning to the shop after breast cancer surgery." width="1600" height="1067" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Leana With the Lapis Lazuli Tree of Life &amp; Its Makers</div>
+            <p class="photo-desc">Leana smiling beside the artisan who spent seven weeks crafting her signed lapis lazuli Tree of Life—and her sister, who was bravely returning to the shop after breast cancer surgery.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/13-kyle-frog-mushroom-mosaic-artist.jpg" alt="Kyle &amp; the Artist Behind His Frog-on-a-Mushroom" data-lb-id="12" data-lb-title="Kyle &amp; the Artist Behind His Frog-on-a-Mushroom" data-lb-caption="Unable to agree on a single piece, Kyle and Leana solved the dilemma by taking home two—here Kyle poses with the talented young artisan who brought his whimsical frog-and-mushroom mosaic to life." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Kyle &amp; the Artist Behind His Frog-on-a-Mushroom</div>
+            <p class="photo-desc">Unable to agree on a single piece, Kyle and Leana solved the dilemma by taking home two—here Kyle poses with the talented young artisan who brought his whimsical frog-and-mushroom mosaic to life.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-dead-sea">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Midday &ndash; Early Afternoon &middot; Dec 17</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=31.7082,35.5825" target="_blank" rel="noopener">&#128205; Crowne Plaza Dead Sea &middot; Sweimeh &nearr;</a>
+        </div>
+        <h2>Full Send at the Lowest Point on Earth &amp; A Gingerbread-Train Buffet</h2>
+        <p class="chapter-lead">
+          The winding descent toward the Dead Sea led past hillside villages, grazing sheep and goats, Bedouin tents, and unsigned crossroads that had us joking we suddenly understood how Moses got turned around in the desert for forty years. High on the ridge, Eyad gave his golden rule: <em>if you can spot whitecaps from the mountains, there will be no floating today.</em> Sure enough, the morning storm had kicked up lively surf at the Crowne Plaza Jordan Dead Sea Resort &amp; Spa&mdash;more than four hundred meters below sea level.
+        </p>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/14-lowest-point-on-earth-sign-selfie.jpg" alt="Officially at the Lowest Point on Earth" data-lb-id="13" data-lb-title="Officially at the Lowest Point on Earth" data-lb-caption="Kyle and Leana pausing by the Crowne Plaza Jordan Dead Sea sign before descending toward the shoreline—more than four hundred meters below sea level." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Officially at the Lowest Point on Earth</div>
+            <p class="photo-desc">Kyle and Leana pausing by the Crowne Plaza Jordan Dead Sea sign before descending toward the shoreline—more than four hundred meters below sea level.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/15-leana-descending-stairs-to-dead-sea.jpg" alt="Heading Down Toward the Whitecaps" data-lb-id="14" data-lb-title="Heading Down Toward the Whitecaps" data-lb-caption="Action camera raised high and striped towel tucked under one arm, Leana walks down the stone terraces toward a rare choppy, wind-whipped Dead Sea that Eyad warned was far too rough for floating." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Heading Down Toward the Whitecaps</div>
+            <p class="photo-desc">Action camera raised high and striped towel tucked under one arm, Leana walks down the stone terraces toward a rare choppy, wind-whipped Dead Sea that Eyad warned was far too rough for floating.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <p class="story-bridge">
+          Eyad proved once again why he earned ten stars out of five, arranging a golf-cart shuttle straight down to the sand for Pauline (with a driver who even gifted her a Dead Sea salt rock) and staying right beside Gary and Pauline on the beach. While the rest of our twelve-person group kept things cautious&mdash;dipping calves or watching from dry land&mdash;<strong>Kyle, Leana, and Gary went full send.</strong> Attendants and lifeguards coated us head to toe in jet-black, glossy mineral mud that looked striking against Leana&rsquo;s bright teal swimsuit and smelled unmistakably like fresh road tar.
+        </p>
+
+        <div class="photo-grid grid-3">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/16-gary-pauline-windy-dead-sea-beach.jpg" alt="Gary &amp; Pauline on the Golden Dead Sea Sand" data-lb-id="15" data-lb-title="Gary &amp; Pauline on the Golden Dead Sea Sand" data-lb-caption="Gary ready for full-body mud in swim trunks while Pauline stays cozy in her coat after Eyad thoughtfully arranged a golf-cart shuttle straight down to the beach for her." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Gary &amp; Pauline on the Golden Dead Sea Sand</div>
+            <p class="photo-desc">Gary ready for full-body mud in swim trunks while Pauline stays cozy in her coat after Eyad thoughtfully arranged a golf-cart shuttle straight down to the beach for her.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/17-leana-dead-sea-black-mud-application.jpg" alt="Full Send Into Pitch-Black Mineral Mud" data-lb-id="16" data-lb-title="Full Send Into Pitch-Black Mineral Mud" data-lb-caption="While everyone else in the tour group kept it modest, Leana, Kyle, and Gary went all in—getting coated head to toe in jet-black, tar-scented Dead Sea mud while the lifeguard kept watch in the surf." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Full Send Into Pitch-Black Mineral Mud</div>
+            <p class="photo-desc">While everyone else in the tour group kept it modest, Leana, Kyle, and Gary went all in—getting coated head to toe in jet-black, tar-scented Dead Sea mud while the lifeguard kept watch in the surf.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/18-leana-full-body-dead-sea-mud-teal-suit.jpg" alt="Teal Swimsuit Meets Pure Black Tar-Mud" data-lb-id="17" data-lb-title="Teal Swimsuit Meets Pure Black Tar-Mud" data-lb-caption="Quite the color contrast on the windswept shore: Leana beaming from head to toe in glossy black mineral mud right before wading into the startlingly warm, silky, thick waves." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Teal Swimsuit Meets Pure Black Tar-Mud</div>
+            <p class="photo-desc">Quite the color contrast on the windswept shore: Leana beaming from head to toe in glossy black mineral mud right before wading into the startlingly warm, silky, thick waves.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="story-split">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/19-leana-kyle-post-rinse-dead-sea-steps.jpg" alt="Post-Scrub, Post-Car-Wash, &amp; Slightly Stinky" data-lb-id="18" data-lb-title="Post-Scrub, Post-Car-Wash, &amp; Slightly Stinky" data-lb-caption="Smiling on the climb back up after warm freshwater hose-downs, exfoliating salt scrubs, and Kyle&#x27;s unforgettable four-flight-of-stairs adventure hunting down a second dry towel." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Post-Scrub, Post-Car-Wash, &amp; Slightly Stinky</div>
+            <p class="photo-desc">Smiling on the climb back up after warm freshwater hose-downs, exfoliating salt scrubs, and Kyle&#x27;s unforgettable four-flight-of-stairs adventure hunting down a second dry towel.</p>
+          </figcaption>
+        </figure>
+          <aside class="thought-box thought-in-split">
+            <div class="thought-header">
+              <span class="thought-author">Kyle, Leana, &amp; Gary&rsquo;s Thoughts</span>
+              <span class="thought-tag">Road Tar, Polka Dots, &amp; Four Flights of Stairs</span>
+            </div>
+            <div class="thought-body">
+              <p>The moment we sat on the sandy berm, we understood why nobody floats in Dead Sea waves: the water felt startlingly warm, silky, and <em>heavy</em>, shoving us right around. Gary caught a splash straight in the eye (burning fiercely for several minutes), while Kyle took a direct hit in the mouth that tasted like inhaling road tar&mdash;and swears he still catches whiffs of Dead Sea oil days later.</p>
+              <p>When the mud came off, Gary discovered stubborn black &ldquo;polka dots&rdquo; clinging to every rough patch until the lifeguards rescued both him and Leana with an intense salt scrub (leaving Leana&rsquo;s skin baby-soft all week) and a warm car-wash hose-down. Kyle skipped the scrub, turned in his towel on the sand, rinsed off at a mid-level beach shower, and realized he was four flights of stairs from the next dry towel in either direction. Leana, wiser by far, simply pulled her pants over her stinky self and waited for Petra.</p>
+            </div>
+          </aside>
+        </div>
+
+        <p class="story-bridge">
+          Rinsed, warm, and thoroughly exfoliated, we climbed back up to the Crowne Plaza&rsquo;s bright buffet hall for lunch&mdash;greeted by an elaborate icing-trimmed gingerbread train village, massive whole roasted chickens perched over rice, and a surprisingly ambitious noodle station featuring mysteriously spicy spaghetti.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/20-crowne-plaza-dead-sea-gingerbread-train.jpg" alt="A Gingerbread Train at the Dead Sea Buffet" data-lb-id="19" data-lb-title="A Gingerbread Train at the Dead Sea Buffet" data-lb-caption="Warming up inside the bright Crowne Plaza buffet hall beside an elaborate icing-trimmed gingerbread train display, whole roasted chickens, and an unexpectedly wide lineup of spicy noodles." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">A Gingerbread Train at the Dead Sea Buffet</div>
+            <p class="photo-desc">Warming up inside the bright Crowne Plaza buffet hall beside an elaborate icing-trimmed gingerbread train display, whole roasted chickens, and an unexpectedly wide lineup of spicy noodles.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-road-petra">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Mid-Afternoon &ndash; Evening &middot; Dec 17</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=30.3265,35.4657" target="_blank" rel="noopener">&#128205; Crowne Plaza Resort Petra &middot; Wadi Musa &nearr;</a>
+        </div>
+        <h2>High-Stakes Iced Coffee, Flying Wipers in the Clouds, &amp; Desert Dinner Comedy</h2>
+        <p class="chapter-lead">
+          Back on the Desert Highway heading south, we made a quick pit stop at the <strong>Petra Touristic Complex</strong> (guarded by a giant lion statue out front). Back aboard the bus with cold cups of iced coffee, horror struck mid-sip: none of us had checked whether the ice was filtered. Kyle held his cup out at arm&rsquo;s length like a beaker of poison while Gary was already several blissful sips deep (<em>&ldquo;Too late for him&mdash;he&rsquo;s a goner!&rdquo;</em>). Thankfully, the coffee proved completely safe, and Eyad kept spirits high with his signature Italian-accented commentary&mdash;<em>&ldquo;comme ci, comme &ccedil;a,&rdquo; &ldquo;perfetto,&rdquo;</em> and <em>&ldquo;buongiorno.&rdquo;</em>
+        </p>
+
+        <div class="photo-grid grid-asym-34-43">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/21-petra-touristic-complex-iced-coffee.jpg" alt="The High-Stakes Iced Coffee at Petra Touristic Complex" data-lb-id="20" data-lb-title="The High-Stakes Iced Coffee at Petra Touristic Complex" data-lb-caption="Raindrops streaking the bus window as Kyle holds up his P.T.C. iced coffee—moments before realizing they hadn&#x27;t checked the ice cubes while Gary was already several cheerful sips deep." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">The High-Stakes Iced Coffee at Petra Touristic Complex</div>
+            <p class="photo-desc">Raindrops streaking the bus window as Kyle holds up his P.T.C. iced coffee—moments before realizing they hadn&#x27;t checked the ice cubes while Gary was already several cheerful sips deep.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/22-crowne-plaza-petra-glowing-blue-pool.jpg" alt="Safe Arrival Above a Glowing Desert Pool" data-lb-id="21" data-lb-title="Safe Arrival Above a Glowing Desert Pool" data-lb-caption="After piloting through a pitch-black cloud with flying windshield wipers and five feet of visibility, our hotel window opened onto an electric-blue pool framed by total desert darkness." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Safe Arrival Above a Glowing Desert Pool</div>
+            <p class="photo-desc">After piloting through a pitch-black cloud with flying windshield wipers and five feet of visibility, our hotel window opened onto an electric-blue pool framed by total desert darkness.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <aside class="thought-box thought-leana">
+          <div class="thought-header">
+            <span class="thought-author">Gary &amp; Leana&rsquo;s Thoughts</span>
+            <span class="thought-tag">Squat Toilets, Zero Visibility, &amp; Our Quiet Guard</span>
+          </div>
+          <div class="thought-body">
+            <p>At the highway stop, Gary pushed open stall after stall finding only floor squat toilets before a kind attendant spotted his bewildered look and steered him around the corner to the Western restrooms. Good memories at Petra Touristic Complex!</p>
+            <p>Then night fell, the mountain highway vanished into a solid white cloud with five feet of visibility, and our windshield wipers literally flew off. Both our fearless driver (&ldquo;Captain&rdquo;) and our quiet, watchful tourist guard&mdash;a gentle man who spoke zero English, reminded us of a tiny French gentleman, and treasured the thank-you note Leana wrote him&mdash;climbed out into the dark mist to reattach them. Piloting down center-line-optional mountain roads felt like flying an airplane through a cloud without radar, and we have never been more grateful to pull safely into a hotel driveway.</p>
+          </div>
+        </aside>
+
+        <p class="story-bridge">
+          Peering down from our rooms at the <strong>Crowne Plaza Resort Petra</strong>, a neon-blue swimming pool glowed against the pitch-black desert night stretching endlessly beyond. Downstairs, the twelve of us had the entire restaurant to ourselves for what earned the unanimous title of &ldquo;worst meal of the trip so far&rdquo;: steak cooked to mysterious temperatures, instant mashed potatoes, rubber chicken, a towering bowl of unsalted French fries happily rescued by Kyle, and frozen apple pie that was roughly eighty percent crust. Still, we were dry, warm, laughing hard in the middle of the desert at night, and just one sleep away from walking into Petra.
+        </p>
+
+        <div class="photo-grid grid-asym-43-34">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/23-crowne-plaza-petra-steak-instant-mash.jpg" alt="Mystery-Temperature Steak &amp; Instant Mashed Potatoes" data-lb-id="22" data-lb-title="Mystery-Temperature Steak &amp; Instant Mashed Potatoes" data-lb-caption="The sole twelve diners in the entire Crowne Plaza Petra dining room—faced with brown-sauced steak cooked to unpredictable temperatures and a scoop of classic instant mash." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Mystery-Temperature Steak &amp; Instant Mashed Potatoes</div>
+            <p class="photo-desc">The sole twelve diners in the entire Crowne Plaza Petra dining room—faced with brown-sauced steak cooked to unpredictable temperatures and a scoop of classic instant mash.</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="images/day-6/24-crowne-plaza-petra-chicken-mountain-of-fries.jpg" alt="Rubber Chicken &amp; Kyle&#x27;s Mountain of Unsalted Fries" data-lb-id="23" data-lb-title="Rubber Chicken &amp; Kyle&#x27;s Mountain of Unsalted Fries" data-lb-caption="Unanimously voted the worst meal of the trip so far—though Kyle bravely rescued the overflowing bowl of unseasoned French fries before frozen &#x27;80%-crust&#x27; apple pie closed the night." width="1200" height="1600" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-cap">
+            <div class="photo-title">Rubber Chicken &amp; Kyle&#x27;s Mountain of Unsalted Fries</div>
+            <p class="photo-desc">Unanimously voted the worst meal of the trip so far—though Kyle bravely rescued the overflowing bowl of unseasoned French fries before frozen &#x27;80%-crust&#x27; apple pie closed the night.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#8249;</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo" onclick="stepLightbox(1)">&#8250;</button>
+    <div class="lb-meta">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-caption" id="lb-caption"></div>
+      <div class="lb-count" id="lb-count"></div>
+    </div>
+  </div>
+
+  <!-- 9. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Day 6 &middot; Mount Nebo, Dead Sea, &amp; Petra, Jordan</strong> &mdash; London, Jordan, Egypt, &amp; Scotland (2026&ndash;2027)
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-5.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-7.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Interactive Route Map (Leaflet + Esri) */
+    const DAY_STOPS = [{"num": 1, "name": "Four Seasons Hotel Amman", "time": "Early Morning \u00b7 Fifth Circle, Amman", "lat": 31.9618, "lng": 35.8814, "note": "Our first test of AmaWaterways luggage magic (Gary's suitcase vanished before he could blink), plus six entire brown boxes of pastries packed for the road by our wonderfully insistent breakfast waitress."}, {"num": 2, "name": "Mount Nebo (Memorial Church of Moses)", "time": "Morning \u00b7 Madaba Governorate, Jordan", "lat": 31.7673, "lng": 35.7268, "note": "Arriving in misty quiet past the Abu Badd rolling stone and Pope-planted olive trees before the grey cloud cap miraculously parted\u2014illuminating the Dead Sea, Jericho, Bethlehem, and Jerusalem."}, {"num": 3, "name": "Jordan Jewel Art & Mosaic (Queen Noor Foundation)", "time": "Mid-Morning \u00b7 Mount Nebo Road, Madaba", "lat": 31.7535, "lng": 35.7656, "note": "Trying our hand at setting tiny tesserae with tweezers (no cutting allowed for insurance reasons), meeting the artists behind Leana's lapis lazuli Tree of Life and Kyle's frog-on-a-mushroom, and haggling for Gary and Pauline's 'flying carpet.'"}, {"num": 4, "name": "Crowne Plaza Jordan Dead Sea Resort & Spa", "time": "Midday \u00b7 Sweimeh, Dead Sea", "lat": 31.7082, "lng": 35.5825, "note": "More than 400 meters below sea level: choppy whitecaps too rough for floating, full-body pitch-black mineral mud, warm silky surf, invigorating salt scrubs, Kyle's four-flight towel saga, and a gingerbread-train buffet lunch."}, {"num": 5, "name": "Petra Touristic Complex (Desert Highway)", "time": "Mid-Afternoon \u00b7 Desert Highway, Jordan", "lat": 31.2638, "lng": 36.0492, "note": "Big lion statue out front, high-stakes iced coffee suspense after Gary took the first sips, and Gary's brief squat-toilet labyrinth before nightfall turned the highway into a solid cloud."}, {"num": 6, "name": "Crowne Plaza Resort Petra", "time": "Evening \u00b7 Wadi Musa, Petra", "lat": 30.3265, "lng": 35.4657, "note": "Safe landing after flying windshield wipers and zero-visibility mountain driving\u2014welcomed by a glowing blue pool against pitch-black desert night, rubber chicken, instant mash, and Kyle's bowl of unsalted fries."}];
+    let dayMap = null;
+    let mapMarkers = [];
+    let dayBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initDayMap() {
+      if (typeof L === 'undefined') return;
+      dayMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(dayMap);
+
+      const latLngs = [];
+      DAY_STOPS.forEach((st) => {
+        const ll = [st.lat, st.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + st.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.lat + ',' + st.lng;
+        const popupHtml =
+          '<div class="popup-time">' + st.time + '</div>' +
+          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-note">' + st.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(dayMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#4A6B5D',
+        weight: 3,
+        opacity: 0.88,
+        dashArray: '7, 7'
+      }).addTo(dayMap);
+
+      dayBounds = L.latLngBounds(latLngs);
+      dayMap.fitBounds(dayBounds, { padding: [44, 44] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!dayMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) dayMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(dayMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!dayMap || !mapMarkers[index]) return;
+      const st = DAY_STOPS[index];
+      dayMap.setView([st.lat, st.lng], 13, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!dayMap || !dayBounds) return;
+      dayMap.closePopup();
+      dayMap.fitBounds(dayBounds, { padding: [44, 44], animate: true });
+    }
+
+    initDayMap();
+
+    /* Full-Screen Lightbox */
+    const lbImgs = Array.from(document.querySelectorAll('img[data-lb-id]')).sort(
+      (a, b) => Number(a.getAttribute('data-lb-id')) - Number(b.getAttribute('data-lb-id'))
+    );
+    const lbOverlay = document.getElementById('lightbox');
+    const lbImgEl = document.getElementById('lb-img');
+    const lbTitleEl = document.getElementById('lb-title');
+    const lbCaptionEl = document.getElementById('lb-caption');
+    const lbCountEl = document.getElementById('lb-count');
+    let currentLbIndex = 0;
+
+    function openLightbox(index) {
+      if (!lbImgs.length) return;
+      currentLbIndex = ((index % lbImgs.length) + lbImgs.length) % lbImgs.length;
+      const el = lbImgs[currentLbIndex];
+      lbImgEl.src = el.getAttribute('src');
+      lbImgEl.alt = el.getAttribute('alt') || '';
+      lbTitleEl.textContent = el.getAttribute('data-lb-title') || '';
+      lbCaptionEl.textContent = el.getAttribute('data-lb-caption') || '';
+      lbCountEl.textContent = (currentLbIndex + 1) + ' / ' + lbImgs.length;
+      lbOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lbOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(currentLbIndex + delta);
+    }
+
+    lbImgs.forEach((img, idx) => {
+      img.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbOverlay.addEventListener('click', (e) => {
+      if (e.target === lbOverlay) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbOverlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    let lbTouchStartX = 0;
+    lbOverlay.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbOverlay.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
